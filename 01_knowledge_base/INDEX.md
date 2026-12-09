@@ -8,12 +8,15 @@
 
 | 层级 | 所在目录 | 总量规模 | 目标读者与触发时机 |
 | :--- | :--- | :--- | :--- |
-| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` 约 70 行 + 5 张速查卡共 `< 40 KB` | **日常生成、修改或审核 PPT 时必读**。AI 主对话仅读取 `SKILL.md` 并按课题需要挑 1–2 张 `references/` 卡片，保证上下文极度精炼、零视觉污染。 |
-| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 四大专题卷共 `~130 KB` | **扩展新引擎能力、查阅底层 OOXML XSD 节点规范、核对瑞士 12 栏精确英寸坐标/WCAG 对比度实算值、或深挖某学科课堂互动教学法依据时按卷查阅**。 |
+| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` 约 75 行 + 6 张速查卡共 `< 48 KB` | **日常生成、修改或审核 PPT 时必读**。AI 主对话先读 `SKILL.md` 与 `WORKFLOW_AND_INSERTION_MATRIX.md`，再按课题挑 1–2 张专项卡片，保证上下文极度精炼、零视觉污染。 |
+| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 五大专题卷共 `~155 KB` | **系统学习端到端改稿与情境插入总流程、查阅底层 OOXML XSD 节点规范、核对瑞士 12 栏精确英寸坐标/WCAG 对比度实算值、或深挖某学科课堂互动教学法依据时按卷查阅**。 |
 
 ---
 
-## 二、四大专题百科卷导览
+## 二、五大专题百科卷导览
+
+### ⭐ [第五卷（新手与首次接手必读总纲）：从零到殿堂端到端制作总流程、高低密度推演与“什么情况插入什么东西”全景指南](./05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md)
+- **核心解决**：第一次接触本体系“不知道第一步怎么干、字多字少怎么变形、什么时候该插什么组件、去哪找对应资源、哪些动画该用或不该用”的总作战地图（含 Mermaid 全链路流程图、5 大母版式映射、16 类视觉与交互组件触发条件表、86 站资源寻宝路由与动画演员舞台 5 律）。
 
 ### 1. [第一卷：写意少字美学、瑞士 12 栏母网格、重内容稳态构图与 8 套 WCAG 色盘大全](./01_LAYOUT_GRIDS_AND_PALETTES.md)
 - **核心解决**：双轨硬指标（课堂课件 `≥ 20pt` vs 说课答辩 `≥ 14pt` 四把反废小字断头台）、5 类有效文字正向契约、齐线数字 `Calibri` Bold 规范、写意破格量化比例、`13.333" × 7.500"` 画布 12 栏精确起止英寸坐标表、单页 `110–180 字` 四大稳态构图武器、8 套经 WCAG 2.1 `≥ 4.5:1` 教室投影校验的矿物/和纸/编辑部色盘。
@@ -31,6 +34,7 @@
 
 ## 三、配套资产地图交叉索引
 
-- **外部 33 站零死链素材与纹理滤镜地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
+- **外部 86 站全品类零死链“资源大户”地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
 - **十大殿堂流派 60 页真机标杆与代码复用地图**：[`../04_style_archetypes/BENCHMARK_CATALOG.md`](../04_style_archetypes/BENCHMARK_CATALOG.md)
+- **创作者个人审美习惯养成与战前沙盘侧挂档（实战按需启用）**：[`../USER_HABITS_AND_SANDBOX.md`](../USER_HABITS_AND_SANDBOX.md)
 - **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)

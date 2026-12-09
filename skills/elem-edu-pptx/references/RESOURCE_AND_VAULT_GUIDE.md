@@ -1,7 +1,7 @@
 # 小教常驻资产金库与外部零白底素材生态手册 (`RESOURCE_AND_VAULT_GUIDE.md`)
 
-> **告别单一“临场 AI 画图硬抠白底”**！本体系拥有**本地常驻 1080p 肌理与小教标准矢量金库 (`03_asset_vault`)** + **离线 `15,486` 个矢量 4ms 染色引擎** + **云端 `20万+` 免 Key 彩绘与师生插画换色直拉管线** + **33 个实测零死链外部优质素材源**。
-> 完整 33 站网址清单与高级 SVG 背景滤镜配方详见仓库内总图谱：`03_asset_vault/RESOURCE_ATLAS.md`。
+> **告别单一“临场 AI 画图硬抠白底”**！本体系拥有**本地常驻 1080p 肌理与小教标准矢量金库 (`03_asset_vault`)** + **离线 `15,486` 个矢量 4ms 染色引擎** + **云端 `20万+` 免 Key 彩绘、师生插画与 4 大世界博物馆/NASA 公版直拉管线** + **86 个本机实测零死链全品类外部资源大户**。
+> 完整 **86 站全品类网址清单（背景/免抠实物/3D图标/教科书人物/标准中国地图/甲骨文字源/免费商用字体/传统色/Bento灵感/课堂音效）** 详见仓库总图谱：`03_asset_vault/RESOURCE_ATLAS.md`。
 
 ---
 
@@ -64,8 +64,11 @@ vault.buildKnockoutTextMask(koPngPath, { text: "脉", panelHex: "#F7F4EB", panel
 // 10. 磨砂斜纹刮刮卡涂层 PNG（配合 ppt_motion_kit `"scratch_cards": ["Mask_1"]` 手摸擦除）
 vault.buildScratchCoating(maskPngPath, { wPx: 640, hPx: 360, labelText: "?" });
 
-// 11. 免 Key 直拉博物馆公版名画真迹 + 余弦平滑 Alpha 无痕融底（内置视觉无损量化，让《千里江山图》等真迹如水墨融进宣纸）
+// 11. 免 Key 直拉四大世界级公版真迹与太空图像库 + 余弦平滑 Alpha 无痕融底
 const rawScroll = await vault.fetchWikimediaImage("Wang Ximeng Rivers and Mountains", null, 2400);
+const monetArt = await vault.fetchArticArtwork("Claude Monet Water Lilies", null, 1686); // 芝加哥艺术馆 CC0
+const songBird = await vault.fetchClevelandArtwork("Song dynasty bird", null, false);    // 克利夫兰艺术馆 CC0
+const earthImg = await vault.fetchNasaImage("earth blue marble");                        // NASA 1920px 太空实景
 await vault.meltImageEdges(rawScroll, meltedPngPath, { crop: { leftPct: 0.2, topPct: 0, widthPct: 0.38, heightPct: 1 }, left: 0.38, bottom: 0.16 });
 
 // 12. 真实纤维手工撕纸卡片 + 发布会环形仪表盘 + 经济学人前后测哑铃图 + 45人班级华夫饼温度阵
@@ -77,11 +80,8 @@ vault.buildDumbbellChart(dumbbellPngPath, { items: [{ label: "日均整书阅读
 
 ---
 
-## 三、人工与子代理外部寻宝 TOP 精选站（本机直连零死链）
+## 三、人工与子代理外部寻宝 86 站 TOP 精选速查（完整分类见 `03_asset_vault/RESOURCE_ATLAS.md`）
 
-- **日系教科书/绘本透明插画三剑客（免费商用、在线改色下 SVG/PNG）**：
-  - `Soco-st` (`https://soco-st.com/`) ｜ `Loose Drawing` (`https://loosedrawing.com/`) ｜ `Irasutoya` (`https://www.irasutoya.com/`)
-- **纸张微肌理与流体噪点渐变生成器**：
-  - `Transparent Textures` (`https://www.transparenttextures.com/`，含真实扫描宣纸 `rice-paper-2.png`) ｜ `FFFuel` (`https://fffuel.co/gggrain/`) ｜ `Haikei` (`https://haikei.app/`)
-- **国风传统色、公版古画真迹与科学实验 SVG**：
-  - `中国传统色` (`https://zhongguose.com/`) ｜ `故宫名画记` (`https://minghuaji.dpm.org.cn/`) ｜ `书格` (`https://www.shuge.org/`) ｜ `Bioicons 科学实验 SVG` (`https://bioicons.com/`) ｜ `微软官方 OfficePLUS 母版参考` (`https://www.officeplus.cn/`)
+- **日系教科书插画 & 免抠透明实物/3D**：`Soco-st` (`https://soco-st.com/`) ｜ `Loose Drawing` (`https://loosedrawing.com/`) ｜ `Irasutoya` (`https://www.irasutoya.com/`) ｜ `PNGimg` (`https://pngimg.com/`) ｜ `3dicons` (`https://3dicons.co/`)
+- **纸张微肌理、噪点流体渐变与 Bento 版式灵感**：`Transparent Textures` (`https://www.transparenttextures.com/`) ｜ `FFFuel` (`https://fffuel.co/`) ｜ `BentoGrids` (`https://bentogrids.com/`)
+- **学科刚需红线（官方标准中国地图 / 甲骨文字源 / 免费商用字体 / 故宫国宝）**：**自然资源部标准地图 (`http://bzdt.ch.mnr.gov.cn/`)** ｜ `汉典字源` (`https://www.zdic.net/`) ｜ `猫啃网免费商用字体` (`https://www.maoken.com/`) ｜ `中国传统色` (`https://zhongguose.com/`) ｜ `故宫名画记` (`https://minghuaji.dpm.org.cn/`) ｜ `PhET 互动实验` (`https://phet.colorado.edu/zh_CN/`)

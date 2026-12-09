@@ -10,7 +10,8 @@
 
 1. **`skills/` —— AI 极速实战技能包（核心脚本唯一真源 Single Source of Truth）**
    - `elem-edu-pptx/SKILL.md`：百行主脑路由 + 反无意识小字四把断头台 + 14 条真机避坑铁律。
-   - `elem-edu-pptx/references/`（5 张轻量模块卡）：
+   - `elem-edu-pptx/references/`（6 张轻量模块卡）：
+     - `WORKFLOW_AND_INSERTION_MATRIX.md`（端到端 6 步制作总流 + 高低密度变形 + 16 类组件/资源/动画情境触发总表）
      - `ARCHETYPES_AND_DENSE.md`（10 大殿堂流派选型矩阵 + 单页 `110–180 字` 四大稳态构图）
      - `STUDIO_MASTERY_AND_CHARTS.md`（瑞士 12 栏母网格 + Z 轴穿插 + `1:2.2:4.0` 裸眼 3D 视差 + 里程表滚动数字 + 8 套 WCAG 色盘 + 高阶图表降噪）
      - `UI_MICROINTERACTIONS_AND_FILTER.md`（“超过必丢” 7 条红线 + “创新必拿” 8 套跨界 UI 微交互）
@@ -24,17 +25,21 @@
    - `02_CINEMATIC_VISUALS_AND_DATA_STORY.md`：电影级裸眼 3D 视差、里程表滚动数字公式、博物馆古画裁边余弦融图与《经济学人》数据叙事。
    - `03_OOXML_MOTION_AND_ENGINE_SPEC.md`：PowerPoint 16.0 原生切换、阻尼缓动、三次贝塞尔路径与多分支触发器 70 项 OOXML XSD 权威标定手册。
    - `04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md`：“7 丢 8 拿”跨界 UI 宪章与国内外一线平台小学全学科互动教学法 Playbook。
+   - `05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md`：端到端制作总流程、博主亲授改稿 5 步思考链与 16 类情境插入全景指南。
 
 3. **`02_engine_and_tools/` —— 金库初始化器与向后兼容转发层**
    - `build_asset_vault.js`：一键生成并视觉无损量化本地 1080p 常驻底材与标准教学格线。
    - `vault_helper.js` / `ppt_motion_kit.py` / `render_and_audit.py` / `watch_video.py`：均为 10 行以内的轻量兼容转发壳，自动指向 `skills/*/scripts/` 真源。
 
-4. **`03_asset_vault/` —— 常驻小教高审美资产金库**
-   - `RESOURCE_ATLAS.md`：本机 HTTP 200 实测零死链的 33 个国内外背景、日系教科书插画、故宫公版古画与科学 SVG 资源地图。
+4. **`03_asset_vault/` —— 常驻小教高审美资产金库与 86 站资源大户**
+   - `RESOURCE_ATLAS.md`：本机 HTTP 实测核验零死链的 **86 个全品类国内外资源站全图**（涵盖背景肌理、免抠实物 PNG、CC0 3D 图标、日系教科书人物、官方标准中国地图、甲骨文字源、故宫与世界公版名画、免费商用中英文字体、传统色与 Bento 灵感、课堂音效）+ 4 大免 Key 公版图像直拉管线。
    - `textures/`（6 套 1080p 底材）、`edu_vectors/`（7 套标准格线与印章）、`icons/`（按需渲染缓存目录，受 `.gitignore` 保护不污染云端）。
 
 5. **`04_style_archetypes/` —— 十大殿堂流派真机标杆库（60 页全 `CLEAN`）**
-   - 详见 [`04_style_archetypes/BENCHMARK_CATALOG.md`](./04_style_archetypes/BENCHMARK_CATALOG.md)，完整覆盖 `Archetype_A` 至 `Archetype_J`（古诗长卷、低段绘本、重内容答辩、数学动态相遇、科学镂空变焦、国赛画中画说课、英语灵动 UI 拼读、道法刮刮卡与抛物线班会、千里江山 3D 视差美育、发布会滚动数字与哑铃图育人故事）。
+   - 详见 [`04_style_archetypes/BENCHMARK_CATALOG.md`](./04_style_archetypes/BENCHMARK_CATALOG.md)，完整覆盖 `Archetype_A` 至 `Archetype_J`。
+
+6. **`USER_HABITS_AND_SANDBOX.md` —— 战前沙盘与创作者个人习惯独立侧挂本**
+   - 置于主流程一侧，前期军火筹备阶段静置；正式课题动工后用于双视角观点碰撞与持续累积创作者个人审美偏好。
 
 ---
 

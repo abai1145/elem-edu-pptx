@@ -16,7 +16,20 @@
    - 100% 微软原厂 OOXML（零第三方插件依赖），一行 JSON 注入 **23 种版式物理绑定切换**（`morph`、`push_left`、`page_curl` 3D 双页翻书、`curtains` 拉幕、`blinds_vert`、`ripple` 等）+ **27 种带 `65%–70%` 阻尼缓动的动效预设**（`float_up`、`wipe_ltr/btt`、`move_by`、三次贝塞尔抛物线 `arc_by`、`spin`、`scale_pop`、原位退场纠错）+ **`cascade` 单击错峰级联** + **`quiz` / `scratch_cards` / `flip_cards` / `lock_click` 希沃防误翻锁**。
 4. **反无意识废小字四把物理断头台 & 万级零白底矢量资产金库 (`vault_helper.js` v5.0)**
    - 代码级自动猎杀微字碎屑（课堂 `< 20pt` / 说课答辩 `< 14pt`）、伪洋气全大写英文装饰 Tag、上屏“点我”提示词与 AI 自嗨假样本脚注。
-   - 本地秒调 **6 套 1080p 设计师底材**、**7 套标准教学格线**（田字格/米字格/拼音格/红基准英语四线格/朱砂印）、**`15,486` 个离线绘本彩绘与异色双染 `Phosphor duotone` 图标**；免 Key 直拉 **`Iconify` 20万+ 彩绘**、**`unDraw` 自动换色师生插画**与 **`Wikimedia` 博物馆公版真迹**，内置余弦无痕融边、手工撕纸卡与三大数据叙事图表生成器。
+   - 本地秒调 **6 套 1080p 设计师底材**、**7 套标准教学格线**（田字格/米字格/拼音格/红基准英语四线格/朱砂印）、**`15,486` 个离线绘本彩绘与异色双染 `Phosphor duotone` 图标**；免 Key 直拉 **`Iconify` 20万+ 彩绘**、**`unDraw` 自动换色师生插画**与 **维基共享 / 芝加哥艺术馆 / 克利夫兰博物馆 / NASA 四大公版真迹库**，并配套 **本机实测零死链的 86 站全品类“资源大户”总图谱**（含官方标准中国地图、甲骨文字源、免费商用中文字体、免抠实物、3D 图标、Bento 灵感与课堂音效）。
+
+---
+
+## 🗺️ 第一次接触怎么干？（端到端制作、找资源、插组件与选动画总导航）
+
+不知道拿到一段文字从哪下手、什么情况该插入什么组件或去哪找资源？直接按这份 **6 步作战总图** 走（完整手册见 [`01_knowledge_base/05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md`](./01_knowledge_base/05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md)）：
+
+1. **前 45 秒立两把尺子**：选定流派（见 [`ARCHETYPES_AND_DENSE.md`](./skills/elem-edu-pptx/references/ARCHETYPES_AND_DENSE.md)），锁定 **1 主色 + 明度深浅 2 阶** 与 12 栏统一安全版心。
+2. **文案手术与高低密度波浪**：口语串场沉入 `Notes`；低密度页（`<25字`）走**余弦融边大图 + 极化大字/镂空窗**；中密度页（`30–95字`）走**语义转 5 大母版式（拦腰/环绕/纵切分割/去线对比表/去色图墙）**；高密度页（`110–180字`）走**4–6 字有色扫视锚点 + 四大无粗框稳态武器**，全篇松紧交替起伏。
+3. **什么情境插入什么东西？**：查 **16 类组件精准触发矩阵**（[`WORKFLOW_AND_INSERTION_MATRIX.md`](./skills/elem-edu-pptx/references/WORKFLOW_AND_INSERTION_MATRIX.md)）——生字拼音插标准格线、全景讲细节插聚光放大镜、儿童手迹/矿物取色插手工撕纸卡、前后测插《经济学人》哑铃图、个体覆盖插华夫饼阵、课堂重难点插手摸刮刮卡/180°翻转闪卡/正误微震答题器。
+4. **缺什么资源去哪找？**：优先调 `vault_helper.js` 离线万级矢量与 4 大公版免 Key API；外部寻宝直查 **86 站零死链图谱**（[`03_asset_vault/RESOURCE_ATLAS.md`](./03_asset_vault/RESOURCE_ATLAS.md)）。
+5. **有哪些动画可用、何时不加？**：封面/导航/金句页 `0` 点击动画；同源推演用 `Morph`；1 带 N 并列必用 `cascade` 单击重叠级联；课堂互动页必开 `lock_click: true`（详见 [`MOTION_AND_TRANSITIONS.md`](./skills/elem-edu-pptx/references/MOTION_AND_TRANSITIONS.md)）。
+6. **原厂校验与 4K 单图双审**：跑 `validate.py` + `render_and_audit.py --check-motion`，四把反废小字断头台全 `CLEAN` 出片。
 
 ---
 
@@ -51,17 +64,18 @@ elem-edu-pptx/
 ├── skills/                                # 【第一级：AI 极速实战技能包（代码唯一真源）】
 │   ├── elem-edu-pptx/
 │   │   ├── SKILL.md                       # 百行主路由决策卡 + 四把断头台 + 真机避坑错题本
-│   │   ├── references/                    # 5 张按需加载轻量模块卡（流派/视差栅格/跨界UI/动效/金库）
+│   │   ├── references/                    # 6 张按需轻量卡（端到端流程与插入矩阵/流派/视差栅格/跨界UI/动效/金库）
 │   │   └── scripts/                       # 唯一真源引擎：ppt_motion_kit.py / vault_helper.js / render_and_audit.py
 │   └── video-deep-learner/                # 教学视频在线字幕 + RTX GPU 听写 + 4K 单图合成精读技能包
-├── 01_knowledge_base/                     # 【第二级：深度教研与底层工程溯源百科库】
+├── 01_knowledge_base/                     # 【第二级：深度教研与底层工程溯源百科库（累计 33 节实战大课 + 跨平台蒸馏）】
 │   ├── INDEX.md                           # 两级阅读协议与知识全景导航
 │   ├── 01_LAYOUT_GRIDS_AND_PALETTES.md    # 第一卷：写意少字美学、瑞士 12 栏母网格、重内容构图与 8 套 WCAG 色盘
 │   ├── 02_CINEMATIC_VISUALS_AND_DATA_STORY.md # 第二卷：裸眼 3D 视差、里程表滚动数字、名画余弦融图与经济学人图表
 │   ├── 03_OOXML_MOTION_AND_ENGINE_SPEC.md # 第三卷：PowerPoint 16.0 切换、阻尼路径与触发器 OOXML 底层标定手册
-│   └── 04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md   # 第四卷：“7丢8拿”跨界 UI 宪章与小学全学科课堂互动 Playbook
+│   ├── 04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md   # 第四卷：“7丢8拿”跨界 UI 宪章与小学全学科课堂互动 Playbook
+│   └── 05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md # 第五卷：端到端制作总流程、高低密度变形与 16 类情境插入全景指南
 ├── 02_engine_and_tools/                   # 本地金库构建器 build_asset_vault.js + 指向 skills/ 真源的轻量兼容转发壳
-├── 03_asset_vault/                        # 33 站零死链外部素材地图 RESOURCE_ATLAS.md + 本地生成的 1080p 底材与教学格线
+├── 03_asset_vault/                        # 86 站全品类零死链“资源大户”地图 RESOURCE_ATLAS.md + 本地 1080p 底材/格线
 ├── 04_style_archetypes/                   # 【十大殿堂流派 60 页全 CLEAN 真机标杆（源码 + 动效 JSON + .pptx + 4K/24fps 总览）】
 │   ├── BENCHMARK_CATALOG.md               # 十套标杆特技定位与代码复用速查表
 │   ├── Archetype_A_Dongting_Scroll/              # [语文古诗流] 四年级《望洞庭》3840px 青绿山水无缝推卷 + 3D 古籍翻书
@@ -75,5 +89,6 @@ elem-edu-pptx/
 │   ├── Archetype_I_Qianli_Jiangshan_Art/         # [博物馆美育流] 五年级《千里江山》北宋真迹余弦无痕融图 + 三层裸眼 3D 视差 + 撕纸色卡
 │   └── Archetype_J_Keynote_Data_Storytelling/    # [发布会育人流] 班主任成长图谱（018->486 里程表滚轮 + 经济学人哑铃图 + 45人华夫饼阵）
 ├── setup.ps1 / setup.sh                   # Windows / macOS / Linux 一键初始化与技能自动挂载脚本
+├── USER_HABITS_AND_SANDBOX.md             # 独立侧挂本：双视角战前沙盘协议与创作者个人习惯养成槽（正式实战按需启用）
 └── WORKSPACE_STATE.md                     # AI 代理 5 秒无缝接棒总账本
 ```

@@ -3,7 +3,9 @@
  * Single Source of Truth in `skills/elem-edu-pptx/scripts/vault_helper.js`.
  * Zero-white-background, 4ms 300DPI transparent vector, museum edge-melting & data-chart engine:
  *   1. Offline 15,486 vectors (`renderNoto`, `renderPhosphor` two-tone duotone, `renderLucide`)
- *   2. Online zero-key 200,000+ vectors, unDraw recolored scenes & Wikimedia public-domain art (`fetchWikimediaImage`)
+ *   2. Online zero-key 200,000+ vectors, unDraw recolored scenes & public-domain museum / space imagery:
+ *      `fetchOnlineIconify`, `fetchUndrawScene`, `fetchWikimediaImage`, `fetchArticArtwork` (Art Institute of Chicago CC0),
+ *      `fetchClevelandArtwork` (Cleveland Museum CC0), `fetchNasaImage` (NASA 1920px science archive)
  *   3. Local 1080p textures & elementary grid vectors (`texturePath`, `eduVectorPath`, `renderSvgToPng`)
  *   4. Studio optical masks & data-story builders (`meltImageEdges`, `buildSpotlightMask`, `buildKnockoutTextMask`,
  *      `buildScratchCoating`, `buildTornPaperCard`, `buildRadialGauge`, `buildDumbbellChart`, `buildWaffleGrid`)
@@ -307,6 +309,99 @@ async function fetchWikimediaImage(searchQuery, customOutPath = null, targetWidt
   return out;
 }
 
+const BROWSER_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36";
+
+/**
+ * Art Institute of Chicago CC0 IIIF Masterpiece Fetcher (Zero API key, verified 1686px HTTP 200).
+ * Note: IIIF image endpoint requires Referer: https://www.artic.edu/.
+ */
+async function fetchArticArtwork(query, customOutPath = null, widthPx = 1686) {
+  const safeTag = query.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_").slice(0, 40);
+  const out = customOutPath || path.join(ICON_CACHE_DIR, `artic_${safeTag}_${widthPx}.jpg`);
+  if (fs.existsSync(out)) return out;
+
+  const url =
+    `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(query)}` +
+    `&query[term][is_public_domain]=true&fields=id,title,artist_title,image_id&limit=5`;
+  const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA } });
+  if (!res.ok) throw new Error(`Artic search failed (${res.status})`);
+  const data = await res.json();
+  const iiifBase = data.config?.iiif_url || "https://www.artic.edu/iiif/2";
+  const hit = (data.data || []).find((x) => x.image_id);
+  if (!hit) throw new Error(`No Artic CC0 artwork found for '${query}'`);
+
+  const imgUrl = `${iiifBase}/${hit.image_id}/full/${widthPx},/0/default.jpg`;
+  const imgRes = await fetch(imgUrl, {
+    headers: { "User-Agent": BROWSER_UA, Referer: "https://www.artic.edu/" },
+  });
+  if (!imgRes.ok) throw new Error(`Artic IIIF image failed (${imgRes.status})`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, Buffer.from(await imgRes.arrayBuffer()));
+  return out;
+}
+
+/**
+ * Cleveland Museum of Art CC0 Public-Domain Artwork Fetcher (Zero API key, rich Chinese & Western collection).
+ */
+async function fetchClevelandArtwork(query, customOutPath = null, preferPrint = false) {
+  const safeTag = query.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_").slice(0, 40);
+  const out = customOutPath || path.join(ICON_CACHE_DIR, `cma_${safeTag}${preferPrint ? "_print" : ""}.jpg`);
+  if (fs.existsSync(out)) return out;
+
+  const url =
+    `https://openaccess-api.clevelandart.org/api/artworks/?q=${encodeURIComponent(query)}` +
+    `&has_image=1&cc0=1&limit=5`;
+  const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA } });
+  if (!res.ok) throw new Error(`Cleveland search failed (${res.status})`);
+  const data = await res.json();
+  const hit = (data.data || []).find((x) => x.images?.web?.url || x.images?.print?.url);
+  if (!hit) throw new Error(`No Cleveland CC0 artwork found for '${query}'`);
+
+  const imgUrl = (preferPrint && hit.images?.print?.url) || hit.images?.web?.url || hit.images?.print?.url;
+  const imgRes = await fetch(imgUrl, { headers: { "User-Agent": BROWSER_UA } });
+  if (!imgRes.ok) throw new Error(`Cleveland image failed (${imgRes.status})`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, Buffer.from(await imgRes.arrayBuffer()));
+  return out;
+}
+
+/**
+ * NASA Image Library Fetcher (Zero API key, 1920px space/earth/science photography).
+ */
+async function fetchNasaImage(query, customOutPath = null) {
+  const safeTag = query.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_").slice(0, 40);
+  const out = customOutPath || path.join(ICON_CACHE_DIR, `nasa_${safeTag}.jpg`);
+  if (fs.existsSync(out)) return out;
+
+  const url = `https://images-api.nasa.gov/search?q=${encodeURIComponent(query)}&media_type=image&page_size=5`;
+  const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA } });
+  if (!res.ok) throw new Error(`NASA search failed (${res.status})`);
+  const data = await res.json();
+  const hit = (data.collection?.items || []).find((it) => it.data?.[0]?.nasa_id && it.links?.[0]?.href);
+  if (!hit) throw new Error(`No NASA image found for '${query}'`);
+
+  const nasaId = hit.data[0].nasa_id;
+  let imgUrl = hit.links[0].href;
+  const assetRes = await fetch(`https://images-api.nasa.gov/asset/${encodeURIComponent(nasaId)}`, {
+    headers: { "User-Agent": BROWSER_UA },
+  });
+  if (assetRes.ok) {
+    const assetJson = await assetRes.json();
+    const hrefs = (assetJson.collection?.items || []).map((x) => x.href.replace(/^http:\/\//i, "https://"));
+    imgUrl =
+      hrefs.find((u) => /~large\.(jpg|jpeg|png)$/i.test(u)) ||
+      hrefs.find((u) => /~medium\.(jpg|jpeg|png)$/i.test(u)) ||
+      hrefs.find((u) => /~orig\.(jpg|jpeg|png)$/i.test(u)) ||
+      imgUrl;
+  }
+  const imgRes = await fetch(imgUrl, { headers: { "User-Agent": BROWSER_UA } });
+  if (!imgRes.ok) throw new Error(`NASA image download failed (${imgRes.status})`);
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, Buffer.from(await imgRes.arrayBuffer()));
+  return out;
+}
+
 /**
  * [NEW v4.5 Studio Move 2] Cosine Alpha Edge Melt (`meltImageEdges`).
  * Optionally crops a detail region (`crop: { leftPct, topPct, widthPct, heightPct }` in 0..1) from a scroll/photo,
@@ -550,6 +645,9 @@ module.exports = {
   buildKnockoutTextMask,
   buildScratchCoating,
   fetchWikimediaImage,
+  fetchArticArtwork,
+  fetchClevelandArtwork,
+  fetchNasaImage,
   meltImageEdges,
   buildTornPaperCard,
   buildRadialGauge,

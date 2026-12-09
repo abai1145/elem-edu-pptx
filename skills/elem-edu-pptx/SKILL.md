@@ -13,20 +13,23 @@ description: >-
 
 ## 一、两级知识加载体系（日常只翻轻量实战卡，深水区再查百科卷）
 
-### 第一级：日常实战五张轻量模块卡（动笔前按需只翻对应 1–2 张，严禁死套单一模板）
-1. **十大流派选型与重内容（`110–180 字/页`）稳态构图**：必读 `references/ARCHETYPES_AND_DENSE.md`
+### 第一级：日常实战六张轻量模块卡（先读第 0 卡理清流程，再按课题翻 1–2 张专项卡）
+0. **端到端制作总流程、高低密度变形与“什么情境插什么组件/资源/动画”总表（首次接手必读！）**：`references/WORKFLOW_AND_INSERTION_MATRIX.md`
+   - 明确前 3 分钟“立两把尺子”、高低中三档密度转化、5 大母版式语义映射，以及 **16 类视觉/图表/交互组件的精准插入触发条件、最快资源获取与动画速配**。
+1. **十大流派选型与重内容（`110–180 字/页`）稳态构图**：`references/ARCHETYPES_AND_DENSE.md`
    - 涵盖 **10 大差异化流派**（① 低段绘本与粉笔黑板流；② 东方水墨连绵推卷与古籍流；③ 数学动态路径与正误闯关流；④ 科学巨字镂空与聚光放大镜变焦流；⑤ 英语灵动胶囊与磁吸拼读/翻转闪卡/词块换位流；⑥ 道法/班会 Bento 微信冲突气泡与刮刮卡/抛物线分类流；⑦ 博物馆美育真迹无痕融图与裸眼 3D 多层视差流；⑧ 发布会里程表滚动数字与经济学人哑铃图/华夫饼温度育人叙事流；⑨ 国赛特等奖随课赋色画中画双轨说课流；⑩ 高密度学术教研与毕业答辩流）。
 2. **殿堂级视觉特技、12 栏瑞士网格、8 套 WCAG 矿物色盘与高阶数据叙事**：必读 `references/STUDIO_MASTERY_AND_CHARTS.md`
    - 含三层 Z 轴图文空间穿插、`1 : 2.2 : 4.0` 裸眼 3D 差速视差推镜、Apple 发布会里程表滚动数字翻牌公式、8 套投影级高对比色盘、以及班主任“左手儿童手迹温度 × 右手量化证据”模型。
 3. **跨界 UI 动效与全平台游戏交互取舍宪章**：必读 `references/UI_MICROINTERACTIONS_AND_FILTER.md`
    - 严守 **7 条“超过必丢”淘汰红线**，活用 **8 套“创新必拿”跨界 UI 配方**。
-4. **底材金库、无痕融图/手工撕纸/光学蒙版与零白底矢量管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
-   - 通过 `scripts/vault_helper.js` v5.0 秒调公版名画真迹 `fetchWikimediaImage` + 余弦平滑 Alpha 无痕融底 `meltImageEdges`（内置视觉无损量化防体积膨胀）+ 手工撕纸卡片 `buildTornPaperCard` + 环形仪表盘 `buildRadialGauge` / 前后测哑铃图 `buildDumbbellChart` / 45 人华夫饼温度阵 `buildWaffleGrid` + 聚光灯/巨字镂空/刮刮卡蒙版 + 离线 `15,486` 与云端 `20万+` 矢量。
+4. **底材金库、86 站资源大户、无痕融图/撕纸/蒙版与零白底矢量管线**：`references/RESOURCE_AND_VAULT_GUIDE.md`
+   - 通过 `scripts/vault_helper.js` v5.0 秒调 4 大免 Key 公版库（`fetchWikimediaImage` / `fetchArticArtwork` / `fetchClevelandArtwork` / `fetchNasaImage`）+ 余弦平滑 Alpha 无痕融底 `meltImageEdges` + 手工撕纸卡片 `buildTornPaperCard` + 哑铃图/华夫饼阵/环形仪表盘 + 离线 `15,486` 与云端 `20万+` 矢量，联动 86 站外部资源图谱。
 5. **一句话丝滑原生动画、抛物线路径与微交互引擎**：必读 `references/MOTION_AND_TRANSITIONS.md`
    - 调用 `scripts/ppt_motion_kit.py` v5.0 一行注入 `23` 种切换 + `27` 种动效预设 + `scratch_cards` / `flip_cards` / `quiz` / `lock_click`。
 
-### 第二级：仓库深度溯源百科库（位于工作区 `01_knowledge_base/`，仅在攻坚底层规范或拓展新流派时按需翻阅）
-- 总导航：`01_knowledge_base/INDEX.md`（连接第一卷《写意美学与 12 栏网格/色盘大全》、第二卷《裸眼 3D 视差与数据/美育叙事》、第三卷《OOXML 70 项底层切换/路径/触发器权威标定》、第四卷《跨界 UI 与全学科教学法 Playbook》及 `04_style_archetypes/` 十大标杆源码）。
+### 第二级：仓库深度溯源百科库与个人偏好侧挂本（位于工作区，按需翻阅）
+- **五大百科专卷总导航**：`01_knowledge_base/INDEX.md`（含第五卷《端到端制作总流程与 16 类情境插入全景指南》、第一至四卷《版式栅格色盘》《3D 视差与数据叙事》《OOXML 70 项底层标定》《跨界 UI 与全科教学法》及 `04_style_archetypes/` 十大标杆）。
+- **个人习惯与战前沙盘侧挂本（独立置于一侧，正式课题实战按需启用与养成）**：`USER_HABITS_AND_SANDBOX.md`。
 
 ---
 
