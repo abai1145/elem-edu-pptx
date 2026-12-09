@@ -14,6 +14,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { Resvg } = require("@resvg/resvg-js");
+const sharp = require("sharp");
 
 function resolveLabRoot() {
   if (process.env.ELEM_PPTX_WORKSPACE && fs.existsSync(process.env.ELEM_PPTX_WORKSPACE)) {
@@ -272,6 +273,260 @@ function buildScratchCoating(outPath, {
   return renderSvgToPng(svg, outPath, wPx);
 }
 
+/**
+ * [NEW v4.5 Studio Move 1] Fetch public-domain museum masterpieces / scientific diagrams from Wikimedia Commons (Zero API key!).
+ */
+async function fetchWikimediaImage(searchQuery, customOutPath = null, targetWidth = 2400) {
+  const safeTag = searchQuery.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_").slice(0, 42);
+  const out = customOutPath || path.join(ICON_CACHE_DIR, `wiki_${safeTag}_${targetWidth}.jpg`);
+  if (fs.existsSync(out)) return out;
+
+  const params = new URLSearchParams({
+    action: "query",
+    generator: "search",
+    gsrsearch: searchQuery,
+    gsrnamespace: "6",
+    gsrlimit: "5",
+    prop: "imageinfo",
+    iiprop: "url|size|mime",
+    iiurlwidth: String(targetWidth),
+    format: "json",
+  });
+  const headers = { "User-Agent": "ElemEduPptxStudio/4.5 (Educational Presentation Engine)" };
+  const res = await fetch(`https://commons.wikimedia.org/w/api.php?${params}`, { headers });
+  if (!res.ok) throw new Error(`Wikimedia search failed (${res.status})`);
+  const data = await res.json();
+  const pages = Object.values(data.query?.pages || {});
+  const valid = pages.find((p) => p.imageinfo && p.imageinfo[0] && /image\/(jpeg|png)/i.test(p.imageinfo[0].mime || ""));
+  if (!valid) throw new Error(`No Wikimedia raster image found for '${searchQuery}'`);
+  const info = valid.imageinfo[0];
+  const dlUrl = info.thumburl || info.url;
+  const imgRes = await fetch(dlUrl, { headers });
+  if (!imgRes.ok) throw new Error(`Wikimedia image download failed (${imgRes.status})`);
+  const buf = Buffer.from(await imgRes.arrayBuffer());
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, buf);
+  return out;
+}
+
+/**
+ * [NEW v4.5 Studio Move 2] Cosine Alpha Edge Melt (`meltImageEdges`).
+ * Optionally crops a detail region (`crop: { leftPct, topPct, widthPct, heightPct }` in 0..1) from a scroll/photo,
+ * resizes to `targetWidth`, and melts specified edges (`left`, `right`, `top`, `bottom` in 0..0.8, or `radial: true`)
+ * using a zero-crease cosine curve `0.5 * (1 - cos(pi * t))` so paintings/photos dissolve seamlessly into slide paper!
+ */
+async function meltImageEdges(srcPath, outPngPath, {
+  crop = null,
+  targetWidth = 1400,
+  left = 0.35,
+  right = 0.0,
+  top = 0.0,
+  bottom = 0.0,
+  radial = false,
+} = {}) {
+  fs.mkdirSync(path.dirname(outPngPath), { recursive: true });
+  let pipeline = sharp(srcPath);
+  const meta = await pipeline.metadata();
+  if (crop && meta.width && meta.height) {
+    const cl = Math.max(0, Math.round(meta.width * (crop.leftPct || 0)));
+    const ct = Math.max(0, Math.round(meta.height * (crop.topPct || 0)));
+    const cw = Math.min(meta.width - cl, Math.max(16, Math.round(meta.width * (crop.widthPct || 1))));
+    const ch = Math.min(meta.height - ct, Math.max(16, Math.round(meta.height * (crop.heightPct || 1))));
+    pipeline = pipeline.extract({ left: cl, top: ct, width: cw, height: ch });
+  }
+  const { data: rgba, info } = await pipeline
+    .resize({ width: targetWidth, withoutEnlargement: false })
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const w = info.width, h = info.height;
+  const cosEase = (t) => 0.5 * (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, t))));
+
+  for (let y = 0; y < h; y++) {
+    let ay = 1.0;
+    if (top > 0 && y < h * top) ay = Math.min(ay, cosEase(y / (h * top)));
+    if (bottom > 0 && y > h * (1 - bottom)) ay = Math.min(ay, cosEase((h - 1 - y) / (h * bottom)));
+
+    for (let x = 0; x < w; x++) {
+      let a = ay;
+      if (left > 0 && x < w * left) a = Math.min(a, cosEase(x / (w * left)));
+      if (right > 0 && x > w * (1 - right)) a = Math.min(a, cosEase((w - 1 - x) / (w * right)));
+      if (radial) {
+        const dx = (x / w - 0.5) * 2;
+        const dy = (y / h - 0.5) * 2;
+        const d = Math.sqrt(dx * dx + dy * dy);
+        const rFade = 1 - Math.max(0, (d - 0.48) / 0.52);
+        a = Math.min(a, cosEase(rFade));
+      }
+      const idx = (y * w + x) * 4 + 3;
+      rgba[idx] = Math.round(rgba[idx] * a);
+    }
+  }
+  await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toFile(outPngPath);
+  return outPngPath;
+}
+
+/**
+ * [NEW v4.5 Studio Move 3] Organic Hand-Torn Paper Card (`buildTornPaperCard`).
+ * Uses SVG `feTurbulence` + `feDisplacementMap` + soft museum drop shadow for authentic deckle-edge paper notes!
+ */
+function buildTornPaperCard(outPath, {
+  wPx = 800,
+  hPx = 460,
+  fillHex = "#FCF9F2",
+  borderHex = "#E2D9C5",
+  roughness = 14,
+  seed = 17,
+} = {}) {
+  const pad = Math.max(24, roughness + 14);
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    <defs>
+      <filter id="deckle" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.038" numOctaves="4" seed="${seed}" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="${roughness}" xChannelSelector="R" yChannelSelector="G" result="torn"/>
+        <feDropShadow in="torn" dx="0" dy="6" stdDeviation="8" flood-color="#1E293B" flood-opacity="0.12"/>
+      </filter>
+    </defs>
+    <rect x="${pad}" y="${pad}" width="${wPx - pad * 2}" height="${hPx - pad * 2}" rx="6"
+          fill="${fillHex}" stroke="${borderHex}" stroke-width="2" filter="url(#deckle)"/>
+  </svg>`;
+  return renderSvgToPng(svg, outPath, wPx);
+}
+
+/**
+ * [NEW v4.5 Studio Move 4] Keynote-Grade Rounded Gradient Radial Gauge (`buildRadialGauge`).
+ */
+function buildRadialGauge(outPath, {
+  pct = 92.5,
+  centerText = null,
+  subLabel = "",
+  primaryHex = "#1E3A5F",
+  accentHex = "#C0563B",
+  trackHex = "#E2E8F0",
+  sizePx = 520,
+} = {}) {
+  const r = 190;
+  const cx = 260, cy = 260;
+  const circ = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(100, pct));
+  const dash = (clamped / 100) * circ;
+  const mainLabel = centerText !== null ? centerText : `${pct}%`;
+  const subSvg = subLabel
+    ? `<text x="${cx}" y="${cy + 58}" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei" font-size="26" font-weight="600" fill="#64748B">${subLabel}</text>`
+    : "";
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520">
+    <defs>
+      <linearGradient id=" arcG" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${primaryHex}"/>
+        <stop offset="100%" stop-color="${accentHex}"/>
+      </linearGradient>
+    </defs>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${trackHex}" stroke-width="34"/>
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="url(# arcG)" stroke-width="34"
+            stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"
+            transform="rotate(-90 ${cx} ${cy})"/>
+    <text x="${cx}" y="${subLabel ? cy - 4 : cy + 16}" text-anchor="middle" dominant-baseline="central"
+          font-family="Georgia, Calibri, Arial" font-weight="700" font-size="76" fill="${primaryHex}">${mainLabel}</text>
+    ${subSvg}
+  </svg>`.replace(/# arcG/g, "#arcG").replace(/id=" arcG"/g, 'id="arcG"');
+  return renderSvgToPng(svg, outPath, sizePx);
+}
+
+/**
+ * [NEW v4.5 Studio Move 5] Economist-Grade Before/After Dumbbell Plot (`buildDumbbellChart`).
+ * items: `[{ label: "主动阅读时长", before: 18, after: 42, unit: "分" }, ...]`
+ */
+function buildDumbbellChart(outPath, {
+  items = [],
+  maxVal = null,
+  beforeHex = "#94A3B8",
+  afterHex = "#1E3A5F",
+  accentHex = "#C0563B",
+  wPx = 1280,
+  hPx = 540,
+} = {}) {
+  const allNums = items.flatMap((it) => [it.before, it.after]);
+  const hi = maxVal || Math.max(100, ...allNums) * 1.12;
+  const x0 = 285, x1 = wPx - 195;
+  const span = x1 - x0;
+  const topPad = 68;
+  const rowGap = (hPx - topPad - 36) / Math.max(1, items.length);
+
+  let rowsSvg = [];
+  items.forEach((it, idx) => {
+    const y = Math.round(topPad + idx * rowGap + rowGap * 0.45);
+    const bx = Math.round(x0 + (it.before / hi) * span);
+    const ax = Math.round(x0 + (it.after / hi) * span);
+    const diff = +(it.after - it.before).toFixed(1);
+    const sign = diff >= 0 ? "+" : "";
+    const unit = it.unit || "";
+    rowsSvg.push(`
+      <line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="6,6"/>
+      <text x="${x0 - 24}" y="${y + 8}" text-anchor="end" font-family="Noto Sans SC, Microsoft YaHei" font-weight="700" font-size="26" fill="#1E293B">${it.label}</text>
+      <line x1="${bx}" y1="${y}" x2="${ax}" y2="${y}" stroke="${afterHex}" stroke-width="8" stroke-opacity="0.28" stroke-linecap="round"/>
+      <circle cx="${bx}" cy="${y}" r="13" fill="#FFFFFF" stroke="${beforeHex}" stroke-width="5"/>
+      <text x="${bx}" y="${y - 22}" text-anchor="middle" font-family="Calibri, Arial" font-weight="600" font-size="22" fill="#64748B">${it.before}${unit}</text>
+      <circle cx="${ax}" cy="${y}" r="16" fill="${afterHex}"/>
+      <text x="${ax}" y="${y - 24}" text-anchor="middle" font-family="Georgia, Calibri" font-weight="700" font-size="25" fill="${afterHex}">${it.after}${unit}</text>
+      <rect x="${x1 + 22}" y="${y - 20}" width="146" height="40" rx="20" fill="${accentHex}" fill-opacity="0.13"/>
+      <text x="${x1 + 95}" y="${y + 8}" text-anchor="middle" font-family="Calibri, Noto Sans SC" font-weight="700" font-size="23" fill="${accentHex}">${sign}${diff}${unit}</text>
+    `);
+  });
+
+  const legendSvg = `
+    <circle cx="${x0 + 10}" cy="26" r="9" fill="#FFFFFF" stroke="${beforeHex}" stroke-width="4"/>
+    <text x="${x0 + 28}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="600" fill="#64748B">改革前基线</text>
+    <circle cx="${x0 + 190}" cy="26" r="11" fill="${afterHex}"/>
+    <text x="${x0 + 210}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="700" fill="${afterHex}">一学年追踪后</text>
+  `;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    ${legendSvg}
+    ${rowsSvg.join("")}
+  </svg>`;
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const resvg = new Resvg(svg, { fitTo: { mode: "width", value: wPx }, font: { loadSystemFonts: true } });
+  fs.writeFileSync(outPath, resvg.render().asPng());
+  return outPath;
+}
+
+/**
+ * [NEW v4.5 Studio Move 6] Warm Humanistic Waffle Grid (`buildWaffleGrid` — e.g. 9x5 = 45 pupils in a classroom!).
+ */
+function buildWaffleGrid(outPath, {
+  cols = 9,
+  rows = 5,
+  activeCount = 42,
+  highlightCount = 3,
+  activeHex = "#1E3A5F",
+  highlightHex = "#C0563B",
+  inactiveHex = "#E2E8F0",
+  cellPx = 54,
+  gapPx = 12,
+} = {}) {
+  const pad = 16;
+  const wPx = pad * 2 + cols * cellPx + (cols - 1) * gapPx;
+  const hPx = pad * 2 + rows * cellPx + (rows - 1) * gapPx;
+  let cells = [];
+  let idx = 0;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = pad + c * (cellPx + gapPx);
+      const y = pad + r * (cellPx + gapPx);
+      let col = inactiveHex;
+      if (idx < highlightCount) col = highlightHex;
+      else if (idx < activeCount) col = activeHex;
+      cells.push(`<rect x="${x}" y="${y}" width="${cellPx}" height="${cellPx}" rx="12" fill="${col}"/>`);
+      idx++;
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">${cells.join("")}</svg>`;
+  return renderSvgToPng(svg, outPath, wPx);
+}
+
 function texturePath(name) {
   return path.join(VAULT_DIR, "textures", name.endsWith(".png") ? name : `${name}.png`);
 }
@@ -292,6 +547,12 @@ module.exports = {
   buildSpotlightMask,
   buildKnockoutTextMask,
   buildScratchCoating,
+  fetchWikimediaImage,
+  meltImageEdges,
+  buildTornPaperCard,
+  buildRadialGauge,
+  buildDumbbellChart,
+  buildWaffleGrid,
   texturePath,
   eduVectorPath,
 };

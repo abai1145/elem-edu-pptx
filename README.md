@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 小学教育顶配 PPT 原生构建、跨界 UI 微交互与自我进化工作流 (v4.0)
+# `elem-edu-pptx` — 小学教育殿堂级 PPT 原生构建、裸眼 3D 视差、跨界 UI 微交互与自我进化工作流 (v4.5)
 
-> **随处拉取 · 一键挂载 · 100% 原生可编辑 `.pptx` · 零 AI 废小字 · 跨界 UI 级微交互与全科八大门派**
-> 广泛吸收 **Apple Keynote Bento / Dynamic Island、Material 3、Figma Smart Animate、Slidev 词块换位** 及 **国家中小学智慧教育平台、希沃 EN5、Wordwall、Twinkl Go!** 交互精髓（严守**“超过的就丢弃，创新点就拿走”**准则），专为小学教育全学科（语/数/英/科/道法/班会/竞赛说课/高密度毕业答辩）打造。兼容 **Google Antigravity、Claude Code、Codex、Cursor、Gemini CLI**。
+> **随处拉取 · 一键挂载 · 100% 原生可编辑 `.pptx` · 零 AI 废小字 · 十大殿堂流派 60 页全 `CLEAN` 真机验证**
+> 博采 **242 万播放电影级裸眼 3D 视差、Apple 发布会里程表滚动数字 & Dynamic Island 灵动胶囊、瑞士 12 栏编辑部网格、8 套 WCAG 矿物色盘、《经济学人》哑铃图降噪** 以及 **国家中小学智慧教育平台、希沃 EN5、Wordwall、Twinkl Go!** 精髓（严守**“超过的就丢弃，创新点就拿走”**准则），覆盖小学教育全学科与高阶汇报全场景。兼容 **Google Antigravity、Claude Code、Codex、Cursor、Gemini CLI**。
 
 ---
 
@@ -57,7 +57,7 @@ elem-edu-pptx/
 ├── 02_engine_and_tools/               # 核心引擎源码（ppt_motion_kit.py / render_and_audit.py / vault_helper.js）
 ├── 03_asset_vault/                    # 33 站外部零死链素材地图 RESOURCE_ATLAS.md 及本地生成的高清底材/格线仓
 ├── 04_style_archetypes/
-│   └── phase2_benchmarks/             # 8 大门派全科满贯真机标杆（48页全 CLEAN，含完整源码、动画 JSON、成品 .pptx 与 4K/24fps 预览）
+│   └── phase2_benchmarks/             # 10 大殿堂流派全满贯真机标杆（60页全 CLEAN，含完整源码、动画 JSON、成品 .pptx 与 4K/24fps 预览）
 │       ├── Archetype_A_Dongting_Scroll/              # [语文古诗流] 四年级《望洞庭》青绿山水连绵推入长卷 + 3D古籍翻书课
 │       ├── Archetype_B_FrogPoetry_Storybook/         # [低段绘本流] 一年级《青蛙写诗》剧场拉幕 + 象形标点Morph + 护眼粉笔黑板课
 │       ├── Archetype_C_Dense_Academic_Defense/       # [重内容答辩流] 五年制小教毕业答辩（单页165字稳态排版 + 百叶窗 + 破框柱图）
@@ -65,7 +65,9 @@ elem-edu-pptx/
 │       ├── Archetype_E_Science_Map_Expedition/       # [科学博物流] 四年级《植物茎叶运输网》巨字镂空窗 + 聚光灯放大镜 2.1x 变焦巡航
 │       ├── Archetype_F_Championship_Shuoke_DualLink/ # [国赛说课流] 特等奖级《望洞庭》10分钟随课赋色 + 32:9真课件画中画双轨联动说课
 │       ├── Archetype_G_English_UI_Phonics/           # [英语灵动UI流] 三年级《Animal Friends》灵动胶囊 + 磁吸拼读 + 180°翻转闪卡 + 词块交叉换位语法
-│       └── Archetype_H_Moral_Bento_ClassMeeting/     # [道法班会UI流] 四年级《白色污染瘦身记》家庭微信冲突气泡 + 手摸刮刮卡 + 抛物线分类投递箱
+│       ├── Archetype_H_Moral_Bento_ClassMeeting/     # [道法班会UI流] 四年级《白色污染瘦身记》家庭微信冲突气泡 + 手摸刮刮卡 + 抛物线分类投递箱
+│       ├── Archetype_I_Qianli_Jiangshan_Art/         # [博物馆美育流] 五年级《千里江山》故宫真迹无痕融图 + 三层裸眼3D视差推镜 + 手工撕纸取色卡
+│       └── Archetype_J_Keynote_Data_Storytelling/    # [发布会数据叙事流] 班主任成长图谱（里程表滚动数字 018->486 + 经济学人哑铃图 + 45人华夫饼阵 + 手迹微批注）
 ├── setup.ps1 / setup.sh               # 跨平台一键初始化与 AI 技能自动挂载脚本
 └── WORKSPACE_STATE.md                 # AI 代理 5 秒无缝接棒总账本
 ```

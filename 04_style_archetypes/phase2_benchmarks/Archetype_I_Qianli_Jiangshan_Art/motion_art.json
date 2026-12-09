@@ -1,0 +1,61 @@
+{
+  "1": {
+    "transition": "fade",
+    "transition_dur": 700
+  },
+  "2": {
+    "transition": {
+      "kind": "morph",
+      "dur": 1250
+    },
+    "steps": [
+      [
+        { "shape": "Core_Question_Bg", "preset": "float_up", "trigger": "auto", "delay": 250, "dur": 560 },
+        { "shape": "Core_Question", "preset": "float_up", "trigger": "with", "delay": 0, "dur": 560 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "fade",
+    "transition_dur": 680,
+    "lock_click": true,
+    "triggers": [
+      ["Btn_Blue", "Ans_Blue", "zoom_in"],
+      ["Btn_Green", "Ans_Green", "zoom_in"],
+      ["Btn_Ochre", "Ans_Ochre", "zoom_in"]
+    ]
+  },
+  "4": {
+    "transition": "pull_left",
+    "transition_dur": 720,
+    "steps": [
+      [
+        { "shape": "Gold_Ridge_Line", "preset": "wipe_ltr", "trigger": "click", "delay": 0, "dur": 920 }
+      ],
+      [
+        { "shape": "Step_1", "preset": "float_up", "trigger": "click", "delay": 0, "dur": 460 },
+        { "shape": "Step_2", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 460 },
+        { "shape": "Step_3", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 460 }
+      ]
+    ]
+  },
+  "5": {
+    "transition": "fade",
+    "transition_dur": 680,
+    "lock_click": true,
+    "scratch_cards": [
+      "Scratch_History"
+    ]
+  },
+  "6": {
+    "transition": "fade",
+    "transition_dur": 680,
+    "lock_click": true,
+    "quiz": {
+      "wrong": ["Opt_A", "Opt_C"],
+      "right": [
+        ["Opt_B", "Ans_Badge", "zoom_in"]
+      ]
+    }
+  }
+}

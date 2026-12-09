@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 21,
+    "notes_chars": 156,
+    "shape_count": 7,
+    "min_font_pt": 22.0,
+    "max_font_pt": 82.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "人美版五年级美术 千里江山 中国画里的矿物色彩",
+    "whitespace_pct": 15.8,
+    "margin_intrusion_pct": 43.9,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      232,
+      225,
+      209
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 23,
+    "notes_chars": 162,
+    "shape_count": 5,
+    "min_font_pt": 30.0,
+    "max_font_pt": 38.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "千里江山 为什么九百年前的画，\n今天依然翠绿如新？",
+    "whitespace_pct": 8.3,
+    "margin_intrusion_pct": 60.5,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      223,
+      216,
+      197
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 15,
+    "notes_chars": 228,
+    "shape_count": 16,
+    "min_font_pt": 22.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "寻色入画 · 矿物密码 石青 石绿 赭石",
+    "whitespace_pct": 50.4,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 48,
+    "notes_chars": 227,
+    "shape_count": 8,
+    "min_font_pt": 22.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "青绿设色 · 三层叠染 一 · 勾墨骨\n淡墨勾勒山石轮廓 二 · 托赭石\n暖赭打底托出厚重 三 · 罩青绿\n石绿石青层层敷染",
+    "whitespace_pct": 43.1,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 35,
+    "notes_chars": 229,
+    "shape_count": 7,
+    "min_font_pt": 22.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "少年画师 · 千古绝唱 北宋 18 岁少年王希孟\n半年绘就近 12 米巨卷\n故宫博物院藏",
+    "whitespace_pct": 54.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 53,
+    "notes_chars": 218,
+    "shape_count": 11,
+    "min_font_pt": 24.0,
+    "max_font_pt": 27.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "画青绿山水时，为什么要先在底下涂一层暖暖的赭石色？ 为了把墨线盖住 冷暖相衬，让青绿更厚重明亮 因为绿色颜料不够",
+    "whitespace_pct": 61.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]
