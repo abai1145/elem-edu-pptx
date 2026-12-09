@@ -871,7 +871,11 @@ async function buildTextTextureFill(srcImagePath, outPngPath, {
   fontFamily = "Noto Serif SC, Microsoft YaHei",
   shadowHex = "#3E3B63",
 } = {}) {
-  const imgBuf = await sharp(srcImagePath).resize(wPx, hPx, { fit: "cover" }).modulate({ saturation: 1.18 }).png().toBuffer();
+  const imgBuf = await sharp(srcImagePath)
+    .resize(wPx, hPx, { fit: "cover" })
+    .modulate({ brightness: 1.16, saturation: 1.22 })
+    .png()
+    .toBuffer();
   const b64 = imgBuf.toString("base64");
   const svg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
@@ -882,11 +886,14 @@ async function buildTextTextureFill(srcImagePath, outPngPath, {
               font-family="${fontFamily}" font-weight="900" font-size="${fontSizePx}" fill="white">${text}</text>
       </mask>
       <filter id="typeShadow" x="-10%" y="-10%" width="120%" height="120%">
-        <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="${shadowHex}" flood-opacity="0.24"/>
+        <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="${shadowHex}" flood-opacity="0.28"/>
       </filter>
     </defs>
     <g filter="url(#typeShadow)">
       <image href="data:image/png;base64,${b64}" x="0" y="0" width="${wPx}" height="${hPx}" mask="url(#txtFillMask)"/>
+      <text x="50%" y="52%" text-anchor="middle" dominant-baseline="central"
+            font-family="${fontFamily}" font-weight="900" font-size="${fontSizePx}"
+            fill="none" stroke="#FFF6EA" stroke-opacity="0.34" stroke-width="3.5">${text}</text>
     </g>
   </svg>`;
   const raw = renderSvgToPng(svg, outPngPath, wPx);
@@ -992,6 +999,312 @@ function buildSwissCrosshairGrid(outPath, {
   return renderSvgToPng(svg, outPath, wPx);
 }
 
+// ============================================================================
+// [v6.1] Android 12+ Material You ("Monet") Dynamic Tonal Palette Engine
+// ============================================================================
+function _srgbToLinear(c) {
+  c /= 255;
+  return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+}
+function _linearToSrgb8(c) {
+  const v = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+  return Math.round(Math.max(0, Math.min(1, v)) * 255);
+}
+function _rgbToOklch(r, g, b) {
+  const lr = _srgbToLinear(r), lg = _srgbToLinear(g), lb = _srgbToLinear(b);
+  const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
+  const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
+  const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
+  const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  const C = Math.sqrt(A * A + B * B);
+  const H = ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360;
+  return { L, C, H };
+}
+function _oklchToLinearRgb(L, C, H) {
+  const rad = (H * Math.PI) / 180;
+  const a = C * Math.cos(rad), b = C * Math.sin(rad);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+  return [
+    +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
+  ];
+}
+function _oklchToneHex(L, targetC, H) {
+  let lo = 0, hi = targetC;
+  for (let i = 0; i < 14; i++) {
+    const mid = (lo + hi) * 0.5;
+    const [r, g, b] = _oklchToLinearRgb(L, mid, H);
+    if (r >= -0.001 && r <= 1.001 && g >= -0.001 && g <= 1.001 && b >= -0.001 && b <= 1.001) {
+      lo = mid;
+    } else {
+      hi = mid;
+    }
+  }
+  const [lr, lg, lb] = _oklchToLinearRgb(L, lo, H);
+  return [_linearToSrgb8(lr), _linearToSrgb8(lg), _linearToSrgb8(lb)]
+    .map((v) => v.toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+}
+
+/**
+ * Android 12+ Material You ("Monet") Dynamic Theme Palette Extractor.
+ * Derives 5 harmonious perceptual tonal palettes (Primary, Secondary, Tertiary, Neutral Surface, Neutral Variant)
+ * from either a wallpaper/hero image path OR a `#HEX` seed color. Returns 6-char uppercase HEX tokens ready for PptxGenJS.
+ */
+async function extractAndroidMonetPalette(seedOrImagePath, {
+  tertiaryShiftDeg = 65,
+} = {}) {
+  let seedHex = "B86B35";
+  const str = String(seedOrImagePath || "").trim();
+  if (/^#?[0-9a-fA-F]{6}$/.test(str)) {
+    seedHex = str.replace("#", "").toUpperCase();
+  } else if (str && fs.existsSync(str)) {
+    const { data } = await sharp(str).resize(64, 64, { fit: "cover" }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    // Score pixels by perceptual chroma in mid-luminance range (Android Monet wallpaper quantization spirit)
+    const buckets = new Map();
+    for (let i = 0; i < data.length; i += 3) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const { L, C, H } = _rgbToOklch(r, g, b);
+      if (L < 0.22 || L > 0.88 || C < 0.035) continue;
+      const hBin = Math.round(H / 15) % 24;
+      const prev = buckets.get(hBin) || { score: 0, rSum: 0, gSum: 0, bSum: 0, n: 0 };
+      const weight = C * (1 - Math.abs(L - 0.56));
+      prev.score += weight;
+      prev.rSum += r; prev.gSum += g; prev.bSum += b; prev.n += 1;
+      buckets.set(hBin, prev);
+    }
+    let best = null;
+    for (const b of buckets.values()) {
+      if (!best || b.score > best.score) best = b;
+    }
+    if (best && best.n > 0) {
+      seedHex = [best.rSum / best.n, best.gSum / best.n, best.bSum / best.n]
+        .map((v) => Math.round(v).toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+    }
+  }
+
+  const sr = parseInt(seedHex.slice(0, 2), 16);
+  const sg = parseInt(seedHex.slice(2, 4), 16);
+  const sb = parseInt(seedHex.slice(4, 6), 16);
+  const seedOklch = _rgbToOklch(sr, sg, sb);
+  const H1 = seedOklch.H;
+  const H3 = (H1 + tertiaryShiftDeg + 360) % 360;
+  const baseC = Math.max(0.11, Math.min(0.165, seedOklch.C || 0.13));
+
+  return {
+    seed: seedHex,
+    hueDeg: Math.round(H1),
+    // Neutral 1: Warm/cool seed-tinted surfaces (never sterile pure #FFFFFF or dead #000000)
+    surface: _oklchToneHex(0.982, 0.010, H1),
+    surfaceContainerLow: _oklchToneHex(0.958, 0.014, H1),
+    surfaceContainer: _oklchToneHex(0.932, 0.018, H1),
+    surfaceContainerHigh: _oklchToneHex(0.896, 0.022, H1),
+    surfaceDim: _oklchToneHex(0.915, 0.016, H1),
+    onSurface: _oklchToneHex(0.205, 0.018, H1),
+    inverseSurface: _oklchToneHex(0.245, 0.028, H1),
+    inverseOnSurface: _oklchToneHex(0.955, 0.012, H1),
+    // Neutral 2: Subtle secondary copy & Swiss 0.5pt hairlines
+    onSurfaceVariant: _oklchToneHex(0.415, 0.026, H1),
+    outline: _oklchToneHex(0.585, 0.024, H1),
+    outlineVariant: _oklchToneHex(0.835, 0.020, H1),
+    // Accent 1: Primary & signature Monet pastel Primary Container
+    primary: _oklchToneHex(0.475, baseC, H1),
+    onPrimary: "FFFFFF",
+    primaryContainer: _oklchToneHex(0.902, baseC * 0.42, H1),
+    onPrimaryContainer: _oklchToneHex(0.255, baseC * 0.68, H1),
+    inversePrimary: _oklchToneHex(0.815, baseC * 0.72, H1),
+    // Accent 2: Muted same-hue Secondary
+    secondary: _oklchToneHex(0.495, 0.055, H1),
+    onSecondary: "FFFFFF",
+    secondaryContainer: _oklchToneHex(0.908, 0.032, H1),
+    onSecondaryContainer: _oklchToneHex(0.265, 0.045, H1),
+    // Accent 3: Shifted-hue Tertiary accent for organic vitality
+    tertiary: _oklchToneHex(0.485, 0.105, H3),
+    onTertiary: "FFFFFF",
+    tertiaryContainer: _oklchToneHex(0.908, 0.048, H3),
+    onTertiaryContainer: _oklchToneHex(0.265, 0.075, H3),
+  };
+}
+
+// ============================================================================
+// [v6.1] High-Aesthetic Display Typography Engine (for Covers, Chapters & Hero Callouts)
+// ============================================================================
+const DISPLAY_FONT_SPECS = {
+  xiaowei: {
+    file: "ZCOOLXiaoWei-Regular.ttf",
+    family: "ZCOOL XiaoWei",
+    url: "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/zcoolxiaowei/ZCOOLXiaoWei-Regular.ttf",
+    winFallback: ["C:\\Windows\\Fonts\\STZHONGS.TTF", "STZhongsong"],
+  },
+  wenkai: {
+    file: "LXGWWenKaiMonoTC-Regular.ttf",
+    family: "LXGW WenKai Mono TC",
+    url: "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/lxgwwenkaimonotc/LXGWWenKaiMonoTC-Regular.ttf",
+    winFallback: ["C:\\Windows\\Fonts\\STKAITI.TTF", "STKaiti"],
+  },
+  shufa: {
+    file: "MaShanZheng-Regular.ttf",
+    family: "Ma Shan Zheng",
+    url: "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+    winFallback: ["C:\\Windows\\Fonts\\STXINGKA.TTF", "STXingkai"],
+  },
+  hand: {
+    file: "LongCang-Regular.ttf",
+    family: "Long Cang",
+    url: "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/longcang/LongCang-Regular.ttf",
+    winFallback: ["C:\\Windows\\Fonts\\FZSTK.TTF", "FZShuTi"],
+  },
+  kuaile: {
+    file: "ZCOOLKuaiLe-Regular.ttf",
+    family: "ZCOOL KuaiLe",
+    url: "https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/zcoolkuaile/ZCOOLKuaiLe-Regular.ttf",
+    winFallback: ["C:\\Windows\\Fonts\\FZYTK.TTF", "FZYaoTi"],
+  },
+};
+
+async function ensureDisplayFont(preset = "xiaowei") {
+  const spec = DISPLAY_FONT_SPECS[preset] || DISPLAY_FONT_SPECS.xiaowei;
+  const fontsDir = path.join(VAULT_DIR, "fonts");
+  fs.mkdirSync(fontsDir, { recursive: true });
+  const localPath = path.join(fontsDir, spec.file);
+  if (fs.existsSync(localPath) && fs.statSync(localPath).size > 100000) {
+    return { fontPath: localPath, family: spec.family };
+  }
+  try {
+    const res = await fetch(spec.url, { signal: AbortSignal.timeout(12000) });
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 100000) {
+        fs.writeFileSync(localPath, buf);
+        return { fontPath: localPath, family: spec.family };
+      }
+    }
+  } catch (_) {}
+  if (fs.existsSync(spec.winFallback[0])) {
+    return { fontPath: spec.winFallback[0], family: spec.winFallback[1] };
+  }
+  return { fontPath: null, family: "Microsoft YaHei" };
+}
+
+function _xmlEsc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/**
+ * Render crisp 4K transparent display typography for special focal spots (cover titles, chapter heroes, poetic callouts).
+ * Supports Vol. 06 mastery modes:
+ *   - `mode: "clean"`: crisp editorial display title
+ *   - `mode: "staggered"`: Vol. 06 calligraphy single-character vertical stagger + tight bite + optional cinnabar seal (`sealText`)
+ *   - `mode: "contrast"`: Vol. 06 light-vs-bold scale/color contrast (`"前缀轻词|核心高亮大词"`)
+ *   - `mode: "fadeBottom"`: Vol. 06 bottom gradient dissolve for 3D Z-axis foreground interleaving
+ * Returns `{ path, width, height, aspect }` after auto-trimming transparent margins so placement is 100% distortion-free!
+ */
+async function renderArtDisplayType(text, outPngPath, {
+  preset = "xiaowei",
+  mode = "clean",
+  fontSizePx = 156,
+  colorHex = "#241E1A",
+  accentHex = "#A84E24",
+  sealText = "",
+  sealBgHex = "#B83B28",
+  letterSpacingPx = 2,
+} = {}) {
+  const { fontPath, family } = await ensureDisplayFont(preset);
+  const col = colorHex.startsWith("#") ? colorHex : `#${colorHex}`;
+  const acc = accentHex.startsWith("#") ? accentHex : `#${accentHex}`;
+  const sealCol = sealBgHex.startsWith("#") ? sealBgHex : `#${sealBgHex}`;
+
+  const chars = Array.from(String(text));
+  const canvasW = Math.max(1400, chars.length * Math.round(fontSizePx * 1.18) + 420);
+  const canvasH = Math.round(fontSizePx * 2.5);
+  const baseY = Math.round(fontSizePx * 1.48);
+
+  let defs = "";
+  let fillAttr = `fill="${col}"`;
+  if (mode === "fadeBottom") {
+    defs = `<defs>
+      <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${col}" stop-opacity="1"/>
+        <stop offset="58%" stop-color="${col}" stop-opacity="0.92"/>
+        <stop offset="100%" stop-color="${col}" stop-opacity="0.14"/>
+      </linearGradient>
+    </defs>`;
+    fillAttr = `fill="url(#fadeG)"`;
+  }
+
+  let bodySvg = "";
+  if (mode === "staggered") {
+    // Vol. 06 Section 2.6: split each character with rhythmic up-down stagger & tight horizontal bite
+    const offsetsY = [0, 18, -12, 14, -8, 16, -6, 12];
+    const scales = [1.06, 0.94, 1.04, 0.96, 1.05, 0.95, 1.02, 0.97];
+    let curX = 80;
+    chars.forEach((ch, idx) => {
+      const dy = Math.round((offsetsY[idx % offsetsY.length] * fontSizePx) / 150);
+      const sc = scales[idx % scales.length];
+      const sz = Math.round(fontSizePx * sc);
+      bodySvg += `<text x="${curX}" y="${baseY + dy}" font-family="${_xmlEsc(family)}" font-size="${sz}" ${fillAttr}>${_xmlEsc(ch)}</text>`;
+      curX += Math.round(sz * (/[\u4e00-\u9fff]/.test(ch) ? 0.91 : 0.55));
+    });
+    if (sealText) {
+      const sChars = Array.from(sealText).slice(0, 2);
+      const sealW = Math.round(fontSizePx * 0.44);
+      const sealH = Math.round(fontSizePx * (sChars.length > 1 ? 0.82 : 0.48));
+      const sx = curX + Math.round(fontSizePx * 0.30);
+      const sy = baseY - Math.round(fontSizePx * 0.76);
+      bodySvg += `<rect x="${sx}" y="${sy}" width="${sealW}" height="${sealH}" rx="8" fill="${sealCol}"/>`;
+      bodySvg += `<rect x="${sx + 4}" y="${sy + 4}" width="${sealW - 8}" height="${sealH - 8}" rx="5" fill="none" stroke="#FFF6EE" stroke-width="2" stroke-opacity="0.75"/>`;
+      sChars.forEach((sc, i) => {
+        const ty = sy + Math.round(sealW * 0.74) + i * Math.round(sealW * 0.84);
+        bodySvg += `<text x="${sx + Math.round(sealW / 2)}" y="${ty}" text-anchor="middle" font-family="${_xmlEsc(family)}" font-size="${Math.round(sealW * 0.64)}" fill="#FFF9F2">${_xmlEsc(sc)}</text>`;
+      });
+    }
+  } else if (mode === "contrast" && String(text).includes("|")) {
+    const [partA, partB] = String(text).split("|");
+    const smallSz = Math.round(fontSizePx * 0.66);
+    bodySvg = `<text x="80" y="${baseY}" font-family="${_xmlEsc(family)}">` +
+      `<tspan font-size="${smallSz}" fill="${col}" fill-opacity="0.86">${_xmlEsc(partA)}</tspan>` +
+      `<tspan dx="${Math.round(fontSizePx * 0.12)}" font-size="${fontSizePx}" fill="${acc}">${_xmlEsc(partB)}</tspan>` +
+      `</text>`;
+  } else {
+    bodySvg = `<text x="80" y="${baseY}" font-family="${_xmlEsc(family)}" font-size="${fontSizePx}" letter-spacing="${letterSpacingPx}" ${fillAttr}>${_xmlEsc(text)}</text>`;
+  }
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasW}" height="${canvasH}" viewBox="0 0 ${canvasW} ${canvasH}">
+    ${defs}
+    ${bodySvg}
+  </svg>`;
+
+  const resvgOpts = {
+    fitTo: { mode: "width", value: canvasW },
+    font: fontPath
+      ? { fontFiles: [fontPath], loadSystemFonts: false, defaultFontFamily: family }
+      : { loadSystemFonts: true },
+  };
+  const rawPng = new Resvg(svg, resvgOpts).render().asPng();
+  fs.mkdirSync(path.dirname(outPngPath), { recursive: true });
+  const trimmed = await sharp(rawPng)
+    .trim({ threshold: 1 })
+    .extend({ top: 10, bottom: 10, left: 10, right: 10, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+    .png({ compressionLevel: 9 })
+    .toBuffer({ resolveWithObject: true });
+  fs.writeFileSync(outPngPath, trimmed.data);
+  return {
+    path: outPngPath,
+    width: trimmed.info.width,
+    height: trimmed.info.height,
+    aspect: +(trimmed.info.width / trimmed.info.height).toFixed(4),
+  };
+}
+
 module.exports = {
   VAULT_DIR,
   renderSvgToPng,
@@ -1021,6 +1334,9 @@ module.exports = {
   computeInfiniteCanvasCamera,
   buildDuotoneHalftone,
   buildSwissCrosshairGrid,
+  extractAndroidMonetPalette,
+  ensureDisplayFont,
+  renderArtDisplayType,
   texturePath,
   eduVectorPath,
 };

@@ -1,8 +1,8 @@
 {
   "name": "elem-edu-pptx",
   "displayName": "Elem-Edu & Studio PPTX Craft",
-  "version": "6.0.0",
-  "description": "高审美与小学教育全科原生 PPT 创作插件：内置反 AI 味人话与视觉破局提示词注入、真莫奈外光色彩与非套路切片/漫游组件、108 站零死链资源图谱、丝滑 OOXML 动效引擎及 4K 单图隔离质检。",
+  "version": "6.1.0",
+  "description": "高审美与小学教育全科原生 PPT 创作插件：内置反 AI 味人话与非套路破局提示词注入、Android Material You 莫奈动态主题色阶引擎、5 款开源高颜值展示字体排版器、108 站零死链资源图谱、丝滑 OOXML 动效及 4K 单图隔离质检。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "用非套路杂志风与一页一景丰富配图，设计一份高审美主题 PPT",

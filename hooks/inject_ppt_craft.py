@@ -15,11 +15,11 @@ PPT_TRIGGER_RE = re.compile(
     re.IGNORECASE,
 )
 
-CRAFT_PROMPT_CAPSULE = """[elem-edu-pptx v6.0 插件 · 去 AI 味与新一代非套路破局提示词注入]
-1. 【去 AI 味人话五律】：严禁生造“XX法/三把钥匙/破冰诊断/课眼锚点/赋能/抓手/闭环”等八股黑话，用松弛朴素的真人语言直指具体事物；封面、名画页、提问页彻底删掉顶栏横线与流水账眉标；严禁在卡片角落贴“待改造原句01/静态示例/注：统计自文本编码对照”等猎奇小字，不编造假数据脚注（口语讲稿入 Notes）。
-2. 【反老套圆角框拼盘】：拒绝退回“顶线 + 左字右图 + 等宽圆角矩形(roundRect) + 旧翻牌拼盘”惯性！非按钮页至少 60%~70% 实现“零 roundRect 塑料框”，灵活组合：瑞士细丝十字准星坐标轴(buildSwissCrosshairGrid)、巨字出血 22% 豁口排文、错位百叶竖条切片(buildSplitSliceArtwork + Morph 合拢)、笔画物理嵌景大字(buildTextTextureFill)、双色调网点统一杂照(buildDuotoneHalftone)、4000px 无限画布一镜到底漫游(computeInfiniteCanvasCamera + Morph)、半藏行星旋转轮盘导航、四层静止 X 光滑动透视带或时间滑块连续演化。
-3. 【真色彩光学与一页一景】：极简主线用纯净底+单主色；莫奈/印象派支线须呈现多焦点色光并置弥散与紫罗兰/群青有色柔影(buildImpressionistMeshBg / buildMonetCanvasFromImage + 74% 磨砂白透层)，禁涂死墨绿/纯黑扁平大块。严格执行“一页一景”五源配额（单幅主图全套<=2次，穿插 2~3 页 0 图纯字负空间呼吸页）。
-4. 【单图隔离毒舌质检】：构建后运行 validate.py，并派 `ppt-taste-critic`（或轻快子代理）运行 `render_and_audit.py` 仅读单张 4K `contact_sheet.jpg` 严查 AI 造词腔、单图偷懒复用与版面细节。"""
+CRAFT_PROMPT_CAPSULE = """[elem-edu-pptx v6.1 插件 · 去 AI 味、安卓莫奈取色、特殊高颜值字体与非套路破局提示词注入]
+1. 【去 AI 味人话五律 & 观点型标题】：标题直接传达观点（勿只写名词标签），正文按“砍·抽·转”紧扣核心点；严禁生造“XX法/三把钥匙/破冰诊断/课眼锚点/赋能/抓手/闭环”等八股黑话，用松弛朴素的真人语言；封面、章节、大图页与提问页删掉顶栏横线与流水账眉标；严禁在角落贴“待改造原句01/注：统计自文本编码对照”等猎奇小字（口语讲稿入 Notes）。
+2. 【特殊位置高颜值字体 & 封面章节 6 大破局】：拒绝全篇呆板单一微软雅黑！在封面主标题、章节大字、金句题签、手写批注等特殊焦点处调用 `renderArtDisplayType`（`xiaowei`站酷小薇体 / `wenkai`霞鹜文楷 / `shufa`马善政书法单字错落+印章 / `hand`龙藏手写 / `kuaile`站酷快乐体，配合 `mode: "staggered" | "contrast" | "fadeBottom"`），引文与大数字混搭 `STKaiti`、`STZhongsong`、`Georgia`、`Bahnschrift`；章节过渡页须用 `inverseSurface` 强反差或巨号镂空与正文形成强区隔。
+3. 【Android 莫奈动态主题取色 & 一页一景】：“莫奈取色”首选调用 `extractAndroidMonetPalette(heroImgOrSeedHex)` 生成 Android Material You 五轨同源色阶（微染主题色温的 `surface` 底、柔和粉彩 `primaryContainer / tertiaryContainer` 配同系深字、深色 `inverseSurface`，美育写景可并用 `buildImpressionistMeshBg`）。严格执行“一页一景”（单幅主图全套<=2次，穿插 0 图纯大字负空间呼吸页）。
+4. 【反老套圆角框拼盘 & 单图隔离质检】：非按钮页大多保持“零 roundRect 塑料框”，灵活组合瑞士细丝十字坐标网(`buildSwissCrosshairGrid`)、错位百叶切片(`buildSplitSliceArtwork`+Morph)、笔画嵌景大字(`buildTextTextureFill`)、双色调网点(`buildDuotoneHalftone`)、无限画布漫游(`computeInfiniteCanvasCamera`+Morph)等；构建后跑 `validate.py`，并派 `ppt-taste-critic` 仅读单张 4K `contact_sheet.jpg` 严查。"""
 
 
 def _emit_utf8(obj: dict) -> None:

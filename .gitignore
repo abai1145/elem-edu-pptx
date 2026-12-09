@@ -15,9 +15,11 @@ _export_com.ps1
 *.mp4
 *.wav
 
-# Generated local vault binaries & online caches (rebuilt in <1s by `setup.ps1` / `setup.sh`)
+# Generated local vault binaries, display font binaries & online caches (rebuilt/fetched automatically)
 03_asset_vault/textures/*.png
 03_asset_vault/edu_vectors/*.png
+03_asset_vault/fonts/*.ttf
+03_asset_vault/fonts/*.otf
 03_asset_vault/icons/*
 !03_asset_vault/icons/.gitkeep
 
@@ -29,6 +31,8 @@ _export_com.ps1
 04_style_archetypes/**/thumbs/
 05_showcase_decks/**/slide_*.png
 05_showcase_decks/**/svg_assets/
+05_showcase_decks/**/assets/
+05_showcase_decks/**/_audit_out/
 05_showcase_decks/**/*.mp4
 
 # Local pointers, Office temporary lock files & OS junk
