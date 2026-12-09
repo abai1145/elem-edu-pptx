@@ -4,10 +4,10 @@ description: >-
   Use when creating, redesigning, auditing, or evolving PowerPoint (.pptx / .potx) decks for Elementary Education (小学教育各学科课堂互动课件、古诗水墨画卷、低段绘本闯关、说课竞赛、五年制小教教研汇报与高信息密度毕业答辩) or any high-aesthetic Chinese presentation requiring native animations, rich transitions, zero AI clutter, and authentic Microsoft PowerPoint verification.
 ---
 
-# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v3.0 · 多流派模块化持久战版)
+# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v3.5 · 六大流派全满贯持久战版)
 
-> 沉淀自 **23 节高收藏比 B 站实战教程 4K 单图音画拆解**、**33 个零死链外部素材源与 15,486 个本地矢量管线**、**70 项 XSD + 24fps 微软原厂 OOXML 动态探针**，以及 **7 套跨流派真机双轮打磨闭环**。
-> 核心哲学：**70% 稳态美学骨架 + 30% 因题赋形独创留白** ｜ **零无意识废小字** ｜ **一句话丝滑原生动效** ｜ **子代理单图隔离审阅永不变蠢**。
+> 沉淀自 **25 节高收藏比 B 站实战教程 4K 单图音画拆解**、**33 个零死链外部素材源与 15,486 个本地矢量管线**、**70 项 XSD + 24fps 微软原厂 OOXML 动态探针**，以及 **10 套（含第二/三阶段 6 大门派全满贯 36 页全 `CLEAN`）真机多轮打磨闭环**。
+> 核心哲学：**70% 稳态美学骨架 + 30% 因题赋形独创留白** ｜ **零无意识废小字** ｜ **一句话丝滑复合动效与正误互动** ｜ **子代理单图隔离审阅永不变蠢**。
 
 ---
 
@@ -16,10 +16,10 @@ description: >-
 1. **流派选型与重内容（`110–180 字/页`）稳态构图**：必读 `references/ARCHETYPES_AND_DENSE.md`
    - 涵盖 **6 大视觉流派**（① 低段绘本童话与粉笔黑板流；② 东方水墨连绵长卷与古籍流；③ 数学理性几何推演流；④ 科学博物探究闯关流；⑤ 师范竞赛双导航说课流；⑥ 高密度学术教研与答辩流）及 **4 大重内容不崩盘构图武器**。
    - **反八股铁律**：严禁把所有课件锁死成“浅米底 + 左上角棕色圆角胶囊”！每次必须围绕具体课题设计 **30% 独创巧思位**（如荷叶水珠关卡标、朱砂金石方印、连绵山水跨页卷轴、直尺游标顶轴、课文意象演进目录）。
-2. **底材金库、田字格/拼音格与零白底矢量插画管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
-   - 告别单一“临场 AI 生图硬抠白底”！优先通过 `scripts/vault_helper.js` 秒调 `03_asset_vault` 常驻 1080p 肌理（宣纸/山水卷/水彩纸/护眼黑板/点阵纸/晨光弥散）、标准田字格/米字格/四线三格、本地 `15,486` 个绘本彩绘与异色双染 `Phosphor duotone` 图标，以及云端免 Key `Iconify 20万+` 与 `unDraw` 师生场景自动换色透明插画。
-3. **一句话丝滑原生动画、丰富切换与课堂触发器**：必读 `references/MOTION_AND_TRANSITIONS.md`
-   - 调用 `scripts/ppt_motion_kit.py` v3.0 一行注入 `23` 种版式绑定切换（`morph`、`push_left/up` 长卷推入、`page_curl` 3D 双页翻书、`curtains` 拉幕、`blinds_vert/horz` 百叶窗、`ripple` 水波、`pull_left`、`wipe_right`）+ `14` 种 `65%–70%` 阻尼减速进场预设（`float_up`、`wipe_ltr/btt`、`zoom_in`、`fly_bottom`）+ 单击错峰级联 `cascade` + 自由顺序课堂点击触发器 `triggers`。
+2. **底材金库、光学镂空蒙版与零白底矢量插画管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
+   - 告别单一“临场 AI 生图硬抠白底”！优先通过 `scripts/vault_helper.js` 秒调 `03_asset_vault` 常驻 1080p 肌理（宣纸/山水卷/水彩纸/护眼黑板/点阵纸/晨光弥散）、标准田字格/米字格/四线三格、**一行生成 1080p 光学聚光灯镂空遮罩 (`buildSpotlightMask`) 与巨字镂空画窗 (`buildKnockoutTextMask`)**、本地 `15,486` 个绘本彩绘与异色双染 `Phosphor duotone` 图标，以及云端免 Key `Iconify 20万+` 与 `unDraw` 师生场景自动换色透明插画。
+3. **一句话丝滑原生动画、路径位移、原位退场与正误双反馈互动题**：必读 `references/MOTION_AND_TRANSITIONS.md`
+   - 调用 `scripts/ppt_motion_kit.py` v3.5 一行注入 `23` 种切换（`morph`、`push_left/up`、`page_curl`、`curtains`、`blinds_vert/horz`、`ripple` 等）+ `24` 种动效预设（含 `65%–70%` 阻尼上浮/飞入、擦除生长、**单页阻尼路径移动 `move_by`**、**精确角度旋转 `spin`**、**脉冲呼吸 `scale_pop`**、**原位退场换新 `fade_out`**）+ 单击错峰级联 `cascade` + **希沃触屏防误翻页锁 `lock_click`** + **点错摇晃/点对放大揭晓的一句话 `quiz` 答题器**。
 
 ---
 

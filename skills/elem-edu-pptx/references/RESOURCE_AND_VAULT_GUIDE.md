@@ -54,6 +54,12 @@ const scenePng = await vault.fetchUndrawScene("education", "#1E3A5F", 900);
 
 // 7. 任意自定义创意 SVG（连绵山水卷轴、荷叶关卡标、精确几何扇形）秒转 300DPI 透明 PNG
 vault.renderSvgToPng(customSvgString, outPngPath, 1200);
+
+// 8. [v3.5 高阶视觉蒙版绝招] 一行生成 1080p 光学聚光灯圆形镂空暗罩（配 Morph 放大镜变焦巡航！）
+vault.buildSpotlightMask(spotPngPath, { cxIn: 8.4, cyIn: 3.85, rIn: 2.05, darkHex: "#152620", maskOpacity: 0.64, ringHex: "#D4A359" });
+
+// 9. [v3.5 高阶视觉蒙版绝招] 一行生成 1080p 书法巨字镂空画窗蒙版（透过笔画露出底层山水/叶脉纹理！）
+vault.buildKnockoutTextMask(koPngPath, { text: "脉", panelHex: "#F7F4EB", panelOpacity: 0.99, fontFamily: "Noto Serif SC", fontSizePx: 520, xPct: 76, yPct: 50 });
 ```
 
 ---

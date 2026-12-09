@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 47,
+    "notes_chars": 128,
+    "shape_count": 9,
+    "min_font_pt": 22.0,
+    "max_font_pt": 54.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "教科版四年级科学 · 植物单元 植物茎叶里的\n运输网 一滴水怎样从根部爬上枝头？ 田野观察手账 · 显微探索篇",
+    "whitespace_pct": 87.6,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      246,
+      242,
+      231
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 45,
+    "notes_chars": 125,
+    "shape_count": 12,
+    "min_font_pt": 21.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第一站 · 寻迹 02 植物的运输路线 ① 根部：吸收土壤水分 ② 茎干：向上输送水分 ③ 叶片：阳光制造养分",
+    "whitespace_pct": 70.6,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.05,
+    "bg_rgb": [
+      241,
+      236,
+      220
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 48,
+    "notes_chars": 164,
+    "shape_count": 11,
+    "min_font_pt": 21.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第二站 · 变焦 03 显微镜下的双行道 导管（自下而上）\n送根部水分到全株 筛管（自上而下）\n运叶片养分给根茎",
+    "whitespace_pct": 60.8,
+    "margin_intrusion_pct": 0.7,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      71,
+      83,
+      75
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 52,
+    "notes_chars": 164,
+    "shape_count": 10,
+    "min_font_pt": 21.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第三站 · 实验 04 红墨水芹菜实验 横切茎截面 实验猜想\n整根茎里面都通红？ 观察真相\n一圈整齐小红点——\n那就是导管！",
+    "whitespace_pct": 63.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      241,
+      236,
+      220
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 52,
+    "notes_chars": 170,
+    "shape_count": 11,
+    "min_font_pt": 21.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第四站 · 对比 05 茎里的两条运输线 导管 · 向上\n根 → 茎 → 叶\n运送水分和无机盐 筛管 · 向下\n叶 → 茎 → 根\n运送叶制造的养分",
+    "whitespace_pct": 76.9,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.9,
+    "bg_rgb": [
+      241,
+      236,
+      220
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 52,
+    "notes_chars": 207,
+    "shape_count": 9,
+    "min_font_pt": 21.0,
+    "max_font_pt": 30.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第五站 闯关 06 把白花插进蓝墨水里，\n哪部分最先变蓝？ 花瓣边缘 茎和花瓣里的细脉 整片叶子背面 导管在细脉里输水！",
+    "whitespace_pct": 67.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.05,
+    "bg_rgb": [
+      241,
+      236,
+      220
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]

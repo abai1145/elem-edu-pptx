@@ -1,0 +1,50 @@
+{
+  "2": {
+    "transition": "push_left",
+    "steps": [
+      [
+        { "shape": "Car_A", "preset": "move_by", "dx": 4.44, "dy": 0, "dur": 1250, "trigger": "click" },
+        { "shape": "Car_B", "preset": "move_by", "dx": -3.76, "dy": 0, "dur": 1250, "trigger": "with", "delay": 0 },
+        { "shape": "Track_A", "preset": "wipe_ltr", "dur": 1250, "trigger": "with", "delay": 0 },
+        { "shape": "Track_B", "preset": "wipe_rtl", "dur": 1250, "trigger": "with", "delay": 0 },
+        { "shape": "Meet_Flag", "preset": "zoom_in", "dur": 400, "trigger": "after", "delay": 60 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "fade",
+    "cascade": [
+      {
+        "shapes": ["Sum_A", "Sum_B", "Sum_Total"],
+        "preset": "float_up",
+        "stagger_ms": 120,
+        "dur": 460
+      }
+    ]
+  },
+  "4": {
+    "morph": 900,
+    "steps": [
+      [
+        { "shape": "Formula_Box", "preset": "scale_pop", "scale": 1.08, "dur": 480, "trigger": "click" }
+      ]
+    ]
+  },
+  "5": {
+    "transition": "wipe_right",
+    "steps": [
+      [
+        { "shape": "Wrong_Formula", "preset": "fade_out", "dur": 480, "trigger": "click" },
+        { "shape": "Right_Formula", "preset": "zoom_in", "dur": 460, "trigger": "after", "delay": 60 },
+        { "shape": "Clock_Icon", "preset": "spin", "deg": 360, "dur": 900, "trigger": "with", "delay": 0 }
+      ]
+    ]
+  },
+  "6": {
+    "transition": "blinds_vert",
+    "quiz": {
+      "wrong": ["Opt_A", "Opt_C"],
+      "right": [["Opt_B", "Quiz_Ans_Card", "zoom_in"]]
+    }
+  }
+}

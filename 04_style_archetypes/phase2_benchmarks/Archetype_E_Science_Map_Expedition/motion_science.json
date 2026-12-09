@@ -1,0 +1,64 @@
+{
+  "2": {
+    "transition": "fade",
+    "steps": [
+      [
+        { "shape": "S2_Step1", "preset": "float_up", "trigger": "click", "delay": 0, "dur": 460 },
+        { "shape": "S2_Icon1", "preset": "float_up", "trigger": "with", "delay": 0, "dur": 460 },
+        { "shape": "S2_Step2", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 460 },
+        { "shape": "S2_Icon2", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 460 },
+        { "shape": "S2_Step3", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 460 },
+        { "shape": "S2_Icon3", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 460 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "morph",
+    "transition_dur": 950,
+    "steps": [
+      [
+        { "shape": "S3_Title", "preset": "float_up", "trigger": "auto", "delay": 100, "dur": 460 },
+        { "shape": "S3_WaterCard", "preset": "float_up", "trigger": "with", "delay": 220, "dur": 460 },
+        { "shape": "S3_SugarCard", "preset": "float_up", "trigger": "with", "delay": 340, "dur": 460 }
+      ],
+      [
+        { "shape": "Water_Arrow", "preset": "move_by", "dx": 0.0, "dy": -1.1, "dur": 950, "trigger": "click" },
+        { "shape": "Sugar_Arrow", "preset": "move_by", "dx": 0.0, "dy": 1.1, "dur": 950, "trigger": "with", "delay": 0 }
+      ]
+    ]
+  },
+  "4": {
+    "transition": "fade",
+    "steps": [
+      [
+        { "shape": "Guess_Card", "preset": "fade_out", "dur": 420, "trigger": "click" },
+        { "shape": "Truth_Card", "preset": "zoom_in", "dur": 480, "trigger": "after", "delay": 60 },
+        { "shape": "S4_CrossSection", "preset": "zoom_in", "dur": 480, "trigger": "with", "delay": 60 },
+        { "shape": "S4_ScopeIcon", "preset": "scale_pop", "scale": 1.22, "dur": 520, "trigger": "with", "delay": 140 }
+      ]
+    ]
+  },
+  "5": {
+    "transition": "push_up",
+    "transition_dur": 850,
+    "steps": [
+      [
+        { "shape": "S5_LeftCard", "preset": "float_up", "dur": 460, "trigger": "click" },
+        { "shape": "S5_IconLeft", "preset": "float_up", "dur": 460, "trigger": "with", "delay": 0 },
+        { "shape": "Pipe_Water", "preset": "wipe_btt", "dur": 680, "trigger": "after", "delay": 60 }
+      ],
+      [
+        { "shape": "S5_RightCard", "preset": "float_up", "dur": 460, "trigger": "click" },
+        { "shape": "S5_IconRight", "preset": "float_up", "dur": 460, "trigger": "with", "delay": 0 },
+        { "shape": "Pipe_Sugar", "preset": "wipe_ttb", "dur": 680, "trigger": "after", "delay": 60 }
+      ]
+    ]
+  },
+  "6": {
+    "transition": "fade",
+    "quiz": {
+      "wrong": ["Opt_A", "Opt_C"],
+      "right": [["Opt_B", "Sci_Explain", "zoom_in"]]
+    }
+  }
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 67,
+    "notes_chars": 252,
+    "shape_count": 9,
+    "min_font_pt": 15.0,
+    "max_font_pt": 40.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "全国师范生教学技能大赛 · 随课赋色说课 《望洞庭》\n以画入诗 · 顺学而导教学设计 统编版小学语文四年级上册第六单元\n[唐] 刘禹锡   |   10 分钟说课展示",
+    "whitespace_pct": 48.9,
+    "margin_intrusion_pct": 48.2,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 151,
+    "notes_chars": 376,
+    "shape_count": 24,
+    "min_font_pt": 14.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 教材学情 02 目标重难 03 教学过程 04 板书评价 立足想象画面\n破解古诗跨度 单元坐标 · 四上六单元\n紧扣“想象画面”要素，聚焦写景抒情与比喻迁移。 字音识记基点 能自主预习",
+    "whitespace_pct": 86.9,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 163,
+    "notes_chars": 280,
+    "shape_count": 10,
+    "min_font_pt": 14.0,
+    "max_font_pt": 27.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 教材学情 02 目标重难 03 教学过程 04 板书评价 四维素养固本，双支架破重难 核心素养目标\n01 文化自信    涵泳秋月，体认山水韵。\n02 语言运用    正音识字，品析和",
+    "whitespace_pct": 39.5,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 156,
+    "notes_chars": 394,
+    "shape_count": 23,
+    "min_font_pt": 14.0,
+    "max_font_pt": 24.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 教材学情 02 目标重难 03 教学过程 04 板书评价 01 初读知韵 02 入画观景 03 品喻悟情 04 寻踪成诵 图1：米字格字源支架与青绿长卷跨页推入设计 字源稳基，长卷推入",
+    "whitespace_pct": 56.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 151,
+    "notes_chars": 358,
+    "shape_count": 28,
+    "min_font_pt": 14.0,
+    "max_font_pt": 23.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 教材学情 02 目标重难 03 教学过程 04 板书评价 01 初读知韵 02 入画观景 03 品喻悟情 04 寻踪成诵 图2：宋刻双页比喻支架与自由触发诗笺设计 图喻对照悟妙笔，盲盒",
+    "whitespace_pct": 55.6,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 161,
+    "notes_chars": 276,
+    "shape_count": 20,
+    "min_font_pt": 14.0,
+    "max_font_pt": 27.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 教材学情 02 目标重难 03 教学过程 04 板书评价 宋风板书凝诗魂，三线量规评优 望洞庭 · 刘禹锡 湖光秋月 — 两相和(静) 潭面无风 — 镜未磨(柔) 白银盘里 — 一青螺",
+    "whitespace_pct": 49.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]

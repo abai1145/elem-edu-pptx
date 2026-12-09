@@ -177,6 +177,71 @@ async function fetchUndrawScene(queryKeyword, accentHex = "#B85A3A", sizePx = 10
   return renderSvgToPng(svg, out, sizePx);
 }
 
+/**
+ * [NEW v2.5 Visual Move] Parametric Spotlight Cutout Mask (`1920x1080` PNG).
+ * Dims the slide with `darkHex` at `maskOpacity`, cutting out a soft-feathered circular spotlight
+ * centered at `(cxIn, cyIn)` with radius `rIn` (in inches on 13.333" x 7.5" widescreen).
+ * Pair with `!!Magnifier` Morph zoom for jaw-dropping microscope / map focus transitions!
+ */
+function buildSpotlightMask(outPath, { cxIn = 6.667, cyIn = 3.75, rIn = 2.1, darkHex = "#13221E", maskOpacity = 0.62, ringHex = "#D4A359" } = {}) {
+  const px = (v) => Math.round((v / 13.333) * 1920);
+  const py = (v) => Math.round((v / 7.5) * 1080);
+  const cx = px(cxIn), cy = py(cyIn), r = px(rIn);
+  const dCol = darkHex.startsWith("#") ? darkHex : `#${darkHex}`;
+  const rCol = ringHex.startsWith("#") ? ringHex : `#${ringHex}`;
+  // Outer full-canvas rect clockwise + inner circle counter-clockwise -> evenodd punches clean transparent hole!
+  const holePath = `M0,0 H1920 V1080 H0 Z M${cx - r},${cy} a${r},${r} 0 1,0 ${r * 2},0 a${r},${r} 0 1,0 -${r * 2},0 Z`;
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <radialGradient id="rimGlow" cx="${(cx / 1920 * 100).toFixed(2)}%" cy="${(cy / 1080 * 100).toFixed(2)}%" r="${(r * 1.18 / 1920 * 100).toFixed(2)}%">
+        <stop offset="78%" stop-color="${dCol}" stop-opacity="0"/>
+        <stop offset="100%" stop-color="${dCol}" stop-opacity="${(maskOpacity * 0.45).toFixed(2)}"/>
+      </radialGradient>
+    </defs>
+    <path d="${holePath}" fill="${dCol}" fill-opacity="${maskOpacity}" fill-rule="evenodd"/>
+    <rect width="1920" height="1080" fill="url(#rimGlow)"/>
+    <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="${rCol}" stroke-width="5" stroke-opacity="0.88"/>
+    <circle cx="${cx}" cy="${cy}" r="${r + 14}" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.32" stroke-dasharray="10,8"/>
+  </svg>`;
+  return renderSvgToPng(svg, outPath, 1920);
+}
+
+/**
+ * [NEW v2.5 Visual Move] Knockout Typography Mask (`1920x1080` or partial panel PNG).
+ * Creates a clean solid/translucent cover panel with giant Chinese character(s) punched out as a transparent window,
+ * allowing underlying landscape/artwork to shine through the strokes!
+ */
+function buildKnockoutTextMask(outPath, {
+  text = "山川",
+  panelHex = "#FAF8F2",
+  panelOpacity = 0.90,
+  fontFamily = "Noto Serif SC",
+  fontSizePx = 360,
+  xPct = 50,
+  yPct = 54,
+} = {}) {
+  const pCol = panelHex.startsWith("#") ? panelHex : `#${panelHex}`;
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <mask id="koMask">
+        <rect width="1920" height="1080" fill="white"/>
+        <text x="${xPct}%" y="${yPct}%" text-anchor="middle" dominant-baseline="central"
+              font-family="${fontFamily}" font-weight="900" font-size="${fontSizePx}" letter-spacing="18" fill="black">${text}</text>
+      </mask>
+    </defs>
+    <rect width="1920" height="1080" fill="${pCol}" fill-opacity="${panelOpacity}" mask="url(#koMask)"/>
+  </svg>`;
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const resvg = new Resvg(svg, {
+    fitTo: { mode: "width", value: 1920 },
+    font: { loadSystemFonts: true },
+  });
+  fs.writeFileSync(outPath, resvg.render().asPng());
+  return outPath;
+}
+
 function texturePath(name) {
   return path.join(VAULT_DIR, "textures", name.endsWith(".png") ? name : `${name}.png`);
 }
@@ -194,6 +259,8 @@ module.exports = {
   renderLucide,
   fetchOnlineIconify,
   fetchUndrawScene,
+  buildSpotlightMask,
+  buildKnockoutTextMask,
   texturePath,
   eduVectorPath,
 };

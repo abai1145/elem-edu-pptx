@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 30,
+    "notes_chars": 123,
+    "shape_count": 7,
+    "min_font_pt": 22.0,
+    "max_font_pt": 64.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "人教版数学 · 五年级上册 相遇问题 同时出发 · 相向而行 · 找准速度和",
+    "whitespace_pct": 91.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.38,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 45,
+    "notes_chars": 120,
+    "shape_count": 17,
+    "min_font_pt": 22.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "情境导入 同时相向而行，几分相遇？ 甲 65 米/分，乙 55 米/分，相距 480 米。 甲地 乙地 480 米",
+    "whitespace_pct": 91.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.59,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 50,
+    "notes_chars": 129,
+    "shape_count": 18,
+    "min_font_pt": 22.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "动态演示 4 分钟相遇，路程怎么拆？ 65 65 65 65 55 55 55 55 甲：65 × 4 乙：55 × 4 总：480 米",
+    "whitespace_pct": 83.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 3.69,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 54,
+    "notes_chars": 141,
+    "shape_count": 18,
+    "min_font_pt": 22.0,
+    "max_font_pt": 38.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "模型推导 1 分钟合走一段：速度和 65 55 65 55 65 55 65 55 120米 速度和 × 时间\n(65 + 55) × 4 = 480",
+    "whitespace_pct": 83.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 3.74,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 54,
+    "notes_chars": 131,
+    "shape_count": 9,
+    "min_font_pt": 22.0,
+    "max_font_pt": 40.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "易错辨析 这样列式对吗？ 正解：同走 4 分\n(65 + 55) × 4 = 480 错解：漏乘乙时间\n65 × 4 + 55 = 315 同走4分",
+    "whitespace_pct": 91.3,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.33,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 54,
+    "notes_chars": 168,
+    "shape_count": 8,
+    "min_font_pt": 22.0,
+    "max_font_pt": 64.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "闯关挑战 540米 甲50 乙40 几分相遇？ A  540 ÷ 50 B  540 ÷ (50 + 40) C  540 ÷ (50 - 40) 时间\n6 分",
+    "whitespace_pct": 90.0,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.14,
+    "bg_rgb": [
+      250,
+      252,
+      255
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]
