@@ -1,0 +1,99 @@
+{
+  "2": {
+    "transition": "pull_left",
+    "steps": [
+      [
+        { "shape": "S2_Dot1",  "preset": "float_up", "trigger": "click", "delay": 0,   "dur": 480 },
+        { "shape": "S2_Icon1", "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+        { "shape": "S2_Term1", "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+        { "shape": "S2_Desc1", "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+        { "shape": "S2_Rule1", "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+
+        { "shape": "S2_Dot2",  "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S2_Icon2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S2_Term2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S2_Desc2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S2_Rule2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+
+        { "shape": "S2_Dot3",  "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 },
+        { "shape": "S2_Icon3", "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 },
+        { "shape": "S2_Term3", "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 },
+        { "shape": "S2_Desc3", "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "fade",
+    "steps": [
+      [
+        { "shape": "S3_Bar1", "preset": "wipe_btt", "trigger": "click", "delay": 0,   "dur": 520 },
+        { "shape": "S3_Val1", "preset": "fade",     "trigger": "with",  "delay": 260, "dur": 300 },
+        { "shape": "S3_Bar2", "preset": "wipe_btt", "trigger": "with",  "delay": 100, "dur": 520 },
+        { "shape": "S3_Val2", "preset": "fade",     "trigger": "with",  "delay": 360, "dur": 300 },
+        { "shape": "S3_Bar3", "preset": "wipe_btt", "trigger": "with",  "delay": 200, "dur": 520 },
+        { "shape": "S3_Val3", "preset": "fade",     "trigger": "with",  "delay": 460, "dur": 300 },
+        { "shape": "S3_Bar4", "preset": "wipe_btt", "trigger": "with",  "delay": 300, "dur": 520 },
+        { "shape": "S3_Val4", "preset": "fade",     "trigger": "with",  "delay": 560, "dur": 300 },
+
+        { "shape": "S3_CalloutLine", "preset": "wipe_rtl", "trigger": "after", "delay": 80,  "dur": 360 },
+        { "shape": "S3_CalloutDot",  "preset": "zoom_in",  "trigger": "with",  "delay": 180, "dur": 320 },
+        { "shape": "S3_CalloutBox",  "preset": "float_up", "trigger": "with",  "delay": 180, "dur": 440 }
+      ]
+    ]
+  },
+  "4": {
+    "transition": "blinds_vert",
+    "cascade": [
+      {
+        "shapes": ["S4_Bento1", "S4_Bento2", "S4_Bento3", "S4_Bento4"],
+        "preset": "fly_bottom",
+        "stagger_ms": 120,
+        "dur": 520
+      }
+    ],
+    "steps": [
+      [
+        { "shape": "S4_Bento1_Badge", "preset": "fade", "trigger": "auto", "delay": 20,  "dur": 320 },
+        { "shape": "S4_Icon1",        "preset": "fade", "trigger": "with", "delay": 20,  "dur": 320 },
+        { "shape": "S4_Icon2",        "preset": "fade", "trigger": "with", "delay": 100, "dur": 320 },
+        { "shape": "S4_Icon3",        "preset": "fade", "trigger": "with", "delay": 180, "dur": 320 },
+        { "shape": "S4_Icon4",        "preset": "fade", "trigger": "with", "delay": 260, "dur": 320 }
+      ]
+    ]
+  },
+  "5": {
+    "transition": "push_up",
+    "steps": [
+      [
+        { "shape": "S5_Belt",     "preset": "wipe_ltr", "trigger": "click", "delay": 0,   "dur": 560 },
+        { "shape": "S5_BeltIcon", "preset": "fade",     "trigger": "with",  "delay": 380, "dur": 320 }
+      ],
+      [
+        { "shape": "S5_Icon1", "preset": "float_up", "trigger": "click", "delay": 0,   "dur": 480 },
+        { "shape": "S5_Head1", "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+        { "shape": "S5_Line1", "preset": "wipe_ltr", "trigger": "with",  "delay": 0,   "dur": 420 },
+        { "shape": "S5_Col1",  "preset": "float_up", "trigger": "with",  "delay": 0,   "dur": 480 },
+
+        { "shape": "S5_Icon2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S5_Head2", "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+        { "shape": "S5_Line2", "preset": "wipe_ltr", "trigger": "with",  "delay": 130, "dur": 420 },
+        { "shape": "S5_Col2",  "preset": "float_up", "trigger": "with",  "delay": 130, "dur": 480 },
+
+        { "shape": "S5_Icon3", "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 },
+        { "shape": "S5_Head3", "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 },
+        { "shape": "S5_Line3", "preset": "wipe_ltr", "trigger": "with",  "delay": 260, "dur": 420 },
+        { "shape": "S5_Col3",  "preset": "float_up", "trigger": "with",  "delay": 260, "dur": 480 }
+      ]
+    ]
+  },
+  "6": {
+    "transition": "fade",
+    "steps": [
+      [
+        { "shape": "S6_QuoteBox",  "preset": "float_up", "trigger": "click", "delay": 0,  "dur": 500 },
+        { "shape": "S6_QuoteBar",  "preset": "wipe_btt", "trigger": "with",  "delay": 0,  "dur": 460 },
+        { "shape": "S6_QuoteIcon", "preset": "float_up", "trigger": "with",  "delay": 60, "dur": 460 }
+      ]
+    ]
+  }
+}

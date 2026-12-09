@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 22,
+    "notes_chars": 157,
+    "shape_count": 7,
+    "min_font_pt": 21.0,
+    "max_font_pt": 88.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "诵诗 望洞庭 [唐] 刘禹锡 秋月映平湖 · 山水入长卷",
+    "whitespace_pct": 58.1,
+    "margin_intrusion_pct": 34.2,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      245,
+      241,
+      232
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 39,
+    "notes_chars": 213,
+    "shape_count": 16,
+    "min_font_pt": 21.0,
+    "max_font_pt": 92.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "识字 初读识字 tán 潭 潭面\n深水池\n诗中指洞庭湖面 luó 螺 青螺\n青绿色的螺\n借指湖中君山",
+    "whitespace_pct": 51.3,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 50,
+    "notes_chars": 195,
+    "shape_count": 9,
+    "min_font_pt": 21.0,
+    "max_font_pt": 44.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "入画 近观湖月 湖光秋月两相和，潭面无风镜未磨。 ● 两相和：水月交融，柔和宁静 ● 镜未磨：无风朦胧，如古铜镜",
+    "whitespace_pct": 57.0,
+    "margin_intrusion_pct": 32.1,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      240,
+      234,
+      218
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 48,
+    "notes_chars": 190,
+    "shape_count": 9,
+    "min_font_pt": 21.0,
+    "max_font_pt": 44.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "入画 遥望山水 遥望洞庭山水翠，白银盘里一青螺。 ● 白银盘：月下澄澈银白湖面 ● 一青螺：湖心苍翠秀美君山",
+    "whitespace_pct": 51.5,
+    "margin_intrusion_pct": 31.7,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      240,
+      234,
+      218
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 44,
+    "notes_chars": 202,
+    "shape_count": 10,
+    "min_font_pt": 21.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "品喻 妙喻赏析 白银盘托青螺 洞庭湖面  →  白银盘 翠绿君山  →  一青螺 ◆ 以小见大\n八百里湖山化作案头珍玩",
+    "whitespace_pct": 47.0,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 42,
+    "notes_chars": 185,
+    "shape_count": 14,
+    "min_font_pt": 21.0,
+    "max_font_pt": 36.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "寻踪 诗眼寻踪 品「和」 水月交融\n宁静柔和 赏「镜」 无风如镜\n朦胧轻柔 观「翠」 银盘青螺\n山水皆翠",
+    "whitespace_pct": 56.1,
+    "margin_intrusion_pct": 0.5,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      243,
+      237,
+      223
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_A_Dongting_Scroll\\Archetype_A_Dongting_Scroll_audit\\slide_06.png",
+    "flags": []
+  }
+]

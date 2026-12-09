@@ -1,0 +1,21 @@
+{
+  "name": "02_self_train_loop",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@iconify-json/noto": "^1.2.10",
+    "@iconify-json/ph": "^1.2.2",
+    "@resvg/resvg-js": "^2.6.2",
+    "lucide-static": "^1.89.0",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.35.6"
+  }
+}

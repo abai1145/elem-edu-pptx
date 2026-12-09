@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 54,
+    "notes_chars": 139,
+    "shape_count": 7,
+    "min_font_pt": 15.0,
+    "max_font_pt": 34.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "五年制小学教育专业 · 教学研究答辩 小学语文跨学科学习任务群的\n设计困境与课堂破局 统编教材行动研究   |   答辩人：林知夏",
+    "whitespace_pct": 89.9,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 165,
+    "notes_chars": 163,
+    "shape_count": 25,
+    "min_font_pt": 14.0,
+    "max_font_pt": 25.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 问题审视 02 归因剖析 03 破局框架 04 课例实证 05 成效反思 跨学科设计陷浅表拼盘\n语文核心素养易致失焦 剖析实习校 18 节常态课发现：\n活动叠加未能转化为深度语用。 拼",
+    "whitespace_pct": 91.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 168,
+    "notes_chars": 154,
+    "shape_count": 41,
+    "min_font_pt": 14.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 问题审视 02 归因剖析 03 破局框架 04 课例实证 05 成效反思 七成教师困于学科边界模糊与量规缺失 首位症结：语用与跨科比重失衡 课标误读 误将多科拼盘当作融合 支架断层 缺",
+    "whitespace_pct": 69.0,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 170,
+    "notes_chars": 149,
+    "shape_count": 17,
+    "min_font_pt": 14.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 问题审视 02 归因剖析 03 破局框架 04 课例实证 05 成效反思 以语文要素为圆心构建四维破局框架 01 锚定语用主线\n紧扣单元语文要素，\n跨科严控三成以内，\n全程回流语言建构",
+    "whitespace_pct": 44.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 163,
+    "notes_chars": 175,
+    "shape_count": 22,
+    "min_font_pt": 14.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 问题审视 02 归因剖析 03 破局框架 04 课例实证 05 成效反思 统编四上《秋江的晚上》诗配画重构实证 总纲链路：  品析动词诗眼   →   提炼色彩构图   →   创作诗",
+    "whitespace_pct": 76.4,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 170,
+    "notes_chars": 176,
+    "shape_count": 14,
+    "min_font_pt": 14.0,
+    "max_font_pt": 25.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "01 问题审视 02 归因剖析 03 破局框架 04 课例实证 05 成效反思 实验班语用迁移与诗意审美显著提升 教育实习四年级前后测（N=168, p<0.01） 评估维度 对照班 重构后",
+    "whitespace_pct": 71.1,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      255,
+      255,
+      255
+    ],
+    "png": "<WORKSPACE_ROOT>\\04_style_archetypes\\phase2_benchmarks\\Archetype_C_Dense_Academic_Defense\\Archetype_C_Dense_Academic_Defense_audit\\slide_06.png",
+    "flags": []
+  }
+]

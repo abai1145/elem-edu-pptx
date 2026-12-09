@@ -1,0 +1,73 @@
+{
+  "1": {
+    "cascade": [
+      {
+        "shapes": ["CoverFrog"],
+        "preset": "float_up",
+        "dur": 560,
+        "auto": true
+      }
+    ]
+  },
+  "2": {
+    "transition": "curtains",
+    "cascade": [
+      {
+        "shapes": ["Char1", "Char2", "Char3"],
+        "preset": "zoom_in",
+        "stagger_ms": 130,
+        "dur": 480
+      },
+      {
+        "shapes": ["Word1", "Word2", "Word3"],
+        "preset": "float_up",
+        "stagger_ms": 130,
+        "dur": 420
+      }
+    ]
+  },
+  "3": {
+    "transition": "ripple",
+    "cascade": [
+      {
+        "shapes": ["!!Tadpole", "!!Bubble", "!!Drops"],
+        "preset": "float_up",
+        "stagger_ms": 140,
+        "dur": 500,
+        "auto": true
+      }
+    ]
+  },
+  "4": {
+    "transition": {
+      "kind": "morph",
+      "dur": 900,
+      "dir": "byObject"
+    }
+  },
+  "5": {
+    "transition": "fade",
+    "triggers": [
+      ["Btn_Leaf1", "Ans_Leaf1", "zoom_in", 450],
+      ["Btn_Leaf2", "Ans_Leaf2", "float_up", 450],
+      ["Btn_Leaf3", "Ans_Leaf3", "zoom_in", 450]
+    ]
+  },
+  "6": {
+    "transition": "wipe_right",
+    "steps": [
+      [
+        { "shape": "ChalkLine1", "preset": "wipe_ltr", "trigger": "click", "dur": 460 },
+        { "shape": "BoardRow1",  "preset": "float_up", "trigger": "after", "delay": 60, "dur": 420 }
+      ],
+      [
+        { "shape": "ChalkLine2", "preset": "wipe_ltr", "trigger": "click", "dur": 460 },
+        { "shape": "BoardRow2",  "preset": "float_up", "trigger": "after", "delay": 60, "dur": 420 }
+      ],
+      [
+        { "shape": "ChalkLine3", "preset": "wipe_ltr", "trigger": "click", "dur": 460 },
+        { "shape": "BoardRow3",  "preset": "float_up", "trigger": "after", "delay": 60, "dur": 420 }
+      ]
+    ]
+  }
+}

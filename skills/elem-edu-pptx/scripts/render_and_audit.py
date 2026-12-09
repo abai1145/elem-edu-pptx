@@ -1,0 +1,474 @@
+"""Verification & Anti-Clutter Audit Engine v3.0 for elem-edu-pptx:
+1. Renders any .pptx to 1:1 authentic 1920x1080 PNGs via local Microsoft PowerPoint COM.
+2. Stacks all slides onto ONE ultra-crisp 4K Contact Sheet (`contact_sheet.jpg`, 3840px wide)
+   so a subagent can inspect every detail in a single image read!
+3. Hard Anti-Micro-Text & AI-Habit Guillotines (catches unconscious AI clutter automatically!):
+   - MICRO_TEXT_CLUTTER: catches tiny decorative text (< 20pt in classroom, < 13.5pt in defense).
+   - DECORATIVE_ENGLISH_TAG: catches pointless all-caps UI tags ("PRECISION", "TEXTBOOK", "RESEARCH 2026")
+     in non-English decks.
+   - UI_PROMPT_NOISE: catches on-screen click prompts ("点我揭晓", "点击卡片", "请点击") that belong in Notes.
+   - AI_META_SELF_BRAG: catches fourth-wall breaking AI meta-phrases ("轻松写意", "极简汇报范式", "配套真机",
+     "课件实景", "某小学") that real teachers/students would NEVER put on their slides.
+4. Optional `--check-motion`: drives PowerPoint COM `CreateVideo()` at 24fps to render real animations &
+   slide transitions (Morph, Push, Wipe, Float, Blinds, Page Curl) and packs a single composite
+   `motion_filmstrip.jpg` so a subagent can visually verify animation smoothness in ONE image!
+"""
+import argparse
+import json
+import math
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import time
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont
+from pptx import Presentation
+
+
+def _find_ffmpeg() -> str:
+    env_p = os.environ.get("FFMPEG_PATH")
+    if env_p and os.path.exists(env_p):
+        return env_p
+    w = shutil.which("ffmpeg")
+    if w:
+        return w
+    apps_dir = Path.home() / "Apps" / "ffmpeg"
+    if apps_dir.exists():
+        for exe in apps_dir.rglob("ffmpeg.exe" if os.name == "nt" else "ffmpeg"):
+            return str(exe)
+    return "ffmpeg"
+
+
+FFMPEG = _find_ffmpeg()
+
+PS_EXPORT_SCRIPT = r"""
+param(
+    [string]$PptxPath,
+    [string]$OutDir,
+    [int]$Width = 1920,
+    [int]$Height = 1080,
+    [string]$VideoPath = ""
+)
+$ErrorActionPreference = "Stop"
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$ppt = $null
+$pres = $null
+try {
+    $ppt = New-Object -ComObject PowerPoint.Application
+    $pres = $ppt.Presentations.Open($PptxPath, -1, 0, 0)
+    $idx = 1
+    foreach ($slide in $pres.Slides) {
+        $outFile = Join-Path $OutDir ("slide_{0:D2}.png" -f $idx)
+        $slide.Export($outFile, "PNG", $Width, $Height)
+        $idx++
+    }
+    Write-Output ("EXPORTED_SLIDES=" + ($idx - 1))
+
+    if ($VideoPath -ne "") {
+        if (Test-Path $VideoPath) { Remove-Item $VideoPath -Force }
+        # CreateVideo(FileName, UseTimingsAndNarrations=$true, DefaultSlideDuration=2, VertResolution=720, FramesPerSecond=24, Quality=85)
+        $pres.CreateVideo($VideoPath, $true, 2, 720, 24, 85)
+        $maxWait = 90
+        $t = 0
+        # PpMediaTaskStatus: 1=InProgress, 2=Queued, 3=Done, 4=Failed
+        while ($pres.CreateVideoStatus -eq 1 -or $pres.CreateVideoStatus -eq 2) {
+            Start-Sleep -Milliseconds 500
+            $t++
+            if ($t -gt ($maxWait * 2)) { break }
+        }
+        Write-Output ("VIDEO_STATUS=" + $pres.CreateVideoStatus)
+    }
+} finally {
+    if ($pres -ne $null) { try { $pres.Close() } catch {} }
+    if ($ppt -ne $null) {
+        try {
+            if ($ppt.Presentations.Count -eq 0) { $ppt.Quit() }
+        } catch {}
+        [System.Runtime.Interopservices.Marshal]::ReleaseComObject($ppt) | Out-Null
+    }
+}
+"""
+
+RE_ALLCAPS_TAG = re.compile(r"^[A-Z][A-Z0-9\s·/\-&\.]{3,42}$")
+RE_UI_PROMPT = re.compile(r"(点我|点击揭晓|点击查看|点击上方|点击下方|点击卡片|点击色卡|点击按钮|请点击|翻牌揭晓|点按揭晓)")
+RE_AI_META_BRAG = re.compile(r"(极简汇报范式|汇报范式|轻松写意|配套真机|课件实景|真机实景|视觉减负双实证|原生触发|某小学\s*\d|XX小学)")
+
+
+def _load_cjk_font(size: int = 20):
+    candidates = [
+        r"C:\Windows\Fonts\msyhbd.ttc",
+        r"C:\Windows\Fonts\msyh.ttc",
+        r"C:\Windows\Fonts\simhei.ttf",
+        "/System/Library/Fonts/PingFang.ttc",
+        "/System/Library/Fonts/STHeiti Medium.ttc",
+        "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+        "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    ]
+    for fp in candidates:
+        if os.path.exists(fp):
+            try:
+                return ImageFont.truetype(fp, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def _export_via_libreoffice(pptx_path: Path, out_dir: Path) -> list[Path]:
+    """Cross-platform headless fallback (macOS / Linux / Windows without MS Office)."""
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    pdftoppm = shutil.which("pdftoppm")
+    if not soffice:
+        return []
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(pptx_path)], check=False, capture_output=True)
+    pdf_file = out_dir / f"{pptx_path.stem}.pdf"
+    if pdf_file.exists() and pdftoppm:
+        subprocess.run([pdftoppm, "-png", "-r", "144", str(pdf_file), str(out_dir / "slide")], check=False, capture_output=True)
+        pdf_file.unlink(missing_ok=True)
+        # Normalize slide-1.png -> slide_01.png
+        for idx, p in enumerate(sorted(out_dir.glob("slide-*.png")), 1):
+            p.rename(out_dir / f"slide_{idx:02d}.png")
+    return sorted(out_dir.glob("slide_*.png"))
+
+
+def _acquire_ppt_lock(timeout_s: float = 240.0) -> Path:
+    lock_file = Path(os.environ.get("TEMP", r"C:\Temp")) / "elem_edu_pptx_com.lock"
+    t0 = time.time()
+    while True:
+        try:
+            fd = os.open(str(lock_file), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return lock_file
+        except FileExistsError:
+            try:
+                if time.time() - lock_file.stat().st_mtime > 180:
+                    lock_file.unlink(missing_ok=True)
+                    continue
+            except OSError:
+                pass
+            if time.time() - t0 > timeout_s:
+                return lock_file
+            time.sleep(1.0)
+
+
+def export_via_powerpoint(pptx_path: Path, out_dir: Path, video_path: Path | None = None) -> list[Path]:
+    if sys.platform != "win32":
+        return _export_via_libreoffice(pptx_path, out_dir)
+    lock_file = _acquire_ppt_lock()
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for old in out_dir.glob("slide_*.png"):
+            old.unlink()
+        ps1 = out_dir / "_export_com.ps1"
+        ps1.write_text(PS_EXPORT_SCRIPT, encoding="utf-8")
+        cmd = [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-File", str(ps1),
+            "-PptxPath", str(pptx_path.resolve()),
+            "-OutDir", str(out_dir.resolve()),
+            "-Width", "1920", "-Height", "1080",
+        ]
+        if video_path is not None:
+            cmd.extend(["-VideoPath", str(video_path.resolve())])
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        ps1.unlink(missing_ok=True)
+        if proc.returncode != 0:
+            fallback = _export_via_libreoffice(pptx_path, out_dir)
+            if fallback:
+                return fallback
+            print("[WARN] Neither MS PowerPoint COM nor LibreOffice found; running pure OOXML text & anti-clutter audit only.")
+            return []
+        return sorted(out_dir.glob("slide_*.png"))
+    finally:
+        try:
+            lock_file.unlink(missing_ok=True)
+        except OSError:
+            pass
+
+
+def build_motion_filmstrip(video_path: Path, out_jpg: Path, max_frames: int = 20):
+    """Extract chronological frames from rendered PowerPoint MP4 into ONE single filmstrip sheet."""
+    if not os.path.exists(FFMPEG) and not shutil.which(FFMPEG):
+        return False
+    if not video_path.exists():
+        return False
+    tmp_f = video_path.parent / "_motion_frames"
+    tmp_f.mkdir(parents=True, exist_ok=True)
+    # Sample at 4 fps across the rendered presentation video, then pick evenly spaced frames up to max_frames
+    proc = subprocess.run(
+        [FFMPEG, "-y", "-loglevel", "error", "-i", str(video_path), "-vf", "fps=4", "-q:v", "2",
+         str(tmp_f / "mf_%04d.jpg")],
+        capture_output=True, text=True,
+    )
+    raw = sorted(tmp_f.glob("mf_*.jpg"))
+    if proc.returncode != 0 or not raw:
+        shutil.rmtree(tmp_f, ignore_errors=True)
+        return False
+
+    if len(raw) > max_frames:
+        idxs = [round(i * (len(raw) - 1) / (max_frames - 1)) for i in range(max_frames)]
+        selected = [(idx * 0.25, raw[idx]) for idx in sorted(set(idxs))]
+    else:
+        selected = [(i * 0.25, fp) for i, fp in enumerate(raw)]
+
+    cols = 4
+    tw, th = 880, 495
+    pad = 18
+    cap_h = 38
+    rows = (len(selected) + cols - 1) // cols
+    canvas = Image.new("RGB", (cols * tw + (cols + 1) * pad, 54 + rows * (th + cap_h + pad) + pad), (18, 22, 28))
+    draw = ImageDraw.Draw(canvas)
+    font_h = _load_cjk_font(22)
+    font_c = _load_cjk_font(16)
+    draw.text((pad, 14), f"MOTION FILMSTRIP (24fps Native PowerPoint Engine) — {len(selected)} Chronological Snapshots", fill=(235, 242, 250), font=font_h)
+
+    for i, (t_sec, fp) in enumerate(selected):
+        r, c = divmod(i, cols)
+        im = Image.open(fp).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+        x = pad + c * (tw + pad)
+        y = 54 + r * (th + cap_h + pad)
+        canvas.paste(im, (x, y))
+        draw.rectangle([x, y, x + tw - 1, y + th + cap_h - 1], outline=(76, 92, 115), width=2)
+        draw.rectangle([x + 1, y + th, x + tw - 2, y + th + cap_h - 2], fill=(28, 34, 44))
+        draw.text((x + 10, y + th + 8), f"Frame #{i+1:02d}  |  t = {t_sec:.2f}s", fill=(180, 220, 255), font=font_c)
+
+    canvas.save(out_jpg, quality=90)
+    shutil.rmtree(tmp_f, ignore_errors=True)
+    return True
+
+
+def _pixels(im: Image.Image):
+    return list(im.get_flattened_data()) if hasattr(im, "get_flattened_data") else list(im.getdata())
+
+
+def analyze_slide_image(img_path: Path) -> dict:
+    im = Image.open(img_path).convert("RGB").resize((320, 180), Image.Resampling.BILINEAR)
+    w, h = im.size
+    px = _pixels(im)
+
+    border_r, border_g, border_b = [], [], []
+    for y in range(h):
+        for x in range(w):
+            if y < 6 or y >= h - 6 or x < 6 or x >= w - 6:
+                r, g, b = px[y * w + x]
+                border_r.append(r)
+                border_g.append(g)
+                border_b.append(b)
+    bg_r, bg_g, bg_b = statistics.median(border_r), statistics.median(border_g), statistics.median(border_b)
+
+    mx, my = int(w * 0.035), int(h * 0.035)
+    bg_like, margin_total, margin_non_bg = 0, 0, 0
+    for y in range(h):
+        row_off = y * w
+        in_y = my <= y < h - my
+        for x in range(w):
+            r, g, b = px[row_off + x]
+            dist = math.sqrt((r - bg_r) ** 2 + (g - bg_g) ** 2 + (b - bg_b) ** 2)
+            if dist < 18.0:
+                bg_like += 1
+            if not (in_y and mx <= x < w - mx):
+                margin_total += 1
+                if dist > 35.0:
+                    margin_non_bg += 1
+
+    hsv_px = _pixels(im.convert("HSV"))
+    garish = sum(1 for _, s, v in hsv_px if s > 202 and v > 140)
+    total = w * h
+
+    return {
+        "whitespace_pct": round(100.0 * bg_like / total, 1),
+        "margin_intrusion_pct": round(100.0 * margin_non_bg / max(1, margin_total), 1),
+        "garish_color_pct": round(100.0 * garish / total, 2),
+        "bg_rgb": [int(bg_r), int(bg_g), int(bg_b)],
+    }
+
+
+def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = "general") -> list[dict]:
+    prs = Presentation(str(pptx_path))
+    min_allowed_pt = 20.0 if mode == "classroom" else 13.5
+    rows = []
+
+    def inspect_shapes(shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds):
+        for sh in shapes:
+            if sh.shape_type == 6 and hasattr(sh, "shapes"):  # GroupShape
+                inspect_shapes(sh.shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds)
+                continue
+            if sh.has_text_frame:
+                full_t = sh.text_frame.text.strip()
+                if full_t:
+                    texts.append(full_t)
+                    if subject != "english" and RE_ALLCAPS_TAG.match(full_t):
+                        # Ignore pure math/roman/pinyin or 1-3 char codes
+                        alpha_only = re.sub(r"[^A-Z]", "", full_t)
+                        if len(alpha_only) >= 4:
+                            eng_tag_offenders.append(full_t[:28])
+                    if RE_UI_PROMPT.search(full_t):
+                        prompt_offenders.append(full_t[:24])
+                    if RE_AI_META_BRAG.search(full_t):
+                        meta_offenders.append(full_t[:28])
+
+                for p in sh.text_frame.paragraphs:
+                    p_txt = p.text.strip()
+                    for r in p.runs:
+                        r_txt = r.text.strip()
+                        if r.font.size and r_txt:
+                            pt = round(r.font.size.pt, 1)
+                            pt_bounds[0] = min(pt_bounds[0], pt)
+                            pt_bounds[1] = max(pt_bounds[1], pt)
+                            if pt < min_allowed_pt:
+                                snippet = (r_txt or p_txt)[:18]
+                                micro_offenders.append(f"{pt}pt:'{snippet}'")
+            elif sh.has_table:
+                for row in sh.table.rows:
+                    for cell in row.cells:
+                        t = cell.text.strip()
+                        if t:
+                            texts.append(t)
+                            if RE_AI_META_BRAG.search(t):
+                                meta_offenders.append(t[:28])
+                        for p in cell.text_frame.paragraphs:
+                            for r in p.runs:
+                                if r.font.size and r.text.strip():
+                                    pt = round(r.font.size.pt, 1)
+                                    pt_bounds[0] = min(pt_bounds[0], pt)
+                                    pt_bounds[1] = max(pt_bounds[1], pt)
+                                    if pt < min_allowed_pt:
+                                        micro_offenders.append(f"{pt}pt:'{r.text.strip()[:15]}'")
+
+    for i, slide in enumerate(prs.slides, 1):
+        texts = []
+        micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders = [], [], [], []
+        pt_bounds = [999.0, 0.0]
+        inspect_shapes(slide.shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds)
+
+        joined = " ".join(texts)
+        non_ws_chars = sum(1 for c in joined if not c.isspace())
+        notes_text = ""
+        if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
+            notes_text = slide.notes_slide.notes_text_frame.text.strip()
+
+        rows.append({
+            "slide": i,
+            "visible_chars": non_ws_chars,
+            "notes_chars": sum(1 for c in notes_text if not c.isspace()),
+            "shape_count": len(slide.shapes),
+            "min_font_pt": pt_bounds[0] if pt_bounds[0] < 900 else None,
+            "max_font_pt": pt_bounds[1] if pt_bounds[1] > 0 else None,
+            "micro_offenders": list(dict.fromkeys(micro_offenders)),
+            "eng_tag_offenders": list(dict.fromkeys(eng_tag_offenders)),
+            "prompt_offenders": list(dict.fromkeys(prompt_offenders)),
+            "meta_offenders": list(dict.fromkeys(meta_offenders)),
+            "preview_text": joined[:95],
+        })
+    return rows
+
+
+def build_4k_contact_sheet(pngs: list[Path], report: list[dict], out_path: Path, cols: int = 3):
+    """Build a 3840px-wide 4K Contact Sheet with audit status bars so 1 image read suffices."""
+    if not pngs:
+        return
+    tw, th = 1232, 693
+    bar_h = 46
+    pad = 22
+    rows = (len(pngs) + cols - 1) // cols
+    canvas = Image.new("RGB", (cols * tw + (cols + 1) * pad, rows * (th + bar_h + pad) + pad), (22, 25, 32))
+    draw = ImageDraw.Draw(canvas)
+    font = _load_cjk_font(18)
+
+    for idx, p in enumerate(pngs):
+        r, c = divmod(idx, cols)
+        im = Image.open(p).convert("RGB").resize((tw, th), Image.Resampling.LANCZOS)
+        x = pad + c * (tw + pad)
+        y = pad + r * (th + bar_h + pad)
+        canvas.paste(im, (x, y))
+        info = report[idx] if idx < len(report) else {}
+        flags = info.get("flags", [])
+        ok = len(flags) == 0
+        border_col = (72, 187, 120) if ok else (239, 68, 68)
+        draw.rectangle([x, y, x + tw - 1, y + th + bar_h - 1], outline=border_col, width=3 if not ok else 1)
+        draw.rectangle([x + 1, y + th, x + tw - 2, y + th + bar_h - 2], fill=(30, 35, 44) if ok else (68, 24, 28))
+        status_txt = "PASS" if ok else ("FAIL: " + " | ".join(flags)[:62])
+        label = f"Slide {idx + 1:02d}  |  字数:{info.get('visible_chars', 0)}  留白:{info.get('whitespace_pct', 0)}%  字号:{info.get('min_font_pt')}~{info.get('max_font_pt')}pt  |  {status_txt}"
+        draw.text((x + 12, y + th + 11), label, fill=(230, 240, 245) if ok else (255, 195, 195), font=font)
+
+    canvas.save(out_path, quality=92)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pptx", type=Path)
+    ap.add_argument("--mode", choices=["classroom", "defense", "dense_report"], default="classroom",
+                    help="classroom (<=55 chars, >=20pt), defense (<=95 chars, >=14pt), dense_report (<=180 chars, >=14pt)")
+    ap.add_argument("--subject", default="general", help="Set 'english' to allow all-caps English words")
+    ap.add_argument("--check-motion", action="store_true", help="Render 24fps video via PowerPoint COM and build motion_filmstrip.jpg")
+    ap.add_argument("--out", type=Path, default=None)
+    args = ap.parse_args()
+
+    out_dir = args.out or (args.pptx.parent / f"{args.pptx.stem}_audit")
+    tmp_video = (out_dir / "_motion_preview.mp4") if args.check_motion else None
+
+    audit_mode = "classroom" if args.mode == "classroom" else "defense"
+    pngs = export_via_powerpoint(args.pptx, out_dir, video_path=tmp_video)
+    text_rows = extract_text_and_clutter_metrics(args.pptx, mode=audit_mode, subject=args.subject)
+
+    char_limits = {"classroom": 58, "defense": 98, "dense_report": 190}
+    char_limit = char_limits[args.mode]
+
+    report = []
+    total_clutter_fails = 0
+    for idx, t_row in enumerate(text_rows):
+        png = pngs[idx] if idx < len(pngs) else None
+        v_row = analyze_slide_image(png) if png else {"whitespace_pct": 0.0, "margin_intrusion_pct": 0.0, "garish_color_pct": 0.0, "bg_rgb": [255, 255, 255]}
+        merged = {**t_row, **v_row, "png": png.name if png else None}
+        flags = []
+        if merged["visible_chars"] > char_limit:
+            flags.append(f"TEXT_OVERLOAD({merged['visible_chars']}>{char_limit})")
+        if merged["micro_offenders"]:
+            flags.append(f"MICRO_TEXT_CLUTTER({','.join(merged['micro_offenders'][:2])})")
+            total_clutter_fails += 1
+        if merged["eng_tag_offenders"]:
+            flags.append(f"DECORATIVE_ENGLISH_TAG({','.join(merged['eng_tag_offenders'][:2])})")
+            total_clutter_fails += 1
+        if merged["prompt_offenders"]:
+            flags.append(f"UI_PROMPT_NOISE({','.join(merged['prompt_offenders'][:2])})")
+            total_clutter_fails += 1
+        if merged["meta_offenders"]:
+            flags.append(f"AI_META_SELF_BRAG({','.join(merged['meta_offenders'][:2])})")
+            total_clutter_fails += 1
+        if merged["garish_color_pct"] > 14.0:
+            flags.append(f"GARISH_SAT({merged['garish_color_pct']}%)")
+        if merged["notes_chars"] == 0 and merged["slide"] > 1:
+            flags.append("NO_SPEAKER_NOTES")
+        merged["flags"] = flags
+        report.append(merged)
+
+    grid_path = out_dir / "contact_sheet.jpg"
+    build_4k_contact_sheet(pngs, report, grid_path)
+
+    filmstrip_path = None
+    if tmp_video is not None and tmp_video.exists():
+        fs_cand = out_dir / "motion_filmstrip.jpg"
+        if build_motion_filmstrip(tmp_video, fs_cand):
+            filmstrip_path = fs_cand
+        tmp_video.unlink(missing_ok=True)
+
+    rep_path = out_dir / "audit_report.json"
+    rep_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    print(f"=== AUDIT v3.0 COMPLETE ({args.mode}): {args.pptx.name} ===")
+    print(f"Slides: {len(pngs)} | 4K Static Atlas: {grid_path}")
+    if filmstrip_path:
+        print(f"Motion Filmstrip (24fps): {filmstrip_path}")
+    for r in report:
+        f_str = " | ".join(r["flags"]) if r["flags"] else "CLEAN"
+        print(f"  S{r['slide']:02d} | chars={r['visible_chars']:3d} | notes={r['notes_chars']:3d} | "
+              f"ws={r['whitespace_pct']:4.1f}% | sat={r['garish_color_pct']:4.1f}% | "
+              f"pt={r['min_font_pt']}~{r['max_font_pt']} | {f_str}")
+
+
+if __name__ == "__main__":
+    main()
