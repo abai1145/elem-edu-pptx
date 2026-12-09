@@ -75,7 +75,15 @@ await vault.meltImageEdges(rawScroll, meltedPngPath, { crop: { leftPct: 0.2, top
 vault.buildTornPaperCard(tornPngPath, { wPx: 800, hPx: 360, fillHex: "#FCF9F2", roughness: 12 });
 vault.buildRadialGauge(gaugePngPath, { pct: 93.3, subLabel: "喜爱阅读率", primaryHex: "#1E3A5F", accentHex: "#C0563B" });
 vault.buildWaffleGrid(wafflePngPath, { cols: 9, rows: 5, activeCount: 42, highlightCount: 6 });
-vault.buildDumbbellChart(dumbbellPngPath, { items: [{ label: "日均整书阅读", before: 12, after: 38, unit: "分" }] });
+vault.buildDumbbellChart(dumbbellPngPath, { beforeLabel: "前测", afterLabel: "后测", items: [{ label: "整书阅读", before: 12, after: 38, unit: "分" }] });
+
+// 13. [v6.0 新一代破套路六大特技] 真·莫奈外光多色空气弥散底 / 错位百叶切片画幅 / 笔画物理嵌景大字 / 双色调报刊网点 / 瑞士十字无框网格 / 无限画布漫游解算
+await vault.buildMonetCanvasFromImage(monetArt, pleinAirBgPath);
+await vault.buildSplitSliceArtwork(monetArt, splitSlicePngPath, { slices: 5, staggerPx: 44 });
+await vault.buildTextTextureFill(monetArt, clipTextPngPath, { text: "光影", fontSizePx: 280 });
+await vault.buildDuotoneHalftone(webPhotoPath, duotonePngPath, { darkHex: "#24305E", lightHex: "#FAF6EE" });
+vault.buildSwissCrosshairGrid(crosshairPngPath, { xSplitsPct: [36, 68], ySplitsPct: [52] });
+const cam = vault.computeInfiniteCanvasCamera({ focusXPct: 0.28, focusYPct: 0.42, zoom: 2.2 });
 ```
 
 ---

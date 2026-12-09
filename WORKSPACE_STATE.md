@@ -1,7 +1,7 @@
-# 小学教育顶配 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v5.2 灵动主脑与百站创意版)
+# 小学教育与高审美 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v6.0 标准插件化与非套路破局版)
 
-> **工作区定位**：跨平台公开云端仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
-> **联动全局技能**：`elem-edu-pptx` (`v5.2`) & `video-deep-learner` (`v2.0`)（由 `setup.ps1` / `setup.sh` 自动挂载并通过 `.workspace_path` 动态绑定本工作区，全仓 `0` 个人用户名硬编码）。
+> **工作区定位**：跨平台公开云端插件仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
+> **联动全局插件**：`~/.gemini/config/plugins/elem-edu-pptx` (`v6.0`，含 `plugin.json`、`rules/AGENTS.md` 常驻美学规则、`hooks.json` 智能破局提示词注入钩子、`agents/ppt-taste-critic.md` 毒舌审图官及 `elem-edu-pptx` / `video-deep-learner` 双技能包，全仓 `0` 个人用户名硬编码）。
 > **5 秒接棒铁律**：任何新对话接手本工程时，**只需先读本文件 + `skills/elem-edu-pptx/SKILL.md`**，按需挑选 `references/` 下 1–2 张轻量模块卡即可开工；**严禁在主对话直接读取大批历史散图或一次性吞入全部百科长文**（一切看视频与真机审图一律派独立轻快子代理仅读合成好的单张 4K 拼图 `atlas_4k.jpg` / `contact_sheet.jpg` / `motion_filmstrip.jpg`）。
 
 ---
@@ -26,7 +26,8 @@
    - `03_OOXML_MOTION_AND_ENGINE_SPEC.md`：PowerPoint 16.0 原生切换、阻尼缓动、三次贝塞尔路径与多分支触发器 70 项 OOXML XSD 权威标定手册。
    - `04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md`：“7 丢 8 拿”跨界 UI 宪章与国内外一线平台小学全学科互动教学法 Playbook。
    - `05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md`：端到端制作总流程、博主亲授改稿 5 步思考链与 16 类情境插入全景指南。
-   - `06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md`：封面与章节大字破局 6 技法、紧密信息提炼、10 大创意 PPT 原型、莫奈/大师名画取色支线、精选有声大课直达清单与高级 PPT 转高清视频全书。
+   - `06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md`：封面与章节大字破局 6 技法、紧密信息提炼、10 大创意 PPT 原型、精选有声大课直达清单与高级 PPT 转高清视频全书。
+   - `07_TRUE_MONET_HUMAN_COPY_AND_NEXTGEN_MOVES.md`：真·莫奈外光派色彩光学（4 套多色光晕弥散配方 + 紫罗兰有色阴影）、去 AI 味人话文案解剖（8 类恶习处刑 + 5 条黄金律 + 一页一景五源配额）与 12 大新一代非套路创新招式全书。
 
 3. **`02_engine_and_tools/` —— 金库初始化器与向后兼容转发层**
    - `build_asset_vault.js`：一键生成并视觉无损量化本地 1080p 常驻底材与标准教学格线。

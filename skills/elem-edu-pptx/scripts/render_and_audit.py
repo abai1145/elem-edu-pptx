@@ -14,6 +14,8 @@
    `motion_filmstrip.jpg` so a subagent can visually verify animation smoothness in ONE image!
 """
 import argparse
+import hashlib
+import io
 import json
 import math
 import os
@@ -23,7 +25,10 @@ import statistics
 import subprocess
 import sys
 import time
+import zipfile
+from collections import Counter
 from pathlib import Path
+from xml.etree import ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
 
@@ -94,7 +99,86 @@ try {
 
 RE_ALLCAPS_TAG = re.compile(r"^[A-Z][A-Z0-9\s·/\-&\.]{3,42}$")
 RE_UI_PROMPT = re.compile(r"(点我|点击揭晓|点击查看|点击上方|点击下方|点击卡片|点击色卡|点击按钮|请点击|翻牌揭晓|点按揭晓)")
-RE_AI_META_BRAG = re.compile(r"(极简汇报范式|汇报范式|轻松写意|配套真机|课件实景|真机实景|视觉减负双实证|原生触发|某小学\s*\d|XX小学)")
+RE_AI_META_BRAG = re.compile(r"(极简汇报范式|汇报范式|轻松写意|配套真机|课件实景|真机实景|视觉减负双实证|原生触发|某小学\s*\d|XX小学|高密度稳态页|低密度钩子)")
+RE_AI_JARGON_SMELL = re.compile(r"(破冰诊断|多维赋能|闭环赋能|核心抓手|底层抓手|时间切片展|文本编码对照|生态赋能|场域赋能|心智赋能)")
+
+
+def _photo_color_hist(data: bytes) -> tuple[str, list[float] | None]:
+    """Return (md5_10, 64-bin normalized RGB histogram for photographic content visuals)."""
+    md5_10 = hashlib.md5(data).hexdigest()[:10]
+    try:
+        im = Image.open(io.BytesIO(data)).convert("RGBA").resize((120, 120), Image.Resampling.BILINEAR)
+        px = _pixels(im)
+        opaque = [(r, g, b) for r, g, b, a in px if a > 220]
+        # Skip tiny icons/text cutouts or flat low-variance paper/gradient backgrounds
+        if len(opaque) < 2500:
+            return md5_10, None
+        lum = [0.299 * r + 0.587 * g + 0.114 * b for r, g, b in opaque]
+        if statistics.pstdev(lum) < 11.5:
+            return md5_10, None
+        hist = [0.0] * 64
+        for r, g, b in opaque:
+            idx = ((r >> 6) << 4) | ((g >> 6) << 2) | (b >> 6)
+            hist[idx] += 1.0
+        norm = math.sqrt(sum(v * v for v in hist)) or 1.0
+        return md5_10, [v / norm for v in hist]
+    except Exception:
+        return md5_10, None
+
+
+def detect_lazy_image_reuse(pptx_path: Path) -> dict[int, list[str]]:
+    """Detect non-background content images lazily reused/recropped across >= 3 slides ('全文就一两张图嚼多遍')."""
+    hash_to_slides: dict[str, set[int]] = {}
+    try:
+        with zipfile.ZipFile(pptx_path, "r") as zf:
+            media_clusters: dict[str, str] = {}
+            cluster_Exemplars: list[tuple[str, list[float]]] = []
+            for name in sorted(zf.namelist()):
+                if name.startswith("ppt/media/") and not name.endswith("/"):
+                    data = zf.read(name)
+                    if len(data) <= 25 * 1024:
+                        continue
+                    md5_10, hist = _photo_color_hist(data)
+                    assigned = md5_10
+                    if hist is not None:
+                        for cid, ex_hist in cluster_Exemplars:
+                            cos = sum(a * b for a, b in zip(hist, ex_hist))
+                            if cos >= 0.965:
+                                assigned = cid
+                                break
+                        else:
+                            cluster_Exemplars.append((md5_10, hist))
+                    media_clusters[name] = assigned
+
+            slide_files = sorted(
+                [n for n in zf.namelist() if re.match(r"^ppt/slides/slide\d+\.xml$", n)],
+                key=lambda s: int(re.search(r"slide(\d+)\.xml", s).group(1)),
+            )
+            for s_name in slide_files:
+                s_idx = int(re.search(r"slide(\d+)\.xml", s_name).group(1))
+                rels_name = f"ppt/slides/_rels/slide{s_idx}.xml.rels"
+                if rels_name not in zf.namelist():
+                    continue
+                s_xml = zf.read(s_name).decode("utf-8", errors="ignore")
+                bg_rids = set(re.findall(r"<p:bg>.*?r:embed=\"(rId\d+)\".*?</p:bg>", s_xml, flags=re.S))
+                rels_root = ET.fromstring(zf.read(rels_name))
+                for rel in rels_root:
+                    rid = rel.attrib.get("Id", "")
+                    target = rel.attrib.get("Target", "")
+                    if rid in bg_rids or "media/" not in target:
+                        continue
+                    m_key = "ppt/media/" + target.split("media/")[-1]
+                    if m_key in media_clusters:
+                        hash_to_slides.setdefault(media_clusters[m_key], set()).add(s_idx)
+    except Exception:
+        return {}
+
+    offenders_by_slide: dict[int, list[str]] = {}
+    for cid, s_set in hash_to_slides.items():
+        if len(s_set) >= 3:
+            for s_idx in sorted(s_set):
+                offenders_by_slide.setdefault(s_idx, []).append(f"visual#{cid[:6]}x{len(s_set)}slides")
+    return offenders_by_slide
 
 
 def _load_cjk_font(size: int = 20):
@@ -310,6 +394,8 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
                         prompt_offenders.append(full_t[:24])
                     if RE_AI_META_BRAG.search(full_t):
                         meta_offenders.append(full_t[:28])
+                    if RE_AI_JARGON_SMELL.search(full_t):
+                        meta_offenders.append("AI腔:" + full_t[:22])
 
                 for p in sh.text_frame.paragraphs:
                     p_txt = p.text.strip()
@@ -414,6 +500,7 @@ def main():
     audit_mode = "classroom" if args.mode == "classroom" else "defense"
     pngs = export_via_powerpoint(args.pptx, out_dir, video_path=tmp_video)
     text_rows = extract_text_and_clutter_metrics(args.pptx, mode=audit_mode, subject=args.subject)
+    lazy_reuse_map = detect_lazy_image_reuse(args.pptx)
 
     char_limits = {"classroom": 58, "defense": 98, "dense_report": 190}
     char_limit = char_limits[args.mode]
@@ -437,8 +524,10 @@ def main():
             flags.append(f"UI_PROMPT_NOISE({','.join(merged['prompt_offenders'][:2])})")
             total_clutter_fails += 1
         if merged["meta_offenders"]:
-            flags.append(f"AI_META_SELF_BRAG({','.join(merged['meta_offenders'][:2])})")
+            flags.append(f"AI_META_OR_JARGON({','.join(merged['meta_offenders'][:2])})")
             total_clutter_fails += 1
+        if merged["slide"] in lazy_reuse_map:
+            flags.append(f"IMAGE_LAZY_REUSE({','.join(lazy_reuse_map[merged['slide']][:1])})")
         if merged["garish_color_pct"] > 14.0:
             flags.append(f"GARISH_SAT({merged['garish_color_pct']}%)")
         if merged["notes_chars"] == 0 and merged["slide"] > 1:

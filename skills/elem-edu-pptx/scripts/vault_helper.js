@@ -712,11 +712,284 @@ async function extractPaletteFromImage(imagePath) {
   return {
     bgHex: _hslToHex(dom.h, Math.min(0.24, dom.s * 0.35), 0.965),
     surfaceHex: _hslToHex(dom.h, Math.min(0.26, dom.s * 0.42), 0.925),
-    inkHex: _hslToHex(dom.h, Math.min(0.32, dom.s * 0.5), 0.16),
-    mutedHex: _hslToHex(dom.h, Math.min(0.20, dom.s * 0.35), 0.38),
-    primaryHex: _hslToHex(dom.h, Math.max(0.36, Math.min(0.62, dom.s)), 0.30),
-    accentHex: _hslToHex(acc.h, Math.max(0.48, Math.min(0.74, acc.s)), 0.42),
+    shadowVioletHex: _hslToHex((dom.h + 55) % 360, 0.28, 0.36), // Impressionist colored shadow (never dead black!)
+    inkHex: _hslToHex((dom.h + 25) % 360, 0.26, 0.20),
+    mutedHex: _hslToHex((dom.h + 20) % 360, 0.18, 0.42),
+    primaryHex: _hslToHex(dom.h, Math.max(0.36, Math.min(0.62, dom.s)), 0.32),
+    accentHex: _hslToHex(acc.h, Math.max(0.48, Math.min(0.74, acc.s)), 0.44),
   };
+}
+
+/**
+ * [v6.0 Next-Gen Move 1] True Monet Plein-Air Multi-Glow Atmospheric Canvas (`buildImpressionistMeshBg`).
+ * Uses optical color-juxtaposition (4~5 luminous pastel light pools + lilac/periwinkle shadow tint + fine linen grain)
+ * instead of flat corporate solid blocks!
+ */
+async function buildImpressionistMeshBg(outPath, {
+  baseHex = "#FAF8F4",
+  lightPools = [
+    { cx: "16%", cy: "20%", rx: "38%", ry: "36%", hex: "#CFEAE8", opacity: 0.62 }, // Sky-water aqua
+    { cx: "84%", cy: "18%", rx: "36%", ry: "38%", hex: "#FCE9CE", opacity: 0.58 }, // Warm morning sun
+    { cx: "76%", cy: "82%", rx: "42%", ry: "36%", hex: "#E0DCF5", opacity: 0.56 }, // Monet lilac-violet reflection
+    { cx: "24%", cy: "80%", rx: "34%", ry: "32%", hex: "#F7DCE5", opacity: 0.48 }, // Water-lily blossom rose
+  ],
+  grainOpacity = 0.032,
+  wPx = 1920,
+  hPx = 1080,
+} = {}) {
+  const ellipses = lightPools
+    .map(
+      (p) =>
+        `<ellipse cx="${p.cx}" cy="${p.cy}" rx="${p.rx}" ry="${p.ry}" fill="${p.hex}" fill-opacity="${p.opacity}"/>`
+    )
+    .join("\n      ");
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    <defs>
+      <filter id="pleinAirBlur" x="-25%" y="-25%" width="150%" height="150%">
+        <feGaussianBlur stdDeviation="115"/>
+      </filter>
+      <filter id="canvasLinen" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="23" result="n"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.39  0 0 0 0 0.50  0 0 0 ${grainOpacity} 0"/>
+      </filter>
+    </defs>
+    <rect width="${wPx}" height="${hPx}" fill="${baseHex}"/>
+    <g filter="url(#pleinAirBlur)">
+      ${ellipses}
+    </g>
+    <rect width="${wPx}" height="${hPx}" filter="url(#canvasLinen)"/>
+  </svg>`;
+  const rawPng = renderSvgToPng(svg, outPath, wPx);
+  const qBuf = await sharp(rawPng).png({ compressionLevel: 9, palette: true, quality: 94, effort: 7 }).toBuffer();
+  fs.writeFileSync(outPath, qBuf);
+  return outPath;
+}
+
+/**
+ * Sample 4 authentic quadrant light colors directly from any painting (e.g. Monet) and render an atmospheric Plein-Air canvas!
+ */
+async function buildMonetCanvasFromImage(paintingPath, outPath) {
+  const { data, info } = await sharp(paintingPath)
+    .resize(40, 40, { fit: "cover" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const quads = [
+    { x0: 0, x1: 20, y0: 0, y1: 20, cx: "18%", cy: "22%" },
+    { x0: 20, x1: 40, y0: 0, y1: 20, cx: "82%", cy: "20%" },
+    { x0: 0, x1: 20, y0: 20, y1: 40, cx: "22%", cy: "80%" },
+    { x0: 20, x1: 40, y0: 20, y1: 40, cx: "78%", cy: "82%" },
+  ];
+  const pools = quads.map((q, idx) => {
+    let hSum = 0, sSum = 0, cnt = 0;
+    for (let y = q.y0; y < q.y1; y++) {
+      for (let x = q.x0; x < q.x1; x++) {
+        const off = (y * info.width + x) * 3;
+        const [h, s] = _rgbToHsl(data[off], data[off + 1], data[off + 2]);
+        hSum += h;
+        sSum += s;
+        cnt++;
+      }
+    }
+    const avgH = cnt ? hSum / cnt : idx * 75;
+    const avgS = cnt ? Math.max(0.32, Math.min(0.68, sSum / cnt * 1.25)) : 0.45;
+    return {
+      cx: q.cx,
+      cy: q.cy,
+      rx: "40%",
+      ry: "38%",
+      hex: _hslToHex(avgH, avgS, 0.88),
+      opacity: 0.60,
+    };
+  });
+  return buildImpressionistMeshBg(outPath, { baseHex: "#FAF9F5", lightPools: pools });
+}
+
+/**
+ * [v6.0 Next-Gen Move 2] Editorial Split-Slice Artwork (`buildSplitSliceArtwork`).
+ * Slices an image across a unified continuous coordinate frame into N staggered vertical rounded strips
+ * with impressionist violet-tinted drop shadows — breaking away from boring rectangular photo boxes!
+ */
+async function buildSplitSliceArtwork(srcImagePath, outPngPath, {
+  wPx = 1100,
+  hPx = 860,
+  slices = 5,
+  staggerPx = 44,
+  gapPx = 20,
+  radiusPx = 20,
+  shadowHex = "#4B4870",
+} = {}) {
+  const pad = 28;
+  const innerW = wPx - pad * 2;
+  const innerH = hPx - pad * 2 - staggerPx;
+  const sliceW = Math.floor((innerW - gapPx * (slices - 1)) / slices);
+
+  const imgBuf = await sharp(srcImagePath).resize(wPx, hPx, { fit: "cover" }).png().toBuffer();
+  const b64 = imgBuf.toString("base64");
+
+  let rects = [];
+  for (let i = 0; i < slices; i++) {
+    const sx = pad + i * (sliceW + gapPx);
+    // Wave stagger pattern across slices
+    const wave = i % 2 === 0 ? 0 : staggerPx;
+    const sy = pad + wave;
+    rects.push(`<rect x="${sx}" y="${sy}" width="${sliceW}" height="${innerH}" rx="${radiusPx}" fill="white"/>`);
+  }
+
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    <defs>
+      <mask id="sliceMask">
+        <rect width="${wPx}" height="${hPx}" fill="black"/>
+        ${rects.join("\n        ")}
+      </mask>
+      <filter id="violetShadow" x="-8%" y="-8%" width="116%" height="116%">
+        <feDropShadow dx="0" dy="10" stdDeviation="11" flood-color="${shadowHex}" flood-opacity="0.20"/>
+      </filter>
+    </defs>
+    <g filter="url(#violetShadow)">
+      <image href="data:image/png;base64,${b64}" x="0" y="0" width="${wPx}" height="${hPx}" mask="url(#sliceMask)"/>
+    </g>
+  </svg>`;
+  const raw = renderSvgToPng(svg, outPngPath, wPx);
+  const qBuf = await sharp(raw).png({ compressionLevel: 9, palette: true, quality: 93, effort: 7 }).toBuffer();
+  fs.writeFileSync(outPngPath, qBuf);
+  return outPngPath;
+}
+
+/**
+ * [v6.0 Next-Gen Move 3] True Painting-Inside-Strokes Hero Typography (`buildTextTextureFill`).
+ * Embeds high-res artwork/scenery directly inside bold Chinese characters or giant numerals (100% transparent background).
+ */
+async function buildTextTextureFill(srcImagePath, outPngPath, {
+  text = "光影",
+  wPx = 1100,
+  hPx = 420,
+  fontSizePx = 280,
+  fontFamily = "Noto Serif SC, Microsoft YaHei",
+  shadowHex = "#3E3B63",
+} = {}) {
+  const imgBuf = await sharp(srcImagePath).resize(wPx, hPx, { fit: "cover" }).modulate({ saturation: 1.18 }).png().toBuffer();
+  const b64 = imgBuf.toString("base64");
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    <defs>
+      <mask id="txtFillMask">
+        <rect width="${wPx}" height="${hPx}" fill="black"/>
+        <text x="50%" y="52%" text-anchor="middle" dominant-baseline="central"
+              font-family="${fontFamily}" font-weight="900" font-size="${fontSizePx}" fill="white">${text}</text>
+      </mask>
+      <filter id="typeShadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="${shadowHex}" flood-opacity="0.24"/>
+      </filter>
+    </defs>
+    <g filter="url(#typeShadow)">
+      <image href="data:image/png;base64,${b64}" x="0" y="0" width="${wPx}" height="${hPx}" mask="url(#txtFillMask)"/>
+    </g>
+  </svg>`;
+  const raw = renderSvgToPng(svg, outPngPath, wPx);
+  const qBuf = await sharp(raw).png({ compressionLevel: 9, palette: true, quality: 93, effort: 7 }).toBuffer();
+  fs.writeFileSync(outPngPath, qBuf);
+  return outPngPath;
+}
+
+/**
+ * [v6.0 Next-Gen Move 4] Infinite-Canvas Seamless Camera Panning Solver (`computeInfiniteCanvasCamera`).
+ * Given an oversized master map/illustration (aspect `imgAspect`, e.g. 16/9) named `objectName: "!!WorldCanvas"`,
+ * computes `{ x, y, w, h }` in inches on a `13.333 x 7.5` slide so PowerPoint Morph pans & zooms like a drone camera!
+ */
+function computeInfiniteCanvasCamera({
+  focusXPct = 0.5,
+  focusYPct = 0.5,
+  zoom = 1.8,
+  slideW = 13.333,
+  slideH = 7.5,
+} = {}) {
+  const w = +(slideW * zoom).toFixed(3);
+  const h = +(slideH * zoom).toFixed(3);
+  const x = +(slideW * 0.5 - w * focusXPct).toFixed(3);
+  const y = +(slideH * 0.5 - h * focusYPct).toFixed(3);
+  return { x, y, w, h };
+}
+
+/**
+ * [v6.0 Next-Gen Move 5] Editorial Duotone Halftone Zine Filter (`buildDuotoneHalftone`).
+ * Maps luminance to `[darkHex -> lightHex]` so mismatched web photos unify seamlessly into deck palette.
+ */
+async function buildDuotoneHalftone(srcImagePath, outPngPath, {
+  wPx = 1200,
+  darkHex = "#24305E",
+  lightHex = "#FAF6EE",
+} = {}) {
+  const parseRgb = (hex) => {
+    const h = hex.replace("#", "");
+    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+  };
+  const [dr, dg, db] = parseRgb(darkHex);
+  const [lr, lg, lb] = parseRgb(lightHex);
+
+  const { data, info } = await sharp(srcImagePath)
+    .resize({ width: wPx })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const out = Buffer.alloc(info.width * info.height * 3);
+  for (let i = 0; i < data.length; i += 3) {
+    const lum = Math.max(0, Math.min(1, (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255));
+    // Gentle S-curve contrast boost
+    const t = lum * lum * (3 - 2 * lum);
+    out[i] = Math.round(dr + (lr - dr) * t);
+    out[i + 1] = Math.round(dg + (lg - dg) * t);
+    out[i + 2] = Math.round(db + (lb - db) * t);
+  }
+  fs.mkdirSync(path.dirname(outPngPath), { recursive: true });
+  await sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } })
+    .png({ compressionLevel: 9, palette: true, quality: 92 })
+    .toFile(outPngPath);
+  return outPngPath;
+}
+
+/**
+ * [v6.0 Next-Gen Move 6] Zero-RoundRect Swiss Crosshair Hairline Matrix (`buildSwissCrosshairGrid`).
+ * Replaces boxy rounded-rectangle cards with 0.5pt editorial hairlines & precision `+` crosshair rivets!
+ */
+function buildSwissCrosshairGrid(outPath, {
+  wPx = 1920,
+  hPx = 1080,
+  xSplitsPct = [36, 68],
+  ySplitsPct = [52],
+  marginPx = 96,
+  lineHex = "#C8D0DC",
+  crossHex = "#4B5478",
+} = {}) {
+  const x0 = marginPx, x1 = wPx - marginPx;
+  const y0 = marginPx, y1 = hPx - marginPx;
+  const xs = xSplitsPct.map((p) => Math.round(x0 + ((x1 - x0) * p) / 100));
+  const ys = ySplitsPct.map((p) => Math.round(y0 + ((y1 - y0) * p) / 100));
+
+  let lines = [];
+  xs.forEach((x) => lines.push(`<line x1="${x}" y1="${y0}" x2="${x}" y2="${y1}" stroke="${lineHex}" stroke-width="1.4"/>`));
+  ys.forEach((y) => lines.push(`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="${lineHex}" stroke-width="1.4"/>`));
+
+  let crosses = [];
+  const allX = [x0, ...xs, x1];
+  const allY = [y0, ...ys, y1];
+  for (const cx of allX) {
+    for (const cy of allY) {
+      crosses.push(
+        `<line x1="${cx - 9}" y1="${cy}" x2="${cx + 9}" y2="${cy}" stroke="${crossHex}" stroke-width="2"/>`,
+        `<line x1="${cx}" y1="${cy - 9}" x2="${cx}" y2="${cy + 9}" stroke="${crossHex}" stroke-width="2"/>`
+      );
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    ${lines.join("\n    ")}
+    ${crosses.join("\n    ")}
+  </svg>`;
+  return renderSvgToPng(svg, outPath, wPx);
 }
 
 module.exports = {
@@ -741,6 +1014,13 @@ module.exports = {
   buildDumbbellChart,
   buildWaffleGrid,
   extractPaletteFromImage,
+  buildImpressionistMeshBg,
+  buildMonetCanvasFromImage,
+  buildSplitSliceArtwork,
+  buildTextTextureFill,
+  computeInfiniteCanvasCamera,
+  buildDuotoneHalftone,
+  buildSwissCrosshairGrid,
   texturePath,
   eduVectorPath,
 };

@@ -4,18 +4,16 @@ description: >-
   Use when creating, redesigning, auditing, or converting PowerPoint (.pptx / .potx / .mp4) decks for Elementary Education (小学各科课堂课件、古诗美育、绘本闯关、竞赛说课、教研与毕业答辩) or any high-aesthetic, creative Chinese presentation with native animations, rich visual assets, and authentic PowerPoint verification.
 ---
 
-# 高审美与小学教育 PPT 灵动创作体系 (`elem-edu-pptx` v5.2)
+# 高审美与小学教育 PPT 灵动创作体系 (`elem-edu-pptx` v6.0 · 插件化与非套路破局版)
 
-> **核心精神**：**法则兜底，灵气优先；主线极简，支线自由；废话少说，留足临场主观能动性。**
+> **核心精神**：**法则兜底，灵气优先；人话松弛，一页一景；拒绝老套圆角框炒冷饭，留足主观能动性。**
 
-## 一、创作弹性光谱（不走极端，按场景自然拿捏分寸）
+## 一、创作弹性光谱与“去 AI 味”核心直觉
 
-- **境界随需而定**：`展示清楚 → 讲透逻辑 → 启发思考 → 刷新认知`。日常课件清爽讲透、好记好用即佳作，不必每页强凹宏大概念；部分创意型/情绪型 PPT 亦可跳出常规叙事自由破格。
-- **标题与大字气场**：**封面与章节过渡页**把大字当“图形”设计（拉开 4–5 倍字号跳跃率、句内核心 2–3 字提色加粗、主动语义断行、巨型浅印序号或图文穿插），做到 **3 米外一眼锁住主题**；内页标题尽量直给观点或留半步思考钩子。
-- **信息紧密钉在“点”上**：拒绝资料堆砌与 AI 外行空话；像一线好老师讲课一样，上屏字词紧咬“课眼 / 算理拐点 / 核心论据”，口语串场放入 `slide.addNotes()`。
-- **配色（极简主线 + 名画支线）**：**主线**素净底 + 单主色深浅两阶即可稳撑全场；**支线**可随时调取莫奈印象派、宋画矿物或用 `vault.extractPaletteFromImage()` 从任意主题图提取 `70/20/10` 配色。
-- **配图与动画（好看顺滑即王道）**：图片能辅助理解极佳，顺眼和谐的装饰图同样成立；动画既可克制服务逻辑，也可适度炫技抓人注意力（裸眼 3D 视差、巨字穿行、里程表滚轮、3D 翻书）——无死板好坏之分，流畅不乱即可。
-- **物理底线**：保证后排投影清晰（课堂建议 `≥20pt`、汇报 `≥14pt`），杜绝 AI 无意识乱塞微字碎屑、假样本脚注或满屏“点我揭晓”提示词。
+- **松弛人话（零 AI 造词与猎奇小字）**：像真正在讲台或发布会上开口说话一样自然朴素。禁生造“XX法/破冰诊断/课眼锚点/赋能/抓手”等八股词；封面、名画页、提问页**直接删掉顶栏横线与流水账眉标**；绝不在框角乱贴“待改造原句 01 / 注：统计自文本编码”等膏药小字，口语讲稿归入 `slide.addNotes()`。
+- **破除“顶线+左字右图+圆角框”惯性**：非交互按钮页优先实现“零 `roundRect` 塑料框”——灵活运用瑞士细丝十字准星坐标网（`buildSwissCrosshairGrid`）、巨字出血豁口排文、错位百叶竖条切片（`buildSplitSliceArtwork`）、笔画嵌景雕塑大字（`buildTextTextureFill`）、双色调报刊网点（`buildDuotoneHalftone`）、4000px 无限画布一镜到底漫游（`computeInfiniteCanvasCamera` + `Morph`）、半藏行星旋转轮盘、四层静止 X 光滑动透视带或时间滑块演化。
+- **真色彩光学与一页一景**：**主线**素净底 + 单主色即稳重；**莫奈/印象派支线**须用多焦点色光空气弥散与紫罗兰/群青有色柔影（`buildImpressionistMeshBg` / `buildMonetCanvasFromImage` + `transparency: 26` 磨砂白透层，忌涂死墨绿/黑灰大块）。严格执行**“一页一景”**（单幅主图全套复用 `≤ 2` 次，穿插 0 图负空间纯大字呼吸页）。
+- **配图与动画无教条**：装饰图顺眼和谐即可，动画克制或炫技皆可，丝滑好看、投影清晰（课堂 `≥20pt`、汇报 `≥14pt`）即王道。
 
 ## 二、百宝箱按需取用（日常挑 1–2 张卡片，绝不死套单一模板）
 
@@ -25,7 +23,7 @@ description: >-
 - `references/UI_MICROINTERACTIONS_AND_FILTER.md`：跨界 UI 微交互（灵动胶囊、词块换位、翻转闪卡、刮刮卡、抛物线归类）。
 - `references/MOTION_AND_TRANSITIONS.md`：`scripts/ppt_motion_kit.py`（23 种切换 + 27 种阻尼/路径预设 + `quiz` / `lock_click`）。
 - `references/RESOURCE_AND_VAULT_GUIDE.md`：`scripts/vault_helper.js`（离线 1.5 万矢量、4 大免 Key 博物馆/NASA API、余弦融边、撕纸卡、智能取色）及仓库 `03_asset_vault/RESOURCE_ATLAS.md`（**108 站零死链资源与创意 PPT 大户**）。
-- *深水区与个人习惯*：工作区 `01_knowledge_base/INDEX.md`（六大百科专卷，含创意脑洞原型与有声名师课精粹）及独立侧挂本 `USER_HABITS_AND_SANDBOX.md`。
+- *深水区与个人习惯*：工作区 `01_knowledge_base/INDEX.md`（**七大百科专卷**，含第七卷《真莫奈外光色彩学、去 AI 味人话文案与 12 大新一代非套路创新招式》）及独立侧挂本 `USER_HABITS_AND_SANDBOX.md`。
 
 ## 三、标准构建与单图隔离审阅（主对话零散图堆积）
 

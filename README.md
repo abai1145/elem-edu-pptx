@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 高审美与小学教育 PPT 灵动创作、108 站创意资源大户与进化体系 (v5.2)
+# `elem-edu-pptx` — 高审美与小学教育 PPT 原生创作插件、去 AI 味提示词注入与 108 站创新引擎 (v6.0)
 
-> **随处拉取 · 15 秒一键挂载 · 100% 原生可编辑 `.pptx` · 零 AI 废小字 · 十大殿堂流派 60 页全 `CLEAN` 真机验证**
-> 秉持**“超过的就丢弃，创新点就拿走”**与**“70% 稳态骨架 + 30% 因题赋形独创留白”**设计哲学：博采 **电影级裸眼 3D 视差、Apple 发布会里程表滚动数字 & Dynamic Island 灵动胶囊、Slidev 词块换位、瑞士 12 栏编辑部网格、8 套 WCAG 矿物色盘、《经济学人》哑铃图降噪** 以及 **国家中小学智慧教育平台、希沃 EN5、Wordwall、Twinkl Go!** 课堂交互精髓，覆盖小学教育全学科与师范说课/毕业答辩全场景。兼容 **Google Antigravity、Claude Code、Codex、Cursor、Gemini CLI**。
+> **标准 Antigravity 插件 (`plugin.json` + 智能提示词注入 `hooks.json` + 常驻美学规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 双核心技能) · 100% 原生可编辑 `.pptx`**
+> 彻底告别“假莫奈商务深绿块、AI 生造八股造词、顶栏/角落猎奇小字、一张图嚼六遍、顶线+左字右图+圆角框炒冷饭”！内置**真·莫奈外光派多色空气弥散光学、人类松弛感文案五律、12 大新一代非套路视觉与交互招式、108 站零死链全品类资源图谱**。兼容 **Google Antigravity（原生插件）、Claude Code、Codex、Cursor、Gemini CLI**。
 
 ---
 
@@ -53,28 +53,34 @@ cd elem-edu-pptx
 bash ./setup.sh
 ```
 
-运行 `setup` 后会自动安装依赖、生成高清底材与教学格线金库，并将 `elem-edu-pptx` 与 `video-deep-learner` 挂载到 `~/.gemini/config/skills`、`~/.agents/skills`（及 `~/.claude/skills`）。打开 AI 对话直接输入课题即可自动触发。
+运行 `setup` 后会自动安装依赖、生成高清底材与教学格线金库，并将整套 **`elem-edu-pptx` v6.0 标准插件**（含 `PreInvocation` 智能破局提示词注入钩子、常驻美学规则、毒舌审图子代理与双技能包）自动安装到 `~/.gemini/config/plugins/elem-edu-pptx`（同时兼容同步 `.agents/skills` 与 `.claude/skills`）。打开 AI 对话一旦提及 PPT/课件/说课/答辩，插件即自动注入去 AI 味与非套路破局提示词胶囊！
 
 ---
 
-## 📂 仓库架构全景图（v5.0 单一真源提纯版）
+## 📂 仓库架构全景图（v6.0 标准插件化 & 七卷百科定版）
 
 ```text
 elem-edu-pptx/
+├── plugin.json                            # 【Antigravity 标准插件清单】名称、徽标与 3 条启发式启动提示词
+├── hooks.json & hooks/inject_ppt_craft.py # 【智能提示词注入钩子】检测到 PPT 任务时毫秒级注入去 AI 味与破套路创意胶囊（日常对话 0 Token）
+├── rules/AGENTS.md                        # 【常驻轻量美学灵魂】反八股造词、反猎奇角落小字、真色彩学与一页一景准则
+├── agents/ppt-taste-critic.md             # 【专属毒舌审美子代理】只读 4K 拼图，专杀 AI 造词腔、单图偷懒复用与圆角框炒冷饭
+├── assets/logo.svg                        # 插件高清矢量徽标
 ├── skills/                                # 【第一级：AI 极速实战技能包（代码唯一真源）】
 │   ├── elem-edu-pptx/
 │   │   ├── SKILL.md                       # 56 行极简弹性主提示词（主线极简 + 支线自由 + 留足主观能动性）
 │   │   ├── references/                    # 6 张按需轻量卡（端到端流程与插入矩阵/流派/视差栅格/跨界UI/动效/金库）
 │   │   └── scripts/                       # 唯一真源：ppt_motion_kit.py / vault_helper.js / render_and_audit.py / ppt_to_video.py
 │   └── video-deep-learner/                # 教学视频在线字幕 + RTX GPU 听写 + 4K 单图合成精读技能包
-├── 01_knowledge_base/                     # 【第二级：深度教研与底层工程溯源百科库（累计 45 节有声实战大课 + 跨平台蒸馏）】
+├── 01_knowledge_base/                     # 【第二级：深度教研与底层工程溯源百科库（七大专题卷）】
 │   ├── INDEX.md                           # 两级阅读协议与知识全景导航
 │   ├── 01_LAYOUT_GRIDS_AND_PALETTES.md    # 第一卷：写意少字美学、瑞士 12 栏母网格、重内容构图与 8 套 WCAG 色盘
 │   ├── 02_CINEMATIC_VISUALS_AND_DATA_STORY.md # 第二卷：裸眼 3D 视差、里程表滚动数字、名画余弦融图与经济学人图表
 │   ├── 03_OOXML_MOTION_AND_ENGINE_SPEC.md # 第三卷：PowerPoint 16.0 切换、阻尼路径与触发器 OOXML 底层标定手册
 │   ├── 04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md   # 第四卷：“7丢8拿”跨界 UI 宪章与小学全学科课堂互动 Playbook
 │   ├── 05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md # 第五卷：端到端制作总流程、高低密度变形与 16 类情境插入全景指南
-│   └── 06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md     # 第六卷：封面章节大字气场、紧密信息提炼、10大创意原型、莫奈取色与PPT转视频
+│   ├── 06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md     # 第六卷：封面章节大字气场、紧密信息提炼、10大创意原型与PPT转视频
+│   └── 07_TRUE_MONET_HUMAN_COPY_AND_NEXTGEN_MOVES.md # 第七卷：真莫奈外光色彩光学、去AI味人话解剖与12大新一代非套路创新招式
 ├── 02_engine_and_tools/                   # 本地金库构建器 build_asset_vault.js + 指向 skills/ 真源的轻量兼容转发壳
 ├── 03_asset_vault/                        # 108 站全品类零死链“资源与创意 PPT 大户”地图 RESOURCE_ATLAS.md + 本地底材/格线
 ├── 04_style_archetypes/                   # 【十大殿堂流派 60 页全 CLEAN 真机标杆（源码 + 动效 JSON + .pptx + 4K/24fps 总览）】

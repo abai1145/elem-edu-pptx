@@ -1,0 +1,12 @@
+{
+  "elem-edu-pptx-prompt-injector": {
+    "enabled": true,
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python ./hooks/inject_ppt_craft.py",
+        "timeout": 5
+      }
+    ]
+  }
+}

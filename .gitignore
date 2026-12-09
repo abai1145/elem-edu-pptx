@@ -31,7 +31,8 @@ _export_com.ps1
 05_showcase_decks/**/svg_assets/
 05_showcase_decks/**/*.mp4
 
-# Local pointers & OS junk
+# Local pointers, Office temporary lock files & OS junk
 .workspace_path
+~$*
 .DS_Store
 Thumbs.db
