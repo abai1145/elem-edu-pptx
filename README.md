@@ -89,6 +89,8 @@ elem-edu-pptx/
 │   ├── Archetype_H_Moral_Bento_ClassMeeting/     # [道法班会UI流] 四年级《白色污染瘦身记》微信冲突气泡 + 手摸刮刮卡 + 抛物线分类箱
 │   ├── Archetype_I_Qianli_Jiangshan_Art/         # [博物馆美育流] 五年级《千里江山》北宋真迹余弦无痕融图 + 三层裸眼 3D 视差 + 撕纸色卡
 │   └── Archetype_J_Keynote_Data_Storytelling/    # [发布会育人流] 班主任成长图谱（018->486 里程表滚轮 + 经济学人哑铃图 + 45人华夫饼阵）
+├── 05_showcase_decks/                     # 【12 页全栈技术力旗舰示范大作】
+│   └── Monet_Light_And_Writing_12P/       # 五年级写景×美育《留住那一秒的光影流动》（莫奈真迹取色融底 + 4大封面章节巨字范式 + 全栈交互）
 ├── setup.ps1 / setup.sh                   # Windows / macOS / Linux 一键初始化与技能自动挂载脚本
 ├── USER_HABITS_AND_SANDBOX.md             # 独立侧挂本：双视角战前沙盘协议与创作者个人习惯养成槽（正式实战按需启用）
 └── WORKSPACE_STATE.md                     # AI 代理 5 秒无缝接棒总账本

@@ -1,0 +1,286 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 50,
+    "notes_chars": 123,
+    "shape_count": 9,
+    "min_font_pt": 18.0,
+    "max_font_pt": 88.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "五年级写景阅读与习作  ×  印象派美育跨学科课 留住那一秒的 光影流动 从莫奈的追光画笔，破译写活景物的三把钥匙",
+    "whitespace_pct": 38.7,
+    "margin_intrusion_pct": 25.7,
+    "garish_color_pct": 0.37,
+    "bg_rgb": [
+      240,
+      245,
+      243
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 95,
+    "notes_chars": 115,
+    "shape_count": 11,
+    "min_font_pt": 16.0,
+    "max_font_pt": 38.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "破冰诊断 · 为什么写景容易像标本 02 / 12 为什么我们笔下的风景\n总像一张\n静止的标本？ 眼里只有“物体”\n天很蓝、树很绿、水很清——景物被钉死在原地 眼里看见“时间”\n光怎么走、水",
+    "whitespace_pct": 90.5,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.08,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 148,
+    "notes_chars": 101,
+    "shape_count": 16,
+    "min_font_pt": 16.0,
+    "max_font_pt": 28.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "追光启示 · 美术馆同景物时间切片展 03 / 12 莫奈对着同一座草堆画了 25 幅：景物没变，变的是光的时刻 清晨冷蓝光 · 《干草堆·雪晨》\n草堆披着淡蓝晨霜，影子细长清冷 黄昏熔金光",
+    "whitespace_pct": 37.3,
+    "margin_intrusion_pct": 8.8,
+    "garish_color_pct": 0.23,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 52,
+    "notes_chars": 78,
+    "shape_count": 5,
+    "min_font_pt": 19.0,
+    "max_font_pt": 44.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第一把钥匙  ·  破除静态贴标签 把空洞的形容词\n换成\n“带镜头的动词” 课眼锚点：统编五年级上册《四季之美》黄昏归鸦",
+    "whitespace_pct": 90.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 222,
+    "notes_chars": 120,
+    "shape_count": 18,
+    "min_font_pt": 16.0,
+    "max_font_pt": 28.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第一把钥匙 · 《四季之美》动词推镜头拆解 05 / 12 形容词只能给景物“贴标签”，连续动词才能替读者“推镜头” 学生平庸写法 “黄昏的时候，天边有很美的夕阳，天空中有很多乌鸦飞回窝里。",
+    "whitespace_pct": 65.5,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_05.png",
+    "flags": [
+      "TEXT_OVERLOAD(222>190)"
+    ]
+  },
+  {
+    "slide": 6,
+    "visible_chars": 45,
+    "notes_chars": 87,
+    "shape_count": 11,
+    "min_font_pt": 19.0,
+    "max_font_pt": 280.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "02 以 动 衬 静 第二把钥匙  ·  王维与巴金的高阶留白术 写不出安静有多静，就写\n“被惊醒的那一下微动”",
+    "whitespace_pct": 81.9,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.23,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  },
+  {
+    "slide": 7,
+    "visible_chars": 145,
+    "notes_chars": 122,
+    "shape_count": 14,
+    "min_font_pt": 16.0,
+    "max_font_pt": 30.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "第二把钥匙 · 聚光放大镜破译《山居秋暝》 07 / 12 满屏皆静，唯有一处微颤 明月松间照，清泉石上流。\n竹喧归浣女，\n莲动下渔舟。 01 先铺 90% 的幽静底色\n明月、松林、夜塘，把",
+    "whitespace_pct": 39.0,
+    "margin_intrusion_pct": 35.7,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_07.png",
+    "flags": []
+  },
+  {
+    "slide": 8,
+    "visible_chars": 245,
+    "notes_chars": 121,
+    "shape_count": 27,
+    "min_font_pt": 15.0,
+    "max_font_pt": 26.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "核心方法论总表 · 写景三大追光动态公式 08 / 12 一张表带走：把“静止景物”瞬间改活的三大追光镜头公式 追光公式与抓手 静态贴标签（改前） 动态推镜头示范（改后 · 紧扣时间与动作）",
+    "whitespace_pct": 51.0,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_08.png",
+    "flags": [
+      "TEXT_OVERLOAD(245>190)"
+    ]
+  },
+  {
+    "slide": 9,
+    "visible_chars": 34,
+    "notes_chars": 64,
+    "shape_count": 6,
+    "min_font_pt": 24.0,
+    "max_font_pt": 148.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "03 第三把钥匙\n课堂实战改句工坊 现在轮到你——\n替眼前的风景\n按下动态快门",
+    "whitespace_pct": 3.8,
+    "margin_intrusion_pct": 49.9,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      225,
+      233,
+      233
+    ],
+    "png": "slide_09.png",
+    "flags": []
+  },
+  {
+    "slide": 10,
+    "visible_chars": 219,
+    "notes_chars": 121,
+    "shape_count": 14,
+    "min_font_pt": 16.0,
+    "max_font_pt": 28.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "课堂互动工坊 · 180° 病句翻转改造 & 莫奈追光刮刮卡 10 / 12 病句秒变名家句：先口头试改，再翻牌印证 【追光妙改 · 动词连拍】\n露珠在荷叶边打了个滚，倏地滑进碧波里，漾开一",
+    "whitespace_pct": 43.0,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_10.png",
+    "flags": [
+      "TEXT_OVERLOAD(219>190)"
+    ]
+  },
+  {
+    "slide": 11,
+    "visible_chars": 196,
+    "notes_chars": 136,
+    "shape_count": 14,
+    "min_font_pt": 15.0,
+    "max_font_pt": 21.5,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "课堂闯关与实证 · 火眼金睛辨动态 × 当堂练笔成效 11 / 12 随堂快检：哪句真正写活了“光的流逝”？ A. 湖面十分平静，像一面又大又亮的镜子。 B. 残阳碎在波浪里，一眨眼又被暮色",
+    "whitespace_pct": 50.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      242,
+      246,
+      244
+    ],
+    "png": "slide_11.png",
+    "flags": [
+      "TEXT_OVERLOAD(196>190)"
+    ]
+  },
+  {
+    "slide": 12,
+    "visible_chars": 145,
+    "notes_chars": 112,
+    "shape_count": 11,
+    "min_font_pt": 16.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "板书总结 · 追光写景三把金钥匙 12 / 12 把眼睛调成慢镜头，万物皆有光影流动 钥匙 01\n追一束变幻的光\n不写死颜色\n写光线染过景物的渐变 钥匙 02\n换一串推镜的词\n删掉空洞“很美",
+    "whitespace_pct": 70.5,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      25,
+      48,
+      46
+    ],
+    "png": "slide_12.png",
+    "flags": []
+  }
+]

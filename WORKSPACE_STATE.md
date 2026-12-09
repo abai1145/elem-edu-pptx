@@ -36,8 +36,9 @@
    - `RESOURCE_ATLAS.md`：本机 HTTP 实测核验零死链的 **108 个全品类国内外资源与创意成品 PPT 站点全图**（含优质 `.pptx` 成品库如 `SlidesMania` / `PresentationGO` / `Showeet`、创意展厅、名画取色博物馆、官方标准中国地图、甲骨文字源、免费商用字体、免抠实物与 3D 图标、课堂音效）+ 4 大免 Key 公版图像直拉 + `extractPaletteFromImage` 30ms 智能取色管线。
    - `textures/`（6 套 1080p 底材）、`edu_vectors/`（7 套标准格线与印章）、`icons/`（按需渲染缓存目录，受 `.gitignore` 保护不污染云端）。
 
-5. **`04_style_archetypes/` —— 十大殿堂流派真机标杆库（60 页全 `CLEAN`）**
-   - 详见 [`04_style_archetypes/BENCHMARK_CATALOG.md`](./04_style_archetypes/BENCHMARK_CATALOG.md)，完整覆盖 `Archetype_A` 至 `Archetype_J`。
+5. **`04_style_archetypes/` & `05_showcase_decks/` —— 十大流派样板间与 12 页全栈旗舰大作**
+   - `04_style_archetypes/`：详见 [`BENCHMARK_CATALOG.md`](./04_style_archetypes/BENCHMARK_CATALOG.md)，完整覆盖 `Archetype_A` 至 `Archetype_J`（60 页全 `CLEAN`）。
+   - `05_showcase_decks/Monet_Light_And_Writing_12P/`：12 页全栈技术力旗舰大作《留住那一秒的光影流动：从莫奈名画破译写景动态描写》（集齐莫奈真迹取色与余弦融边、4 种封面/章节巨字设计范式、美术馆走廊漫游、光学聚光放大镜、无竖线深色胜出行高密度表、180°翻转闪卡、手摸刮刮卡、正误微震答题器、撕纸学生手迹红圈批注与《经济学人》哑铃图）。
 
 6. **`USER_HABITS_AND_SANDBOX.md` —— 战前沙盘与创作者个人习惯独立侧挂本**
    - 置于主流程一侧，前期军火筹备阶段静置；正式课题动工后用于双视角观点碰撞与持续累积创作者个人审美偏好。

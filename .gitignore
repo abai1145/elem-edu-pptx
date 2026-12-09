@@ -21,12 +21,15 @@ _export_com.ps1
 03_asset_vault/icons/*
 !03_asset_vault/icons/.gitkeep
 
-# Transient build & slide export artifacts inside benchmarks
+# Transient build & slide export artifacts inside benchmarks & showcases
 04_style_archetypes/**/slide_*.png
 04_style_archetypes/**/svg_assets/
 04_style_archetypes/**/assets/
 04_style_archetypes/**/generated_assets/
 04_style_archetypes/**/thumbs/
+05_showcase_decks/**/slide_*.png
+05_showcase_decks/**/svg_assets/
+05_showcase_decks/**/*.mp4
 
 # Local pointers & OS junk
 .workspace_path

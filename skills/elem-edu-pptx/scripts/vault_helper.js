@@ -316,29 +316,34 @@ const BROWSER_UA =
  * Art Institute of Chicago CC0 IIIF Masterpiece Fetcher (Zero API key, verified 1686px HTTP 200).
  * Note: IIIF image endpoint requires Referer: https://www.artic.edu/.
  */
-async function fetchArticArtwork(query, customOutPath = null, widthPx = 1686) {
+async function fetchArticArtwork(query, customOutPath = null, widthPx = 843) {
+  const safeWidth = widthPx > 1200 ? 1686 : 843;
   const safeTag = query.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, "_").slice(0, 40);
-  const out = customOutPath || path.join(ICON_CACHE_DIR, `artic_${safeTag}_${widthPx}.jpg`);
+  const out = customOutPath || path.join(ICON_CACHE_DIR, `artic_${safeTag}_${safeWidth}.jpg`);
   if (fs.existsSync(out)) return out;
 
   const url =
     `https://api.artic.edu/api/v1/artworks/search?q=${encodeURIComponent(query)}` +
     `&query[term][is_public_domain]=true&fields=id,title,artist_title,image_id&limit=5`;
   const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA } });
-  if (!res.ok) throw new Error(`Artic search failed (${res.status})`);
+  if (!res.ok) return fetchWikimediaImage(query, customOutPath, widthPx);
   const data = await res.json();
   const iiifBase = data.config?.iiif_url || "https://www.artic.edu/iiif/2";
   const hit = (data.data || []).find((x) => x.image_id);
-  if (!hit) throw new Error(`No Artic CC0 artwork found for '${query}'`);
+  if (!hit) return fetchWikimediaImage(query, customOutPath, widthPx);
 
-  const imgUrl = `${iiifBase}/${hit.image_id}/full/${widthPx},/0/default.jpg`;
-  const imgRes = await fetch(imgUrl, {
-    headers: { "User-Agent": BROWSER_UA, Referer: "https://www.artic.edu/" },
-  });
-  if (!imgRes.ok) throw new Error(`Artic IIIF image failed (${imgRes.status})`);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, Buffer.from(await imgRes.arrayBuffer()));
-  return out;
+  for (const wCand of [safeWidth, 843]) {
+    const imgUrl = `${iiifBase}/${hit.image_id}/full/${wCand},/0/default.jpg`;
+    const imgRes = await fetch(imgUrl, {
+      headers: { "User-Agent": BROWSER_UA, Referer: "https://www.artic.edu/" },
+    });
+    if (imgRes.ok) {
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, Buffer.from(await imgRes.arrayBuffer()));
+      return out;
+    }
+  }
+  return fetchWikimediaImage(query, customOutPath, widthPx);
 }
 
 /**
@@ -542,6 +547,8 @@ function buildDumbbellChart(outPath, {
   beforeHex = "#94A3B8",
   afterHex = "#1E3A5F",
   accentHex = "#C0563B",
+  beforeLabel = "改革前基线",
+  afterLabel = "一学年追踪后",
   wPx = 1280,
   hPx = 540,
 } = {}) {
@@ -575,9 +582,9 @@ function buildDumbbellChart(outPath, {
 
   const legendSvg = `
     <circle cx="${x0 + 10}" cy="26" r="9" fill="#FFFFFF" stroke="${beforeHex}" stroke-width="4"/>
-    <text x="${x0 + 28}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="600" fill="#64748B">改革前基线</text>
-    <circle cx="${x0 + 190}" cy="26" r="11" fill="${afterHex}"/>
-    <text x="${x0 + 210}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="700" fill="${afterHex}">一学年追踪后</text>
+    <text x="${x0 + 28}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="600" fill="#64748B">${beforeLabel}</text>
+    <circle cx="${x0 + 205}" cy="26" r="11" fill="${afterHex}"/>
+    <text x="${x0 + 225}" y="34" font-family="Noto Sans SC, Microsoft YaHei" font-size="22" font-weight="700" fill="${afterHex}">${afterLabel}</text>
   `;
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">

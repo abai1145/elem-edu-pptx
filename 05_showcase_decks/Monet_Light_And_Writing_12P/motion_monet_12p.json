@@ -1,0 +1,183 @@
+{
+  "1": {
+    "transition": "fade"
+  },
+  "2": {
+    "transition": "fade",
+    "cascade": [
+      {
+        "shapes": [
+          "S02_Card1",
+          "S02_Text1",
+          "S02_Card2",
+          "S02_Text2"
+        ],
+        "preset": "float_up",
+        "stagger_ms": 130,
+        "dur": 480
+      }
+    ]
+  },
+  "3": {
+    "transition": "pull_left",
+    "cascade": [
+      {
+        "shapes": [
+          "Frame_Morning",
+          "Frame_Sunset"
+        ],
+        "preset": "float_up",
+        "stagger_ms": 160,
+        "dur": 520,
+        "then_after": {
+          "shape": "S03_Takeaway",
+          "preset": "wipe_ltr",
+          "delay": 100,
+          "dur": 520
+        }
+      }
+    ]
+  },
+  "4": {
+    "transition": "push_left"
+  },
+  "5": {
+    "transition": "blinds_vert",
+    "cascade": [
+      {
+        "shapes": [
+          "Chip_1",
+          "Chip_2",
+          "Chip_3"
+        ],
+        "preset": "float_up",
+        "stagger_ms": 140,
+        "dur": 460
+      }
+    ]
+  },
+  "6": {
+    "transition": "pull_left"
+  },
+  "7": {
+    "transition": "fade",
+    "cascade": [
+      {
+        "shapes": [
+          "S07_Step1",
+          "S07_Step1_Txt",
+          "S07_Step2",
+          "S07_Step2_Txt",
+          "S07_Step3",
+          "S07_Step3_Txt"
+        ],
+        "preset": "float_up",
+        "stagger_ms": 110,
+        "dur": 440
+      }
+    ]
+  },
+  "8": {
+    "transition": "blinds_vert",
+    "cascade": [
+      {
+        "shapes": [
+          "Row_1",
+          "Row_2",
+          "Row_3"
+        ],
+        "preset": "wipe_ltr",
+        "stagger_ms": 150,
+        "dur": 520
+      }
+    ]
+  },
+  "9": {
+    "transition": "push_up"
+  },
+  "10": {
+    "transition": "curtains",
+    "lock_click": true,
+    "flip_cards": [
+      [
+        "Flip1_Front",
+        "Flip1_Back"
+      ],
+      [
+        "Flip2_Front",
+        "Flip2_Back"
+      ]
+    ],
+    "scratch_cards": [
+      "Scratch_Mask_1"
+    ]
+  },
+  "11": {
+    "transition": "pull_left",
+    "lock_click": true,
+    "quiz": {
+      "wrong": [
+        "Opt_A",
+        "Opt_C"
+      ],
+      "right": [
+        [
+          "Opt_B",
+          "Quiz_Explain",
+          "zoom_in"
+        ]
+      ]
+    }
+  },
+  "12": {
+    "transition": "ripple",
+    "steps": [
+      [
+        {
+          "shape": "S12_GoldCurve",
+          "preset": "wipe_ltr",
+          "dur": 700,
+          "trigger": "click"
+        },
+        {
+          "shape": "Pillar_1",
+          "preset": "float_up",
+          "dur": 460,
+          "trigger": "with",
+          "delay": 140
+        },
+        {
+          "shape": "Pillar_2",
+          "preset": "float_up",
+          "dur": 460,
+          "trigger": "with",
+          "delay": 280
+        },
+        {
+          "shape": "Pillar_3",
+          "preset": "float_up",
+          "dur": 460,
+          "trigger": "with",
+          "delay": 420
+        },
+        {
+          "shape": "Light_Mote",
+          "preset": "arc_by",
+          "dx": 10.85,
+          "dy": -0.05,
+          "arc_h": -1.15,
+          "dur": 950,
+          "trigger": "after",
+          "delay": 80
+        },
+        {
+          "shape": "Final_Quote",
+          "preset": "float_up",
+          "dur": 500,
+          "trigger": "with",
+          "delay": 180
+        }
+      ]
+    ]
+  }
+}
