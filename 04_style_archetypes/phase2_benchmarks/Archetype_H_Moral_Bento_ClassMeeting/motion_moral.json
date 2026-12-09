@@ -1,0 +1,73 @@
+{
+  "1": {
+    "transition": "fade",
+    "transition_dur": 650
+  },
+  "2": {
+    "transition": "push_left",
+    "transition_dur": 780,
+    "steps": [
+      [
+        { "shape": "Av_1", "preset": "float_up", "trigger": "click", "delay": 0, "dur": 420 },
+        { "shape": "Chat_1", "preset": "float_up", "trigger": "with", "delay": 0, "dur": 420 },
+        { "shape": "Av_2", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 420 },
+        { "shape": "Chat_2", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 420 },
+        { "shape": "Av_3", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 420 },
+        { "shape": "Chat_3", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 420 },
+        { "shape": "Bill_Card_Bg", "preset": "zoom_in", "trigger": "after", "delay": 140, "dur": 460 },
+        { "shape": "Bill_Card", "preset": "zoom_in", "trigger": "with", "delay": 0, "dur": 460 },
+        { "shape": "Bill_Card", "preset": "scale_pop", "scale": 1.12, "trigger": "after", "delay": 50, "dur": 360 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "morph",
+    "transition_dur": 850,
+    "lock_click": true,
+    "scratch_cards": [
+      "Soil_Mask_1",
+      "Soil_Mask_2",
+      "Soil_Mask_3"
+    ]
+  },
+  "4": {
+    "transition": "morph",
+    "transition_dur": 850,
+    "lock_click": true,
+    "steps": [
+      [
+        { "shape": "Item_Bottle", "preset": "arc_by", "dx": 5.50, "dy": -0.90, "arc_h": -1.7, "dur": 850, "trigger": "click" },
+        { "shape": "Bin_Recycle", "preset": "scale_pop", "scale": 1.14, "dur": 380, "trigger": "after", "delay": 40 }
+      ],
+      [
+        { "shape": "Item_Peel", "preset": "arc_by", "dx": 7.10, "dy": -0.90, "arc_h": -1.75, "dur": 850, "trigger": "click" },
+        { "shape": "Bin_Kitchen", "preset": "scale_pop", "scale": 1.14, "dur": 380, "trigger": "after", "delay": 40 }
+      ]
+    ]
+  },
+  "5": {
+    "transition": "blinds_horz",
+    "transition_dur": 750,
+    "steps": [
+      [
+        { "shape": "Light_Red", "preset": "float_up", "trigger": "click", "delay": 0, "dur": 440 },
+        { "shape": "Dot_Red", "preset": "float_up", "trigger": "with", "delay": 0, "dur": 440 },
+        { "shape": "Light_Yellow", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 440 },
+        { "shape": "Dot_Yellow", "preset": "float_up", "trigger": "with", "delay": 140, "dur": 440 },
+        { "shape": "Light_Green_Bg", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 440 },
+        { "shape": "Light_Green", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 440 },
+        { "shape": "Dot_Green", "preset": "float_up", "trigger": "with", "delay": 280, "dur": 440 },
+        { "shape": "Light_Green", "preset": "scale_pop", "scale": 1.08, "trigger": "after", "delay": 70, "dur": 360 }
+      ]
+    ]
+  },
+  "6": {
+    "transition": "fade",
+    "transition_dur": 650,
+    "lock_click": true,
+    "quiz": {
+      "wrong": ["Opt_A", "Opt_C"],
+      "right": [["Opt_B", "Pledge_Card", "zoom_in"]]
+    }
+  }
+}

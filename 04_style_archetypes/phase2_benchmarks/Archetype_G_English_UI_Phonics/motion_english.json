@@ -1,0 +1,48 @@
+{
+  "2": {
+    "transition": "pull_left",
+    "steps": [
+      [
+        { "shape": "Block_C", "preset": "move_by", "dx": 2.35, "dy": 0, "dur": 680, "trigger": "click" },
+        { "shape": "Block_T", "preset": "move_by", "dx": -2.35, "dy": 0, "dur": 680, "trigger": "with" },
+        { "shape": "FourLine_Cat", "preset": "zoom_in", "dur": 460, "trigger": "after", "delay": 60 },
+        { "shape": "Cat_Reveal_Card", "preset": "zoom_in", "dur": 460, "trigger": "with", "delay": 60 },
+        { "shape": "Block_A", "preset": "scale_pop", "scale": 1.12, "dur": 400, "trigger": "with", "delay": 60 },
+        { "shape": "Cat_Reveal_Card", "preset": "scale_pop", "scale": 1.09, "dur": 360, "trigger": "after", "delay": 40 }
+      ]
+    ]
+  },
+  "3": {
+    "transition": "blinds_vert",
+    "lock_click": true,
+    "flip_cards": [
+      ["Card1_Front", "Card1_Back"],
+      ["Card2_Front", "Card2_Back"],
+      ["Card3_Front", "Card3_Back"]
+    ]
+  },
+  "4": {
+    "transition": "fade"
+  },
+  "5": {
+    "transition": "morph",
+    "transition_dur": 850,
+    "cascade": [
+      {
+        "shapes": ["Msg_Ask", "Msg_Reply"],
+        "preset": "float_up",
+        "stagger_ms": 140,
+        "dur": 460
+      }
+    ]
+  },
+  "6": {
+    "transition": "fade",
+    "lock_click": true,
+    "scratch_cards": ["Scratch_1"],
+    "quiz": {
+      "wrong": ["Opt_B"],
+      "right": [["Opt_A", "Ans_Card", "zoom_in"]]
+    }
+  }
+}

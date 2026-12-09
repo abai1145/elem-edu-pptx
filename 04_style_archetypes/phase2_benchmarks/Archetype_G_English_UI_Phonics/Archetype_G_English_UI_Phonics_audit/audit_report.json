@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 44,
+    "notes_chars": 293,
+    "shape_count": 11,
+    "min_font_pt": 20.0,
+    "max_font_pt": 54.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "PEP Grade 3 · Unit 3 Animal Friends Phonics: Short \"a\"",
+    "whitespace_pct": 88.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 1.16,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 41,
+    "notes_chars": 438,
+    "shape_count": 20,
+    "min_font_pt": 20.0,
+    "max_font_pt": 64.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "1 Phonics 2 Words 3 Grammar 4 Talk Short \"a\" c a t cat",
+    "whitespace_pct": 84.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 6.01,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 53,
+    "notes_chars": 469,
+    "shape_count": 18,
+    "min_font_pt": 20.0,
+    "max_font_pt": 72.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "1 Phonics 2 Words 3 Grammar 4 Talk Word Cards ?\nMeow! ?\nBig! ?\nWear!",
+    "whitespace_pct": 53.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.03,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 48,
+    "notes_chars": 279,
+    "shape_count": 19,
+    "min_font_pt": 20.0,
+    "max_font_pt": 36.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "1 Phonics 2 Words 3 Grammar 4 Talk Statement It is a fat cat .",
+    "whitespace_pct": 87.2,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 1.15,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 56,
+    "notes_chars": 409,
+    "shape_count": 21,
+    "min_font_pt": 20.0,
+    "max_font_pt": 36.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "1 Phonics 2 Words 3 Grammar 4 Talk Question Yes, it is! Is it a fat cat ?",
+    "whitespace_pct": 79.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.91,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 55,
+    "notes_chars": 502,
+    "shape_count": 21,
+    "min_font_pt": 20.0,
+    "max_font_pt": 40.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "1 Phonics 2 Words 3 Grammar 4 Talk dad's cat Guess: A. Dad's B. Mom's",
+    "whitespace_pct": 75.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.41,
+    "bg_rgb": [
+      248,
+      250,
+      252
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]

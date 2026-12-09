@@ -242,6 +242,36 @@ function buildKnockoutTextMask(outPath, {
   return outPath;
 }
 
+/**
+ * [NEW v4.0 Visual Move] Frosted Metallic / Pastel Scratch-off Coating Card PNG (`buildScratchCoating`).
+ * Pair with `ppt_motion_kit.py` `"scratch_cards": ["Mask_1"]` (remember to set `objectName: "Mask_1"` on `addImage` or `roundRect`!).
+ * Clicking the coating on screen smoothly erases it like a classroom scratch-off ticket!
+ */
+function buildScratchCoating(outPath, {
+  wPx = 640,
+  hPx = 360,
+  baseHex = "#CBD5E1",
+  stripeHex = "#E2E8F0",
+  borderHex = "#94A3B8",
+  labelText = "?",
+  labelColor = "#475569",
+  fontSizePx = 72,
+} = {}) {
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="${wPx}" height="${hPx}" viewBox="0 0 ${wPx} ${hPx}">
+    <defs>
+      <pattern id="diag" width="28" height="28" patternTransform="rotate(35 0 0)" patternUnits="userSpaceOnUse">
+        <rect width="28" height="28" fill="${baseHex}"/>
+        <rect width="12" height="28" fill="${stripeHex}" fill-opacity="0.65"/>
+      </pattern>
+    </defs>
+    <rect x="4" y="4" width="${wPx - 8}" height="${hPx - 8}" rx="22" fill="url(#diag)" stroke="${borderHex}" stroke-width="4" stroke-dasharray="12,8"/>
+    <text x="50%" y="52%" text-anchor="middle" dominant-baseline="central"
+          font-family="Noto Sans SC, Microsoft YaHei, Arial" font-weight="800" font-size="${fontSizePx}" fill="${labelColor}">${labelText}</text>
+  </svg>`;
+  return renderSvgToPng(svg, outPath, wPx);
+}
+
 function texturePath(name) {
   return path.join(VAULT_DIR, "textures", name.endsWith(".png") ? name : `${name}.png`);
 }
@@ -261,6 +291,7 @@ module.exports = {
   fetchUndrawScene,
   buildSpotlightMask,
   buildKnockoutTextMask,
+  buildScratchCoating,
   texturePath,
   eduVectorPath,
 };

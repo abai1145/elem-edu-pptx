@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 小学教育顶配 PPT 原生构建与自我进化工作流 (v3.0)
+# `elem-edu-pptx` — 小学教育顶配 PPT 原生构建、跨界 UI 微交互与自我进化工作流 (v4.0)
 
-> **随处拉取 · 一键挂载 · 100% 原生可编辑 `.pptx` · 零 AI 废小字 · 一句话丝滑原生动画**
-> 专为**小学教育专业（全学科课堂互动课件、古诗水墨推入长卷、低段绘本闯关、师范技能竞赛说课、高信息密度教研与毕业答辩）**以及追求极致中式留白与杂志级审美的演示文稿打造。兼容 **Google Antigravity、Claude Code、Codex、Cursor、Gemini CLI** 等所有支持 `SKILL.md` 开放规范的 AI 编程代理。
+> **随处拉取 · 一键挂载 · 100% 原生可编辑 `.pptx` · 零 AI 废小字 · 跨界 UI 级微交互与全科八大门派**
+> 广泛吸收 **Apple Keynote Bento / Dynamic Island、Material 3、Figma Smart Animate、Slidev 词块换位** 及 **国家中小学智慧教育平台、希沃 EN5、Wordwall、Twinkl Go!** 交互精髓（严守**“超过的就丢弃，创新点就拿走”**准则），专为小学教育全学科（语/数/英/科/道法/班会/竞赛说课/高密度毕业答辩）打造。兼容 **Google Antigravity、Claude Code、Codex、Cursor、Gemini CLI**。
 
 ---
 
@@ -57,13 +57,15 @@ elem-edu-pptx/
 ├── 02_engine_and_tools/               # 核心引擎源码（ppt_motion_kit.py / render_and_audit.py / vault_helper.js）
 ├── 03_asset_vault/                    # 33 站外部零死链素材地图 RESOURCE_ATLAS.md 及本地生成的高清底材/格线仓
 ├── 04_style_archetypes/
-│   └── phase2_benchmarks/             # 6 大门派全满贯真机标杆（36页全 CLEAN，含完整源码、动画 JSON、成品 .pptx 与 4K/24fps 预览）
-│       ├── Archetype_A_Dongting_Scroll/            # [古诗水墨流] 四年级《望洞庭》青绿山水连绵推入长卷 + 3D古籍翻书课
-│       ├── Archetype_B_FrogPoetry_Storybook/       # [低段绘本流] 一年级《青蛙写诗》剧场拉幕 + 象形标点Morph + 护眼粉笔黑板课
-│       ├── Archetype_C_Dense_Academic_Defense/     # [重内容答辩流] 五年制小教毕业答辩（单页165字稳态排版 + 百叶窗 + 破框柱图）
-│       ├── Archetype_D_Math_Motion_Encounter/      # [数学动态流] 五年级《相遇问题》双车单页阻尼路径相遇 + 原位纠错 + 正误摇晃闯关题
-│       ├── Archetype_E_Science_Map_Expedition/     # [科学博物流] 四年级《植物茎叶运输网》巨字镂空窗 + 聚光灯放大镜 2.1x 变焦巡航
-│       └── Archetype_F_Championship_Shuoke_DualLink/ # [国赛说课流] 特等奖级《望洞庭》10分钟随课赋色 + 32:9真课件画中画双轨联动说课
+│   └── phase2_benchmarks/             # 8 大门派全科满贯真机标杆（48页全 CLEAN，含完整源码、动画 JSON、成品 .pptx 与 4K/24fps 预览）
+│       ├── Archetype_A_Dongting_Scroll/              # [语文古诗流] 四年级《望洞庭》青绿山水连绵推入长卷 + 3D古籍翻书课
+│       ├── Archetype_B_FrogPoetry_Storybook/         # [低段绘本流] 一年级《青蛙写诗》剧场拉幕 + 象形标点Morph + 护眼粉笔黑板课
+│       ├── Archetype_C_Dense_Academic_Defense/       # [重内容答辩流] 五年制小教毕业答辩（单页165字稳态排版 + 百叶窗 + 破框柱图）
+│       ├── Archetype_D_Math_Motion_Encounter/        # [数学动态流] 五年级《相遇问题》双车单页阻尼路径相遇 + 原位纠错 + 正误摇晃闯关题
+│       ├── Archetype_E_Science_Map_Expedition/       # [科学博物流] 四年级《植物茎叶运输网》巨字镂空窗 + 聚光灯放大镜 2.1x 变焦巡航
+│       ├── Archetype_F_Championship_Shuoke_DualLink/ # [国赛说课流] 特等奖级《望洞庭》10分钟随课赋色 + 32:9真课件画中画双轨联动说课
+│       ├── Archetype_G_English_UI_Phonics/           # [英语灵动UI流] 三年级《Animal Friends》灵动胶囊 + 磁吸拼读 + 180°翻转闪卡 + 词块交叉换位语法
+│       └── Archetype_H_Moral_Bento_ClassMeeting/     # [道法班会UI流] 四年级《白色污染瘦身记》家庭微信冲突气泡 + 手摸刮刮卡 + 抛物线分类投递箱
 ├── setup.ps1 / setup.sh               # 跨平台一键初始化与 AI 技能自动挂载脚本
 └── WORKSPACE_STATE.md                 # AI 代理 5 秒无缝接棒总账本
 ```

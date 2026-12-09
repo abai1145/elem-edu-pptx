@@ -4,22 +4,24 @@ description: >-
   Use when creating, redesigning, auditing, or evolving PowerPoint (.pptx / .potx) decks for Elementary Education (小学教育各学科课堂互动课件、古诗水墨画卷、低段绘本闯关、说课竞赛、五年制小教教研汇报与高信息密度毕业答辩) or any high-aesthetic Chinese presentation requiring native animations, rich transitions, zero AI clutter, and authentic Microsoft PowerPoint verification.
 ---
 
-# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v3.5 · 六大流派全满贯持久战版)
+# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v4.0 · 跨界 UI 微交互 × 八大流派全科版)
 
-> 沉淀自 **25 节高收藏比 B 站实战教程 4K 单图音画拆解**、**33 个零死链外部素材源与 15,486 个本地矢量管线**、**70 项 XSD + 24fps 微软原厂 OOXML 动态探针**，以及 **10 套（含第二/三阶段 6 大门派全满贯 36 页全 `CLEAN`）真机多轮打磨闭环**。
-> 核心哲学：**70% 稳态美学骨架 + 30% 因题赋形独创留白** ｜ **零无意识废小字** ｜ **一句话丝滑复合动效与正误互动** ｜ **子代理单图隔离审阅永不变蠢**。
+> 沉淀自 **全网跨平台全球前沿 UI Motion（Apple Keynote Bento / Dynamic Island / Material 3 / Figma / Slidev）+ 国内外一线教育平台（国家中小学智慧教育平台 / 希沃 EN5 / Wordwall / Nearpod / Twinkl Go!）+ 25 节高赞视频拆解 + 70 项 XSD 与 24fps 视频探针 + 8 大门派 48 页全 `CLEAN` 真机打磨闭环**。
+> 核心哲学：**“超过的就丢弃，创新点就拿走”** ｜ **70% 稳态骨架 + 30% 因题赋形独创留白** ｜ **零无意识废小字** ｜ **一句话丝滑 UI 级微交互** ｜ **子代理单图隔离审阅永不变蠢**。
 
 ---
 
-## 一、按需加载模块卡（动笔前只翻对应卡片，严禁盲猜或死套单一模板！）
+## 一、按需加载四张模块卡（动笔前只翻对应卡片，严禁死套单一模板！）
 
-1. **流派选型与重内容（`110–180 字/页`）稳态构图**：必读 `references/ARCHETYPES_AND_DENSE.md`
-   - 涵盖 **6 大视觉流派**（① 低段绘本童话与粉笔黑板流；② 东方水墨连绵长卷与古籍流；③ 数学理性几何推演流；④ 科学博物探究闯关流；⑤ 师范竞赛双导航说课流；⑥ 高密度学术教研与答辩流）及 **4 大重内容不崩盘构图武器**。
-   - **反八股铁律**：严禁把所有课件锁死成“浅米底 + 左上角棕色圆角胶囊”！每次必须围绕具体课题设计 **30% 独创巧思位**（如荷叶水珠关卡标、朱砂金石方印、连绵山水跨页卷轴、直尺游标顶轴、课文意象演进目录）。
-2. **底材金库、光学镂空蒙版与零白底矢量插画管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
-   - 告别单一“临场 AI 生图硬抠白底”！优先通过 `scripts/vault_helper.js` 秒调 `03_asset_vault` 常驻 1080p 肌理（宣纸/山水卷/水彩纸/护眼黑板/点阵纸/晨光弥散）、标准田字格/米字格/四线三格、**一行生成 1080p 光学聚光灯镂空遮罩 (`buildSpotlightMask`) 与巨字镂空画窗 (`buildKnockoutTextMask`)**、本地 `15,486` 个绘本彩绘与异色双染 `Phosphor duotone` 图标，以及云端免 Key `Iconify 20万+` 与 `unDraw` 师生场景自动换色透明插画。
-3. **一句话丝滑原生动画、路径位移、原位退场与正误双反馈互动题**：必读 `references/MOTION_AND_TRANSITIONS.md`
-   - 调用 `scripts/ppt_motion_kit.py` v3.5 一行注入 `23` 种切换（`morph`、`push_left/up`、`page_curl`、`curtains`、`blinds_vert/horz`、`ripple` 等）+ `24` 种动效预设（含 `65%–70%` 阻尼上浮/飞入、擦除生长、**单页阻尼路径移动 `move_by`**、**精确角度旋转 `spin`**、**脉冲呼吸 `scale_pop`**、**原位退场换新 `fade_out`**）+ 单击错峰级联 `cascade` + **希沃触屏防误翻页锁 `lock_click`** + **点错摇晃/点对放大揭晓的一句话 `quiz` 答题器**。
+1. **全科 8 大流派选型与重内容（`110–180 字/页`）稳态构图**：必读 `references/ARCHETYPES_AND_DENSE.md`
+   - 涵盖 **8 大差异化流派**（① 低段绘本童话与粉笔黑板流；② 东方水墨连绵长卷与古籍流；③ 数学理性动态路径与正误闯关流；④ 科学博物巨字镂空与聚光放大镜变焦流；⑤ **英语灵动胶囊与磁吸拼读/翻转闪卡/词块换位流**；⑥ **道法/主题班会现代 Bento 微信冲突气泡与刮刮卡/抛物线分类流**；⑦ 国赛特等奖随课赋色画中画双轨说课流；⑧ 高密度学术教研与毕业答辩流）及 **4 大重内容不崩盘构图武器**。
+2. **跨界 UI 动效与全平台游戏交互取舍宪章**：必读 `references/UI_MICROINTERACTIONS_AND_FILTER.md`
+   - 严守 **7 条“超过必丢”淘汰红线**（禁纯黑赛博霓虹、禁重度伪毛玻璃、禁无限循环闪烁、禁耗时无思维增量的转盘砸金蛋与单人慢拖拽、禁红底黄字口号风）；
+   - 活用 **8 套“创新必拿”跨界 UI 配方**（Apple 灵动胶囊分段滑块 `!!ActiveTabPill`、圆点变药丸步进器、Slidev 词块交叉换位语法 `Morph`、Phonics 磁吸滑块、180° 物理翻转闪卡、原生手摸刮刮卡、Twinkl 点选抛物线分类投递箱、红黄绿三态思辨信号灯）。
+3. **底材金库、光学镂空/刮刮卡蒙版与零白底矢量管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
+   - 通过 `scripts/vault_helper.js` 秒调 6 大 1080p 底材、标准田字格/米字格/拼音及英语红基准四线三格、**一行生成聚光灯镂空遮罩 (`buildSpotlightMask`) / 巨字镂空画窗 (`buildKnockoutTextMask`) / 磨砂刮刮乐涂层 (`buildScratchCoating`)**、离线 `15,486` 个矢量及云端免 Key `Iconify 20万+` 与 `unDraw` 换色插画。
+4. **一句话丝滑原生动画、抛物线路径与微交互引擎**：必读 `references/MOTION_AND_TRANSITIONS.md`
+   - 调用 `scripts/ppt_motion_kit.py` v4.0 一行注入 `23` 种切换 + `27` 种动效预设（阻尼上浮/飞入、擦除生长、直线 `move_by` 与**三次贝塞尔抛物线跳跃 `arc_by`**、精确旋转 `spin`、脉冲 `scale_pop`、原位退场换新）+ **原生刮刮卡 `scratch_cards`** + **180° 翻转闪卡 `flip_cards`** + **正误双反馈选择题 `quiz`** + **希沃防误翻页锁 `lock_click`**。
 
 ---
 
@@ -49,8 +51,10 @@ description: >-
 
 ---
 
-## 四、真机实测持续进化错题本（11 条黄金避坑铁律）
+## 四、真机实测持续进化错题本（12 条黄金避坑铁律）
 
+- **同一对象禁混绑进入动画与 `scale_pop`**：PowerPoint 在同一形状上先后绑定 `entr` 与 `<p:animScale>` (`scale_pop`) 时，会在点击前提前泄露该形状的静态底框！若需弹出感，直接给进场选用 `"zoom_in"`，仅对进页已可见的锚点对象使用 `"scale_pop"`。
+- **四线三格基线微调双定律**：汉语拼音框相对 `pinyin_four_lines.png` 顶边需下移约 `+0.10"`；英语单词框（`Calibri` Bold `64pt`）需踩准 `english_four_lines.png` 第三条红色基准线，使 `a, c` 稳居中格、`t` 伸上格。
 - **触发器单对象合一**：触发按钮必用 `addText(..., { shape: pres.ShapeType.roundRect, objectName: "Btn_1" })` 单对象合并，禁矩形叠独立文本框拦截点击。
 - **Morph 对象禁叠进入动画**：跨页同名 `!!id` 对象在下一页严禁再绑进入动画（否则初始隐藏会破坏 Morph 插值）；跨页顶栏导航/关卡印章 100% 零进入动画。
 - **擦除动画方向反转铁律**：元素滤镜 `filter="wipe(left)"` 视觉上是**从左向右生长**（已封装为直观别名 `wipe_ltr`）；柱图从下向上拔高必用 `wipe_btt`（底层 `wipe(down)`）。

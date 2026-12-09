@@ -1,0 +1,140 @@
+[
+  {
+    "slide": 1,
+    "visible_chars": 41,
+    "notes_chars": 127,
+    "shape_count": 12,
+    "min_font_pt": 20.0,
+    "max_font_pt": 66.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "四年级道法 · 主题班会 白色污染\n瘦身记 一只塑料袋的漂流 200年\n自然界难降解 守护绿色星球",
+    "whitespace_pct": 32.8,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.78,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_01.png",
+    "flags": []
+  },
+  {
+    "slide": 2,
+    "visible_chars": 49,
+    "notes_chars": 176,
+    "shape_count": 18,
+    "min_font_pt": 20.0,
+    "max_font_pt": 66.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "生活追问 家里一天用掉多少塑料？ 家庭群 买菜：3个袋 外卖：2个袋 快递：3层膜 一周\n42 只！\n全班一天近千只",
+    "whitespace_pct": 70.5,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.64,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_02.png",
+    "flags": []
+  },
+  {
+    "slide": 3,
+    "visible_chars": 41,
+    "notes_chars": 172,
+    "shape_count": 28,
+    "min_font_pt": 20.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "土壤揭秘 埋进土里，多久才能消失？ 苹果核 约 1 个月 废纸巾 约 3 个月 塑料袋 200～400年",
+    "whitespace_pct": 67.6,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_03.png",
+    "flags": []
+  },
+  {
+    "slide": 4,
+    "visible_chars": 29,
+    "notes_chars": 164,
+    "shape_count": 18,
+    "min_font_pt": 20.0,
+    "max_font_pt": 32.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "分类行动 送它们回到正确的家 塑料水瓶 香蕉果皮 可回收物 厨余垃圾",
+    "whitespace_pct": 43.1,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 3.43,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_04.png",
+    "flags": []
+  },
+  {
+    "slide": 5,
+    "visible_chars": 50,
+    "notes_chars": 205,
+    "shape_count": 16,
+    "min_font_pt": 20.0,
+    "max_font_pt": 28.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "思辨红绿灯 去超市忘带帆布袋\n怎么办？ 红灯 · 多扯袋子随手扔 黄灯 · 买袋回家二次装垃圾 绿灯 · 书包常备折叠布袋",
+    "whitespace_pct": 71.6,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.4,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_05.png",
+    "flags": []
+  },
+  {
+    "slide": 6,
+    "visible_chars": 52,
+    "notes_chars": 188,
+    "shape_count": 13,
+    "min_font_pt": 20.0,
+    "max_font_pt": 36.0,
+    "micro_offenders": [],
+    "eng_tag_offenders": [],
+    "prompt_offenders": [],
+    "meta_offenders": [],
+    "preview_text": "微光契约 哪项能帮塑料瘦身？ A. 购物多拿两只袋 B. 常备可折帆布袋 C. 用完随手扔草丛 ★ 减塑微光勋章\n少用一袋！",
+    "whitespace_pct": 50.7,
+    "margin_intrusion_pct": 0.0,
+    "garish_color_pct": 0.0,
+    "bg_rgb": [
+      246,
+      245,
+      240
+    ],
+    "png": "slide_06.png",
+    "flags": []
+  }
+]
