@@ -4,21 +4,22 @@ description: >-
   Use when creating, redesigning, auditing, or converting PowerPoint (.pptx / .potx / .mp4) decks for Elementary Education (小学各科课堂课件、古诗美育、绘本闯关、竞赛说课、教研与毕业答辩) or any high-aesthetic, creative Chinese presentation with native animations, rich visual assets, and authentic PowerPoint verification.
 ---
 
-# 高审美与小学教育 PPT 灵动创作体系 (`elem-edu-pptx` v6.1 · 安卓莫奈取色、高颜值字体与非套路破局版)
+# 高审美与小学教育双轨 PPT 灵动创作体系 (`elem-edu-pptx` v6.2 · 极简主线优先、双赛道分治与快速逆向复现版)
 
-> **核心精神**：**法则兜底，灵气优先；人话松弛，一页一景；特殊焦点上美字，拒绝老套圆角框炒冷饭。**
+> **核心精神**：**极简素底为主线，特色取色为支线；双轨受众严分治，看到好页秒复现；人话松弛零八股，拒绝圆角框炒冷饭。**
 
-## 一、创作弹性光谱与“去 AI 味”核心直觉
+## 一、主支线定锚、双赛道分治与“去 AI 味”核心直觉
 
-- **松弛人话与观点型标题（零 AI 造词与猎奇小字）**：标题直接亮观点（不写干瘪名词标签），内容按“砍·抽·转”紧咬核心点。禁生造“XX法/破冰诊断/课眼锚点/赋能/抓手”等八股词；封面、章节、大图页、提问页**直接删掉顶栏横线与流水账眉标**；绝不在框角乱贴“待改造原句 01 / 注：统计自文本编码”等膏药小字，口语讲稿归入 `slide.addNotes()`。
-- **特殊亮点位置高颜值字体 & 封面章节破局**：拒绝全篇单一微软雅黑到底！在**封面主标题、章节大字、金句题签、手写批注**等特殊位置调用 `renderArtDisplayType`（5 款开源高颜值字体：`xiaowei` 站酷小薇体、`wenkai` 霞鹜文楷、`shufa` 马善政书法单字错落+朱砂印章、`hand` 龙藏手写、`kuaile` 站酷快乐体，支持 `staggered / contrast / fadeBottom` 第六卷大字技法且 100% 跨电脑不掉字体）；引文与大数字混搭 `STKaiti`（华文楷体）、`STZhongsong`（华文中宋）、`Georgia`、`Bahnschrift`。
-- **破除“顶线+左字右图+圆角框”惯性**：非交互按钮页大多保持“零 `roundRect` 塑料框”——灵活运用瑞士细丝十字准星坐标网（`buildSwissCrosshairGrid`）、巨字出血豁口排文、错位百叶竖条切片（`buildSplitSliceArtwork`）、笔画嵌景雕塑大字（`buildTextTextureFill`）、双色调报刊网点（`buildDuotoneHalftone`）、4000px 无限画布一镜到底漫游（`computeInfiniteCanvasCamera` + `Morph`）、半藏行星旋转轮盘或时间滑块演化。
-- **Android 莫奈动态主题取色与一页一景**：“莫奈取色”首选调用 `extractAndroidMonetPalette(heroImgOrSeedHex)` 生成 **Android Material You (Monet) 五轨同源色阶**（微染主题色温的 `surface` 底、柔和粉彩 `primaryContainer / tertiaryContainer` 配同系深字、`inverseSurface` 强区隔过渡底；美育写景可兼用 `buildImpressionistMeshBg` 外光弥散）。严格执行**“一页一景”**（单幅主图全套复用 `≤ 2` 次，穿插 0 图负空间纯大字呼吸页）。
+- **极简素底主线优先（特色取色仅为可选支线）**：默认 90% 场景（尤其专业汇报、说课与常规课件）走**极简素净底**（纯白 `#FFFFFF` 或微冷暖素灰 `#F8FAFC` / `#FAF9F6` + 单一克制主色占屏 `3%–8%` + 强字号级差 + `0.5pt` 细丝线），绝不无故强染彩色底；**Android 莫奈动态主题色阶**（`extractAndroidMonetPalette`）、外光水彩弥散或矿物色均为**按需选用的特色支线**。
+- **双赛道精准分治**：① **轨道 A（小学全科课堂与班会课件）**：`≥20pt`、`≤55字`、一页一景（单图复用 `≤2` 次）与刮刮卡/翻牌/闯关微交互；② **轨道 B（五年制小教高校专业课汇报 / 见习调研 / 匿名说课竞赛 / 课题开题答辩）**：`≥14pt`、走极简学术编辑部主线，核心靠**结论型标题 + 原生矢量教学/科研逻辑图 + 去竖线三线表/降噪图表**（详见 `references/RAPID_REPRODUCTION_AND_UNI_GUIDE.md`）。
+- **松弛人话与特殊焦点高颜值字体**：标题直接亮观点，内容按“砍·抽·转”紧咬核心点；严禁生造“XX法/破冰诊断/赋能/抓手”及顶栏流水账/角落猎奇小字；封面、章节、金句特殊焦点按需调用 `renderArtDisplayType`（`xiaowei`/`wenkai`/`shufa`/`hand`/`kuaile`）或混搭 `STZhongsong` / `STKaiti` / `Georgia` / `Calibri Bold`。
+- **优秀 PPT 逆向快速复现 & 破除圆角框惯性**：复刻参考图或学习视频神仙页时，先调 `scripts/blueprint_extractor.py` `0.2s` 测算真实 60-30-10 色盘、边距与 `13.333"×7.5"` 分区坐标再精准换血迁移；告别“顶线+左字右图+粗边 `roundRect`”套路。
 - **配图与动画无教条**：装饰图顺眼和谐即可，动画克制或炫技皆可，丝滑好看、投影清晰（课堂 `≥20pt`、汇报 `≥14pt`）即王道。
 
 ## 二、百宝箱按需取用（日常挑 1–2 张卡片，绝不死套单一模板）
 
 - `references/WORKFLOW_AND_INSERTION_MATRIX.md`：6 步端到端流程、高/中/低密度变形与 **16 类组件/动画情境插入速查表**。
+- `references/RAPID_REPRODUCTION_AND_UNI_GUIDE.md`：**看到优秀 PPT 3 分钟逆向快速复现 SOP (`blueprint_extractor.py`)** + **五年制小教高校专业汇报/见习调研/说课竞赛/课题答辩 6 大原生学术逻辑图精确坐标**。
 - `references/ARCHETYPES_AND_DENSE.md`：10 大风格流派参考 & 单页 `110–180 字` 重内容 4 种稳态构图。
 - `references/STUDIO_MASTERY_AND_CHARTS.md`：封面章节大字破局、瑞士 12 栏网格、莫奈/矿物色盘、裸眼 3D 视差与高阶图表。
 - `references/UI_MICROINTERACTIONS_AND_FILTER.md`：跨界 UI 微交互（灵动胶囊、词块换位、翻转闪卡、刮刮卡、抛物线归类）。

@@ -432,7 +432,9 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
         inspect_shapes(slide.shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds)
 
         joined = " ".join(texts)
-        non_ws_chars = sum(1 for c in joined if not c.isspace())
+        # Count full-width CJK characters as 1.0 and half-width ASCII digits/letters/symbols as 0.45 visual char width
+        eff_chars = sum(0.0 if c.isspace() else (0.45 if ord(c) < 128 else 1.0) for c in joined)
+        non_ws_chars = int(round(eff_chars))
         notes_text = ""
         if slide.has_notes_slide and slide.notes_slide.notes_text_frame:
             notes_text = slide.notes_slide.notes_text_frame.text.strip()
@@ -502,7 +504,7 @@ def main():
     text_rows = extract_text_and_clutter_metrics(args.pptx, mode=audit_mode, subject=args.subject)
     lazy_reuse_map = detect_lazy_image_reuse(args.pptx)
 
-    char_limits = {"classroom": 58, "defense": 98, "dense_report": 190}
+    char_limits = {"classroom": 58, "defense": 115, "dense_report": 290}
     char_limit = char_limits[args.mode]
 
     report = []

@@ -8,14 +8,17 @@
 
 | 层级 | 所在目录 | 总量规模 | 目标读者与触发时机 |
 | :--- | :--- | :--- | :--- |
-| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` 约 75 行 + 6 张速查卡共 `< 48 KB` | **日常生成、修改或审核 PPT 时必读**。AI 主对话先读 `SKILL.md` 与 `WORKFLOW_AND_INSERTION_MATRIX.md`，再按课题挑 1–2 张专项卡片，保证上下文极度精炼、零视觉污染。 |
-| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 七大专题卷共 `~260 KB` | **研习真·莫奈外光派色彩光学、去 AI 味人话文案解剖、12 大非套路新一代视觉/交互创新、封面章节大字、底层 OOXML XSD 规范、12 栏精确坐标或全科教学法时按卷查阅**。 |
+| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` + 7 张速查卡共 `< 54 KB` | **日常生成、修改、快速逆向复现或审核 PPT 时必读**。AI 主对话先读 `SKILL.md`，按赛道挑 `WORKFLOW_AND_INSERTION_MATRIX.md` 或 `RAPID_REPRODUCTION_AND_UNI_GUIDE.md` 等 1–2 张卡片，上下文极度精炼、零视觉污染。 |
+| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 八大专题卷共 `~285 KB` | **研习极简主线与双赛道分治、优秀 PPT 逆向快速复现、五年制小教高校硬骨头 6 大逻辑图、莫奈/外光可选支线、去 AI 味人话、封面章节大字或底层 OOXML XSD 规范时按卷查阅**。 |
 
 ---
 
-## 二、七大专题百科卷导览
+## 二、八大专题百科卷导览
 
-### 👑 [第七卷（最新破局皇冠卷）：真·莫奈外光派色彩光学、去 AI 味人话文案解剖与 12 大新一代非套路创新招式全书](./07_TRUE_MONET_HUMAN_COPY_AND_NEXTGEN_MOVES.md)
+### 👑 [第八卷（总纲校准与硬骨头双轨卷）：主支线体系反思、极简素底正统、五年制小教（大三～大五）学术说课硬骨头与优秀 PPT 快速逆向复现全书](./08_DUAL_TRACK_REFLECTION_AND_RAPID_REPRODUCTION.md)
+- **核心解决**：**主支线拨乱反正**——确立 **85%–90% 场景默认走「极简素底主线」**（纯白 `#FFFFFF` / 微冷灰 `#F8FAFC` + 单一克制主色 + 强字号级差 + `0.5pt` 细丝与逻辑图解），将莫奈/外光/矿物取色明确归位为**可选特色支线**；新增精读海内外 **6 节** 高口碑纯人声大课（One Skill PPT 网格逆向课、清华答辩、科研原生模型图、说课竞赛指南、极简白底爆改）；建构**五年制小教大三～大五 4 大硬骨头场景**（专业课深度汇报、教育见习实证调研、匿名说课竞赛、大创与毕业开题答辩）及 **6 大高频教育学术原生逻辑图 + 4 套极简素底母版 `13.333"×7.500"` 精确坐标表**；结合 `blueprint_extractor.py` 打通 **3 分钟计算机视觉逆向测算与同神韵快速复现闭环**。
+
+### ⭐ [第七卷（特色支线与破套路创新卷）：真·莫奈外光派色彩光学、去 AI 味人话文案解剖与 12 大新一代非套路创新招式全书](./07_TRUE_MONET_HUMAN_COPY_AND_NEXTGEN_MOVES.md)
 - **核心解决**：解剖“假莫奈商务深绿块”误区，给出 **4 套真·莫奈外光多焦点 SVG 高斯弥散配方与紫罗兰/群青有色阴影参数**；实名处刑 **8 类 AI 八股造词与顶栏/角落猎奇小字恶习**（附 5 条人类松弛感文案黄金律与“一页一景”五源配额）；完整推导 **12 项彻底告别“顶线+左字右图+圆角框”的新一代创新招式**（瑞士十字准星无框网、巨字出血豁口排文、2.5D 等轴测浮台、错位百叶切片归拢、笔画物理嵌景、双色调网点报刊拼贴、4000px 无限画布一镜到底漫游、半藏行星旋转轮盘、巨字窗 `15×` 穿行、四层静止 X 光滑动透视带、贝塞尔凹凸互锁拼图与时间滑块连续演化）。
 
 ### ⭐ [第六卷（进阶破局与创意百宝箱）：封面与章节大字气场、紧密信息提炼、10 大创意 PPT 原型、莫奈名画取色与高级 PPT 转高清视频全书](./06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md)
@@ -43,4 +46,4 @@
 - **外部 108 站全品类零死链“资源与创意 PPT 大户”地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
 - **十大殿堂流派 60 页真机标杆与代码复用地图**：[`../04_style_archetypes/BENCHMARK_CATALOG.md`](../04_style_archetypes/BENCHMARK_CATALOG.md)
 - **创作者个人创作哲学与战前沙盘侧挂档（不走极端 · 主观能动性优先）**：[`../USER_HABITS_AND_SANDBOX.md`](../USER_HABITS_AND_SANDBOX.md)
-- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`、`ppt_to_video.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)
+- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`、`blueprint_extractor.py`、`ppt_to_video.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)

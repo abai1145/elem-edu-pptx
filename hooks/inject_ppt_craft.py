@@ -15,11 +15,11 @@ PPT_TRIGGER_RE = re.compile(
     re.IGNORECASE,
 )
 
-CRAFT_PROMPT_CAPSULE = """[elem-edu-pptx v6.1 插件 · 去 AI 味、安卓莫奈取色、特殊高颜值字体与非套路破局提示词注入]
-1. 【去 AI 味人话五律 & 观点型标题】：标题直接传达观点（勿只写名词标签），正文按“砍·抽·转”紧扣核心点；严禁生造“XX法/三把钥匙/破冰诊断/课眼锚点/赋能/抓手/闭环”等八股黑话，用松弛朴素的真人语言；封面、章节、大图页与提问页删掉顶栏横线与流水账眉标；严禁在角落贴“待改造原句01/注：统计自文本编码对照”等猎奇小字（口语讲稿入 Notes）。
-2. 【特殊位置高颜值字体 & 封面章节 6 大破局】：拒绝全篇呆板单一微软雅黑！在封面主标题、章节大字、金句题签、手写批注等特殊焦点处调用 `renderArtDisplayType`（`xiaowei`站酷小薇体 / `wenkai`霞鹜文楷 / `shufa`马善政书法单字错落+印章 / `hand`龙藏手写 / `kuaile`站酷快乐体，配合 `mode: "staggered" | "contrast" | "fadeBottom"`），引文与大数字混搭 `STKaiti`、`STZhongsong`、`Georgia`、`Bahnschrift`；章节过渡页须用 `inverseSurface` 强反差或巨号镂空与正文形成强区隔。
-3. 【Android 莫奈动态主题取色 & 一页一景】：“莫奈取色”首选调用 `extractAndroidMonetPalette(heroImgOrSeedHex)` 生成 Android Material You 五轨同源色阶（微染主题色温的 `surface` 底、柔和粉彩 `primaryContainer / tertiaryContainer` 配同系深字、深色 `inverseSurface`，美育写景可并用 `buildImpressionistMeshBg`）。严格执行“一页一景”（单幅主图全套<=2次，穿插 0 图纯大字负空间呼吸页）。
-4. 【反老套圆角框拼盘 & 单图隔离质检】：非按钮页大多保持“零 roundRect 塑料框”，灵活组合瑞士细丝十字坐标网(`buildSwissCrosshairGrid`)、错位百叶切片(`buildSplitSliceArtwork`+Morph)、笔画嵌景大字(`buildTextTextureFill`)、双色调网点(`buildDuotoneHalftone`)、无限画布漫游(`computeInfiniteCanvasCamera`+Morph)等；构建后跑 `validate.py`，并派 `ppt-taste-critic` 仅读单张 4K `contact_sheet.jpg` 严查。"""
+CRAFT_PROMPT_CAPSULE = """[elem-edu-pptx v6.2 插件 · 极简主线优先、双轨分治、去 AI 味与快速复现提示词注入]
+1. 【主支线分明 & 双赛道分治】：默认主线走【极简素净底】（纯白 #FFFFFF 或极浅素灰 #F8F9FB + 单一克制主色 + 强字号级差与严整对齐），绝不无故强套彩色染底；Android 莫奈动态色阶(`extractAndroidMonetPalette`)或外光弥散仅为【可选特色支线】。明确区分两大核心赛道：① 小学课堂/班会线（>=20pt、<=55字、一页一景与课堂微交互）；② 高校师范专业汇报/说课竞赛/课题答辩线（>=14pt、极简学术风、观点标题 + 教学泳道/理论模型/实证数据图解，禁幼稚贴纸）。
+2. 【去 AI 味人话 & 观点型标题】：标题直接亮观点，内容按“砍·抽·转”紧咬核心点；严禁生造“XX法/破冰诊断/课眼锚点/赋能/抓手/闭环”等八股词；封面、章节、大图与提问页删掉顶栏横线与流水账眉标；严禁在角落贴猎奇小标签或编造假数据注脚（讲稿入 Notes）。
+3. 【特殊位置高颜值字体 & 反老套圆角框】：封面主标、章节大字、金句特殊焦点按需启用高颜值字体(`renderArtDisplayType`: `xiaowei`/`wenkai`/`shufa`/`hand`/`kuaile` 或 `STZhongsong`/`STKaiti`/`Georgia`)；拒绝“顶线+左字右图+等宽圆角框(roundRect)”套路，善用瑞士细丝坐标网、无框分栏、百叶切片、笔画嵌景、无限画布漫游与学术流程图解。
+4. 【优秀 PPT 逆向快速复现 & 单图隔离质检】：复刻参考图或视频神仙页时，先用 `blueprint_extractor.py` 0.2s 测算真实 60-30-10 色盘、四周边距与 `13.333"x7.5"` 分区坐标再精准迁移；成片跑 `validate.py` 并派 `ppt-taste-critic` 仅读单张 4K `contact_sheet.jpg` 严审。"""
 
 
 def _emit_utf8(obj: dict) -> None:
