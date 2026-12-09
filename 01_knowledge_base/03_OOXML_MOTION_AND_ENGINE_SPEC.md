@@ -2,7 +2,7 @@
 
 > **实证基线**：
 > 1. **B 站高阶动效与切换实战课音画精读（4K 单图合成法）**：拆解 `BV1qL4y1T7k2`（页面切换与版式强绑定）与 `BV1234y1476U`（单次点击流式错峰级联时间轴），以及高阶视觉聚焦与交互触发器课程 `BV1de411j7J8`、`BV1kg4y1v7tX`。
-> 2. **正版 Microsoft PowerPoint 16.0 真机双闭环验证**：全套 OOXML 原型经 18 页纯 Python OOXML 注入测试集实测，100% 通过 `office/validate.py` 全量 70 项 XSD Schema 校验（`With NEW errors: 0` / `All validations PASSED!`），并经 PowerPoint COM `CreateVideo(24fps, 720p)` 导出 723 帧真机视频逐帧像素遥测与像素边界核验生效，完整沉淀于自动化引擎 `02_engine_and_tools/ppt_motion_kit.py`（v3.5 / v4.0）。
+> 2. **正版 Microsoft PowerPoint 16.0 真机双闭环验证**：全套 OOXML 原型经 18 页纯 Python OOXML 注入测试集实测，100% 通过 `office/validate.py` 全量 70 项 XSD Schema 校验（`With NEW errors: 0` / `All validations PASSED!`），并经 PowerPoint COM `CreateVideo(24fps, 720p)` 导出 723 帧真机视频逐帧像素遥测与像素边界核验生效，完整沉淀于自动化引擎唯一真源 `skills/elem-edu-pptx/scripts/ppt_motion_kit.py`（v5.0）。
 
 ---
 

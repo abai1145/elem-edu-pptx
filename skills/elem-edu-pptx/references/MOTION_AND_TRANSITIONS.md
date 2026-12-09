@@ -70,7 +70,7 @@
 const path = require("path");
 const os = require("os");
 const { execFileSync } = require("child_process");
-const MOTION_KIT = path.join(os.homedir(), ".gemini/config/skills/elem-edu-pptx/scripts/ppt_motion_kit.py");
+const MOTION_KIT = path.join(os.homedir(), ".gemini/config/plugins/elem-edu-pptx/skills/elem-edu-pptx/scripts/ppt_motion_kit.py");
 
 const motionSpec = {
   2: {

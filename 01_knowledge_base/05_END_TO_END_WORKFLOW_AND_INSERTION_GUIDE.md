@@ -1,7 +1,7 @@
 # 第五卷：从零到殿堂端到端制作总流程、高低密度推演与“什么情况插入什么东西”全景指南
 
 > **专卷定位**：专为**第一次接触本仓库的创作者或新接手 AI 代理**编写的“总作战地图”。
-> 统合自 B 站高收藏比头部博主亲授改稿真传（PPT教练小木 `BV1WprrYeEun` 130 万播放/14.6 万收藏基本功课、`BV1gA1MBpErR` 商业动画演员舞台课、旁门左道PPT `BV1qP4y1t76s` 单主色乱稿整容实录）、国际 Duarte `Slidedocs` 密度管理SOP，以及本仓库 **86 站资源大户 + `vault_helper.js` + `ppt_motion_kit.py`** 全部实装能力。
+> 统合自 B 站高收藏比头部博主亲授改稿真传（PPT教练小木 `BV1WprrYeEun` 130 万播放/14.6 万收藏基本功课、`BV1gA1MBpErR` 商业动画演员舞台课、旁门左道PPT `BV1qP4y1t76s` 单主色乱稿整容实录）、国际 Duarte `Slidedocs` 密度管理SOP，以及本仓库 **108 站资源大户 + `vault_helper.js` + `ppt_motion_kit.py` + `blueprint_extractor.py`** 全部实装能力。
 > 一册解决四大核心困惑：**① 拿到任务第一步到最后一步怎么干？ ② 字多/字中/字少怎么排、整套怎么发展？ ③ 在什么情境下该插入什么组件，去哪找资源？ ④ 有哪些动画和切换可用，何时加、何时打死不加？**
 
 ---
@@ -14,9 +14,9 @@
 flowchart TD
     A["1. 立两把尺子 (前45秒)<br/>定场域流派 · 锁 1主色+深浅2阶 · 锁12栏安全版心"] --> B["2. 文案手术与密度波浪<br/>屏稿分离(串场入Notes) · 逐页定低/中/高密度 · 排松紧呼吸序列"]
     B --> C["3. 语义逻辑 → 5大母版式映射<br/>总分(拦腰/环绕) · 递进(纵切分割) · 多点(微差卡片) · 金句(全图融边)"]
-    C --> D["4. 情境化插入组件与搜集资源<br/>按需查 16类插入物触发矩阵 · 走4级资源漏斗(离线金库→SVG→公版API→86站)"]
+    C --> D["4. 情境化插入组件与搜集资源<br/>按需查 16类插入物触发矩阵 · 走4级资源漏斗(离线金库→SVG→公版API→108站)"]
     D --> E["5. 演员舞台级动效与微交互赋魂<br/>版式绑定23种切换 · cascade重叠级联 · 精选1-2处课堂真互动+防误翻锁"]
-    E --> F["6. 原厂校验与 4K/24fps 单图双审<br/>validate.py 零报错 · render_and_audit.py 四把断头台全 CLEAN"]
+    E --> F["6. 原厂校验与 4K/24fps 单图双审<br/>validate.py 零报错 · render_and_audit.py 五把断头台全 CLEAN"]
 ```
 
 ### 改稿与新建前 3 分钟必做的“两把尺子”（`BV1qP4y1t76s` 亲授）
@@ -63,9 +63,9 @@ flowchart TD
 
 ---
 
-## 四、“缺什么资源去哪找？”——代码直拉与 86 站资源大户寻宝速查
+## 四、“缺什么资源去哪找？”——代码直拉与 108 站资源大户寻宝速查
 
-完整 86 个本机实测零死链网址详见 [`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)，日常制作按以下最快路径调取：
+完整 108 个本机实测零死链网址详见 [`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)，日常制作按以下最快路径调取：
 
 1. **纸张/黑板底材 & 教学标准格线**：`0ms` 本地直调 `vault.texturePath(...)`（6 套）与 `vault.eduVectorPath(...)`（7 套）；外部高阶噪点渐变找 `FFFuel` (`gggrain`)、`Transparent Textures`、`Haikei`。
 2. **绘本彩绘小图 & 逻辑图标**：`4ms` 本地直调 `vault.renderNoto(...)`（3,819 个）、`vault.renderPhosphor(...)`（9,161 个双色）、`vault.renderLucide(...)`；云端 20 万+ 找 `vault.fetchOnlineIconify("fluent-emoji-flat:...", 512)` 或 `SVG Repo` / `Bioicons`（科学实验器材 SVG）。

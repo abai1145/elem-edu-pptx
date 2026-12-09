@@ -1,7 +1,7 @@
 # 小教常驻资产金库与外部零白底素材生态手册 (`RESOURCE_AND_VAULT_GUIDE.md`)
 
-> **告别单一“临场 AI 画图硬抠白底”**！本体系拥有**本地常驻 1080p 肌理与小教标准矢量金库 (`03_asset_vault`)** + **离线 `15,486` 个矢量 4ms 染色引擎** + **云端 `20万+` 免 Key 彩绘、师生插画与 4 大世界博物馆/NASA 公版直拉管线** + **86 个本机实测零死链全品类外部资源大户**。
-> 完整 **86 站全品类网址清单（背景/免抠实物/3D图标/教科书人物/标准中国地图/甲骨文字源/免费商用字体/传统色/Bento灵感/课堂音效）** 详见仓库总图谱：`03_asset_vault/RESOURCE_ATLAS.md`。
+> **告别单一“临场 AI 画图硬抠白底”**！本体系拥有**本地常驻 1080p 肌理、小教标准矢量与 5 款开源高颜值展示字体金库 (`03_asset_vault`)** + **离线 `15,486` 个矢量 4ms 染色引擎** + **云端 `20万+` 免 Key 彩绘、师生插画与 4 大世界博物馆/NASA 公版直拉管线** + **108 个本机实测零死链全品类外部资源大户**。
+> 完整 **108 站全品类网址清单（成品 `.pptx` 库/背景/免抠实物/3D图标/教科书人物/标准中国地图/甲骨文字源/免费商用字体/传统色/Bento灵感/课堂音效）** 详见仓库总图谱：`03_asset_vault/RESOURCE_ATLAS.md`。
 
 ---
 
@@ -27,7 +27,7 @@
 ```javascript
 const path = require("path");
 const os = require("os");
-const vault = require(path.join(os.homedir(), ".gemini/config/skills/elem-edu-pptx/scripts/vault_helper.js"));
+const vault = require(path.join(os.homedir(), ".gemini/config/plugins/elem-edu-pptx/skills/elem-edu-pptx/scripts/vault_helper.js"));
 
 // 1. 常驻 1080p 设计师级底材 (03_asset_vault/textures/)
 // 可选: "xuan_warm_paper" | "shanshui_mist_scroll" | "watercolor_storybook"
@@ -77,18 +77,24 @@ vault.buildRadialGauge(gaugePngPath, { pct: 93.3, subLabel: "喜爱阅读率", p
 vault.buildWaffleGrid(wafflePngPath, { cols: 9, rows: 5, activeCount: 42, highlightCount: 6 });
 vault.buildDumbbellChart(dumbbellPngPath, { beforeLabel: "前测", afterLabel: "后测", items: [{ label: "整书阅读", before: 12, after: 38, unit: "分" }] });
 
-// 13. [v6.0 新一代破套路六大特技] 真·莫奈外光多色空气弥散底 / 错位百叶切片画幅 / 笔画物理嵌景大字 / 双色调报刊网点 / 瑞士十字无框网格 / 无限画布漫游解算
+// 13. [v6.0~v6.2 破套路视觉、可选安卓莫奈动态色阶 & 5 款开源高颜值特殊展示字体]
+const monetTokens = await vault.extractAndroidMonetPalette("#C27632"); // 可选支线：Android Material You 5轨动态主题色阶
+const heroTitle = await vault.renderArtDisplayType("双手种出的光", artTitlePngPath, {
+  preset: "shufa", // "xiaowei"(站酷小薇) | "wenkai"(霞鹜文楷) | "shufa"(马善政书法) | "hand"(龙藏手写) | "kuaile"(站酷快乐体)
+  mode: "staggered", // "clean" | "staggered"(单字高低错落+朱砂印) | "contrast"("轻前缀|重高亮词") | "fadeBottom"
+  fontSizePx: 172, colorHex: "#182232", sealText: "耕耘",
+});
 await vault.buildMonetCanvasFromImage(monetArt, pleinAirBgPath);
 await vault.buildSplitSliceArtwork(monetArt, splitSlicePngPath, { slices: 5, staggerPx: 44 });
-await vault.buildTextTextureFill(monetArt, clipTextPngPath, { text: "光影", fontSizePx: 280 });
+await vault.buildTextTextureFill(monetArt, clipTextPngPath, { text: "01", fontSizePx: 480 });
 await vault.buildDuotoneHalftone(webPhotoPath, duotonePngPath, { darkHex: "#24305E", lightHex: "#FAF6EE" });
-vault.buildSwissCrosshairGrid(crosshairPngPath, { xSplitsPct: [36, 68], ySplitsPct: [52] });
+vault.buildSwissCrosshairGrid(crosshairPngPath, { xSplitsPct: [50], ySplitsPct: [50] });
 const cam = vault.computeInfiniteCanvasCamera({ focusXPct: 0.28, focusYPct: 0.42, zoom: 2.2 });
 ```
 
 ---
 
-## 三、人工与子代理外部寻宝 86 站 TOP 精选速查（完整分类见 `03_asset_vault/RESOURCE_ATLAS.md`）
+## 三、人工与子代理外部寻宝 108 站 TOP 精选速查（完整分类见 `03_asset_vault/RESOURCE_ATLAS.md`）
 
 - **日系教科书插画 & 免抠透明实物/3D**：`Soco-st` (`https://soco-st.com/`) ｜ `Loose Drawing` (`https://loosedrawing.com/`) ｜ `Irasutoya` (`https://www.irasutoya.com/`) ｜ `PNGimg` (`https://pngimg.com/`) ｜ `3dicons` (`https://3dicons.co/`)
 - **纸张微肌理、噪点流体渐变与 Bento 版式灵感**：`Transparent Textures` (`https://www.transparenttextures.com/`) ｜ `FFFuel` (`https://fffuel.co/`) ｜ `BentoGrids` (`https://bentogrids.com/`)

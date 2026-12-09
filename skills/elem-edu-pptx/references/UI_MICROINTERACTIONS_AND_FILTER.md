@@ -2,6 +2,7 @@
 
 > 核心心法：**“超过的就丢弃，创新点就拿走。”**
 > 广泛汲取自 **Apple Keynote / WWDC Bento & Dynamic Island、Google Material Design 3、Figma Smart Animate、Slidev 词块差分滑移** 以及 **国家中小学智慧教育平台精品课规范、希沃白板 EN5、国际 Wordwall / Nearpod / Twinkl Go! / PhET**，并以教室大屏投影可读性与 Mayer 多媒体认知负荷理论严格过滤。
+> **边界对齐说明**：本卡中的圆角胶囊（`roundRect`）仅用于**真实可点击/可滑动的 UI 交互控件**（分段滑块、词块积木、翻转闪卡、答题按钮）；常规**静态图文与论点陈述页**严禁套用粗描边等宽圆角大框死板拼盘。
 
 ---
 
