@@ -632,6 +632,86 @@ function eduVectorPath(name) {
   return path.join(VAULT_DIR, "edu_vectors", name.endsWith(".png") ? name : `${name}.png`);
 }
 
+function _rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+      case g: h = (b - r) / d + 2; break;
+      case b: h = (r - g) / d + 4; break;
+    }
+    h /= 6;
+  }
+  return [h * 360, s, l];
+}
+
+function _hslToHex(h, s, l) {
+  h = ((h % 360) + 360) % 360;
+  s = Math.max(0, Math.min(1, s));
+  l = Math.max(0, Math.min(1, l));
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60) { r = c; g = x; }
+  else if (h < 120) { r = x; g = c; }
+  else if (h < 180) { g = c; b = x; }
+  else if (h < 240) { g = x; b = c; }
+  else if (h < 300) { r = x; b = c; }
+  else { r = c; b = x; }
+  const toHex = (v) => Math.round((v + m) * 255).toString(16).padStart(2, "0").toUpperCase();
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+}
+
+/**
+ * Extract a WCAG-readable 70/20/10 PPT color palette from any painting/photo (e.g. Monet Water Lilies).
+ * Returns `{ bgHex, surfaceHex, inkHex, mutedHex, primaryHex, accentHex }`.
+ */
+async function extractPaletteFromImage(imagePath) {
+  const { data } = await sharp(imagePath)
+    .resize(64, 64, { fit: "inside" })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+
+  const buckets = Array.from({ length: 12 }, () => ({ count: 0, hSum: 0, sSum: 0 }));
+  for (let i = 0; i < data.length; i += 3) {
+    const [h, s, l] = _rgbToHsl(data[i], data[i + 1], data[i + 2]);
+    if (s < 0.08 || l < 0.06 || l > 0.94) continue;
+    const b = Math.min(11, Math.floor(h / 30));
+    buckets[b].count += 1 + s;
+    buckets[b].hSum += h * (1 + s);
+    buckets[b].sSum += s;
+  }
+  const ranked = buckets
+    .map((b, idx) => ({
+      idx,
+      weight: b.count,
+      h: b.count > 0 ? b.hSum / b.count : idx * 30 + 15,
+      s: b.count > 0 ? Math.min(0.75, b.sSum / Math.max(1, b.count / 1.4)) : 0.35,
+    }))
+    .sort((a, b) => b.weight - a.weight);
+
+  const dom = ranked[0];
+  const acc =
+    ranked.find((x) => x.weight > 0 && Math.abs(((x.h - dom.h + 540) % 360) - 180) < 150 && Math.abs(x.h - dom.h) > 45) ||
+    { h: (dom.h + 150) % 360, s: 0.55 };
+
+  return {
+    bgHex: _hslToHex(dom.h, Math.min(0.24, dom.s * 0.35), 0.965),
+    surfaceHex: _hslToHex(dom.h, Math.min(0.26, dom.s * 0.42), 0.925),
+    inkHex: _hslToHex(dom.h, Math.min(0.32, dom.s * 0.5), 0.16),
+    mutedHex: _hslToHex(dom.h, Math.min(0.20, dom.s * 0.35), 0.38),
+    primaryHex: _hslToHex(dom.h, Math.max(0.36, Math.min(0.62, dom.s)), 0.30),
+    accentHex: _hslToHex(acc.h, Math.max(0.48, Math.min(0.74, acc.s)), 0.42),
+  };
+}
+
 module.exports = {
   VAULT_DIR,
   renderSvgToPng,
@@ -653,6 +733,7 @@ module.exports = {
   buildRadialGauge,
   buildDumbbellChart,
   buildWaffleGrid,
+  extractPaletteFromImage,
   texturePath,
   eduVectorPath,
 };

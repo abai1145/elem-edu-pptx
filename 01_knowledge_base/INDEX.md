@@ -9,11 +9,14 @@
 | 层级 | 所在目录 | 总量规模 | 目标读者与触发时机 |
 | :--- | :--- | :--- | :--- |
 | **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` 约 75 行 + 6 张速查卡共 `< 48 KB` | **日常生成、修改或审核 PPT 时必读**。AI 主对话先读 `SKILL.md` 与 `WORKFLOW_AND_INSERTION_MATRIX.md`，再按课题挑 1–2 张专项卡片，保证上下文极度精炼、零视觉污染。 |
-| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 五大专题卷共 `~155 KB` | **系统学习端到端改稿与情境插入总流程、查阅底层 OOXML XSD 节点规范、核对瑞士 12 栏精确英寸坐标/WCAG 对比度实算值、或深挖某学科课堂互动教学法依据时按卷查阅**。 |
+| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 六大专题卷共 `~190 KB` | **系统学习端到端流程、封面章节大字与 10 大创意原型、莫奈取色、PPT 转高清视频、底层 OOXML XSD 规范、12 栏精确坐标或全科教学法依据时按卷查阅**。 |
 
 ---
 
-## 二、五大专题百科卷导览
+## 二、六大专题百科卷导览
+
+### ⭐ [第六卷（进阶破局与创意百宝箱）：封面与章节大字气场、紧密信息提炼、10 大创意 PPT 原型、莫奈名画取色与高级 PPT 转高清视频全书](./06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md)
+- **核心解决**：精选 4 节高收藏比纯人声教学视频 + 8 节专项微课直达清单；封面与章节大字视觉破局 6 技法（`714pt` 镂空数字内阴影、有粗有细提色、旁门书法拆字三式、文字渐变融景）；“砍·抽·转”紧密信息提炼与“六六四四”观点标题锤炼；**10 大非传统创意 PPT 脑洞原型**（俯视手账桌、美术馆走廊漫游、35mm胶片、巨字画窗 `15×` 穿行、黑胶唱片、X光透视镜等）；**6 套莫奈/梵高/维米尔名画取色支线**；以及**高级 PPT 转 1080p/4K 动态视频全流程排雷**。
 
 ### ⭐ [第五卷（新手与首次接手必读总纲）：从零到殿堂端到端制作总流程、高低密度推演与“什么情况插入什么东西”全景指南](./05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md)
 - **核心解决**：第一次接触本体系“不知道第一步怎么干、字多字少怎么变形、什么时候该插什么组件、去哪找对应资源、哪些动画该用或不该用”的总作战地图（含 Mermaid 全链路流程图、5 大母版式映射、16 类视觉与交互组件触发条件表、86 站资源寻宝路由与动画演员舞台 5 律）。
@@ -34,7 +37,7 @@
 
 ## 三、配套资产地图交叉索引
 
-- **外部 86 站全品类零死链“资源大户”地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
+- **外部 108 站全品类零死链“资源与创意 PPT 大户”地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
 - **十大殿堂流派 60 页真机标杆与代码复用地图**：[`../04_style_archetypes/BENCHMARK_CATALOG.md`](../04_style_archetypes/BENCHMARK_CATALOG.md)
-- **创作者个人审美习惯养成与战前沙盘侧挂档（实战按需启用）**：[`../USER_HABITS_AND_SANDBOX.md`](../USER_HABITS_AND_SANDBOX.md)
-- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)
+- **创作者个人创作哲学与战前沙盘侧挂档（不走极端 · 主观能动性优先）**：[`../USER_HABITS_AND_SANDBOX.md`](../USER_HABITS_AND_SANDBOX.md)
+- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`、`ppt_to_video.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)

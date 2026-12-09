@@ -1,7 +1,7 @@
-# 小学教育顶配 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v5.0 架构提纯定版)
+# 小学教育顶配 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v5.2 灵动主脑与百站创意版)
 
 > **工作区定位**：跨平台公开云端仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
-> **联动全局技能**：`elem-edu-pptx` (`v5.0`) & `video-deep-learner` (`v2.0`)（由 `setup.ps1` / `setup.sh` 自动挂载并通过 `.workspace_path` 动态绑定本工作区，全仓 `0` 个人用户名硬编码）。
+> **联动全局技能**：`elem-edu-pptx` (`v5.2`) & `video-deep-learner` (`v2.0`)（由 `setup.ps1` / `setup.sh` 自动挂载并通过 `.workspace_path` 动态绑定本工作区，全仓 `0` 个人用户名硬编码）。
 > **5 秒接棒铁律**：任何新对话接手本工程时，**只需先读本文件 + `skills/elem-edu-pptx/SKILL.md`**，按需挑选 `references/` 下 1–2 张轻量模块卡即可开工；**严禁在主对话直接读取大批历史散图或一次性吞入全部百科长文**（一切看视频与真机审图一律派独立轻快子代理仅读合成好的单张 4K 拼图 `atlas_4k.jpg` / `contact_sheet.jpg` / `motion_filmstrip.jpg`）。
 
 ---
@@ -26,13 +26,14 @@
    - `03_OOXML_MOTION_AND_ENGINE_SPEC.md`：PowerPoint 16.0 原生切换、阻尼缓动、三次贝塞尔路径与多分支触发器 70 项 OOXML XSD 权威标定手册。
    - `04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md`：“7 丢 8 拿”跨界 UI 宪章与国内外一线平台小学全学科互动教学法 Playbook。
    - `05_END_TO_END_WORKFLOW_AND_INSERTION_GUIDE.md`：端到端制作总流程、博主亲授改稿 5 步思考链与 16 类情境插入全景指南。
+   - `06_COVER_TYPOGRAPHY_CREATIVE_AND_VIDEO.md`：封面与章节大字破局 6 技法、紧密信息提炼、10 大创意 PPT 原型、莫奈/大师名画取色支线、精选有声大课直达清单与高级 PPT 转高清视频全书。
 
 3. **`02_engine_and_tools/` —— 金库初始化器与向后兼容转发层**
    - `build_asset_vault.js`：一键生成并视觉无损量化本地 1080p 常驻底材与标准教学格线。
-   - `vault_helper.js` / `ppt_motion_kit.py` / `render_and_audit.py` / `watch_video.py`：均为 10 行以内的轻量兼容转发壳，自动指向 `skills/*/scripts/` 真源。
+   - `vault_helper.js` / `ppt_motion_kit.py` / `render_and_audit.py` / `ppt_to_video.py` / `watch_video.py`：均为 10 行以内的轻量兼容转发壳，自动指向 `skills/*/scripts/` 真源。
 
-4. **`03_asset_vault/` —— 常驻小教高审美资产金库与 86 站资源大户**
-   - `RESOURCE_ATLAS.md`：本机 HTTP 实测核验零死链的 **86 个全品类国内外资源站全图**（涵盖背景肌理、免抠实物 PNG、CC0 3D 图标、日系教科书人物、官方标准中国地图、甲骨文字源、故宫与世界公版名画、免费商用中英文字体、传统色与 Bento 灵感、课堂音效）+ 4 大免 Key 公版图像直拉管线。
+4. **`03_asset_vault/` —— 常驻小教高审美资产金库与 108 站创意资源大户**
+   - `RESOURCE_ATLAS.md`：本机 HTTP 实测核验零死链的 **108 个全品类国内外资源与创意成品 PPT 站点全图**（含优质 `.pptx` 成品库如 `SlidesMania` / `PresentationGO` / `Showeet`、创意展厅、名画取色博物馆、官方标准中国地图、甲骨文字源、免费商用字体、免抠实物与 3D 图标、课堂音效）+ 4 大免 Key 公版图像直拉 + `extractPaletteFromImage` 30ms 智能取色管线。
    - `textures/`（6 套 1080p 底材）、`edu_vectors/`（7 套标准格线与印章）、`icons/`（按需渲染缓存目录，受 `.gitignore` 保护不污染云端）。
 
 5. **`04_style_archetypes/` —— 十大殿堂流派真机标杆库（60 页全 `CLEAN`）**
