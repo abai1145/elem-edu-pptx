@@ -31,4 +31,4 @@ for ROOT in "${TARGETS[@]}"; do
 done
 
 echo ""
-echo "All set! elem-edu-pptx v3.0 is ready to build studio-grade presentations anywhere."
+echo "All set! elem-edu-pptx v5.0 is ready to build studio-grade presentations anywhere."

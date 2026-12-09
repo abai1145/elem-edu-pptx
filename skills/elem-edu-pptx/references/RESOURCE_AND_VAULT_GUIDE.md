@@ -55,20 +55,20 @@ const scenePng = await vault.fetchUndrawScene("education", "#1E3A5F", 900);
 // 7. 任意自定义创意 SVG（连绵山水卷轴、荷叶关卡标、精确几何扇形）秒转 300DPI 透明 PNG
 vault.renderSvgToPng(customSvgString, outPngPath, 1200);
 
-// 8. [v3.5 高阶视觉蒙版绝招] 一行生成 1080p 光学聚光灯圆形镂空暗罩（配 Morph 放大镜变焦巡航！）
+// 8. 光学聚光灯圆形镂空暗罩（配 Morph 放大镜变焦巡航）
 vault.buildSpotlightMask(spotPngPath, { cxIn: 8.4, cyIn: 3.85, rIn: 2.05, darkHex: "#152620", maskOpacity: 0.64, ringHex: "#D4A359" });
 
-// 9. [v4.0 高阶视觉蒙版绝招] 一行生成 1080p 书法巨字镂空画窗蒙版（透过笔画露出底层山水/叶脉纹理！）
+// 9. 书法巨字镂空画窗蒙版（透过笔画露出底层山水/叶脉纹理）
 vault.buildKnockoutTextMask(koPngPath, { text: "脉", panelHex: "#F7F4EB", panelOpacity: 0.99, fontFamily: "Noto Serif SC", fontSizePx: 520, xPct: 76, yPct: 50 });
 
-// 10. [v4.0 课堂刮刮乐蒙层] 一行生成磨砂斜纹刮刮卡涂层 PNG（配合 ppt_motion_kit `"scratch_cards": ["Mask_1"]` 手摸擦除！）
+// 10. 磨砂斜纹刮刮卡涂层 PNG（配合 ppt_motion_kit `"scratch_cards": ["Mask_1"]` 手摸擦除）
 vault.buildScratchCoating(maskPngPath, { wPx: 640, hPx: 360, labelText: "?" });
 
-// 11. [v4.5 殿堂特技] 免 Key 直拉博物馆公版名画真迹 + 余弦平滑 Alpha 无痕融底（让《千里江山图》等真迹如水墨融进宣纸！）
+// 11. 免 Key 直拉博物馆公版名画真迹 + 余弦平滑 Alpha 无痕融底（内置视觉无损量化，让《千里江山图》等真迹如水墨融进宣纸）
 const rawScroll = await vault.fetchWikimediaImage("Wang Ximeng Rivers and Mountains", null, 2400);
 await vault.meltImageEdges(rawScroll, meltedPngPath, { crop: { leftPct: 0.2, topPct: 0, widthPct: 0.38, heightPct: 1 }, left: 0.38, bottom: 0.16 });
 
-// 12. [v4.5 殿堂特技] 真实纤维手工撕纸卡片 + 发布会环形仪表盘 + 经济学人前后测哑铃图 + 45人班级华夫饼温度阵
+// 12. 真实纤维手工撕纸卡片 + 发布会环形仪表盘 + 经济学人前后测哑铃图 + 45人班级华夫饼温度阵
 vault.buildTornPaperCard(tornPngPath, { wPx: 800, hPx: 360, fillHex: "#FCF9F2", roughness: 12 });
 vault.buildRadialGauge(gaugePngPath, { pct: 93.3, subLabel: "喜爱阅读率", primaryHex: "#1E3A5F", accentHex: "#C0563B" });
 vault.buildWaffleGrid(wafflePngPath, { cols: 9, rows: 5, activeCount: 42, highlightCount: 6 });

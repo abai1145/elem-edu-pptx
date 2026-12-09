@@ -40,4 +40,4 @@ foreach ($Root in $TargetRoots) {
   }
 }
 
-Write-Host "`nAll set! elem-edu-pptx v3.0 is ready to build studio-grade presentations anywhere." -ForegroundColor Yellow
+Write-Host "`nAll set! elem-edu-pptx v5.0 is ready to build studio-grade presentations anywhere." -ForegroundColor Yellow

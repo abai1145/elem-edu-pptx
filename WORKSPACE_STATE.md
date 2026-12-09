@@ -1,39 +1,45 @@
-# 小学教育顶配 PPT 持久战工作区总账 (`WORKSPACE_STATE.md`)
+# 小学教育顶配 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v5.0 架构提纯定版)
 
-> **工作区根路径**：`<WORKSPACE_ROOT>`
-> **联动全局技能**：`~/.gemini/config/skills\elem-edu-pptx` (`v3.0`) & `video-deep-learner` (`v2.0`)
-> **接棒指南**：任何新对话接手本工程时，**只需先读本文件 + `elem-edu-pptx/SKILL.md`**，5 秒掌握全部架构与资产，**严禁在主对话直接批量读取历史散图**（一切看课与审图均派独立 Gemini 4 High 子代理读单张 4K 合成拼图完成）。
-
----
-
-## 一、五大标准目录地图
-
-1. **`01_bili_digest/` —— 视频精读蒸馏归档库（累计 23 节高收藏比 B 站实战课）**
-   - `BILI_DESIGN_DISTILL.md` / `batch2_*`：第一阶段 19 节公开课与写意版式蒸馏。
-   - `batch3_motion/DISTILL_MOTION_OOXML.md`：高阶切换、阻尼缓动级联与 PowerPoint 16.0 原生 OOXML 70 项 XSD + 24fps 逐帧标定手册。
-   - `batch3_archetypes/DISTILL_DENSE_AND_ARCHETYPES.md`：110–180 字重内容 4 大稳态构图武器、小学教育 6 大视觉流派与 5 类有效文字正向契约。
-2. **`02_engine_and_tools/` —— 核心自动化引擎库（与全局技能 `scripts/` 实时同步）**
-   - `watch_video.py` (`v2.0`)：在线字幕快车道 + 8 线程下载 + RTX 4090 `FunASR` + **单张 4K 图文合成大图 `atlas_4k.jpg`**（自动清理散帧与原视频）。
-   - `render_and_audit.py` (`v3.0`)：PowerPoint COM 并发锁 + 4K 单图 `contact_sheet.jpg` + **四把反无意识小字物理断头台** + **`--check-motion` 24fps 真机动画连拍胶片 `motion_filmstrip.jpg`**。
-   - `ppt_motion_kit.py` (`v3.0`)：**一句话丝滑原生动画与切换预设库**（23 种切换 + 14 种阻尼缓动进场 + 单击错峰级联 `cascade` + 任意顺序触发器 `triggers`）。
-   - `vault_helper.js` (`v2.0`) & `build_asset_vault.js`：4ms 零白底 SVG 转 300DPI 透明 PNG 引擎（离线 `15,486` 个 Noto 绘本/Phosphor 异色双染/Lucide 图标 + 在线免 Key `Iconify 20万+` 与 `unDraw` 师生场景换色直拉）。
-3. **`03_asset_vault/` —— 常驻小教高审美资产金库**
-   - `textures/`：6 套 1080p 设计师级底材（`xuan_warm_paper`、`shanshui_mist_scroll`、`watercolor_storybook`、`chalkboard_eye_care`、`dotgrid_notebook`、`editorial_sunlight_mesh`）。
-   - `edu_vectors/`：7 套标准教学矢量（红/墨田字格、红米字格、汉语拼音四线三格、英语四线三格、朱砂方印、水墨飞白笔触）。
-   - `icons/`：本地与在线按需渲染缓存的高清零白底透明图标与插画。
-   - `RESOURCE_ATLAS.md`：本机实测零死链的 **33 个国内外顶级背景、日系教科书插画（Soco-st / Loose Drawing / Irasutoya）、故宫公版古画、科学 SVG 与母版资源站全图**。
-4. **`04_style_archetypes/` —— 多流派真机验证样板间**
-   - `phase1_archive/`：第一阶段 4 套初始实验作品归档。
-   - `phase2_benchmarks/`：**第二阶段 3 套全 `CLEAN` 满分传世标杆（含源码、动画 JSON、4K 静态总览与 24fps 动画连拍胶片）**：
-     - `Archetype_A_Dongting_Scroll/`：四年级古诗《望洞庭》（连绵青绿山水 `push_left` 推入长卷 + 宋刻古籍 `page_curl` 3D 翻书 + `ripple` 涟漪 + 朱砂方印 + 红米字格）。
-     - `Archetype_B_FrogPoetry_Storybook/`：一年级童话识字《青蛙写诗》（荷叶水珠关卡标 + `curtains` 剧场拉幕 + 伙伴化标点 900ms `morph` + 手绘荷叶盲盒 + `chalkboard_eye_care` 粉笔黑板擦除板书）。
-     - `Archetype_C_Dense_Academic_Defense/`：五年制小教跨学科教研毕业答辩（单页 `163–170 字` 高密度 4 大稳态构图 + `blinds_vert` 百叶窗 + `wipe_btt` 破框柱图拔高 + `unDraw` 同色插画与双色图标 + 三线表 × 儿童访谈微引语）。
-5. **根目录 `package.json` & `node_modules/`**：统一维护 `pptxgenjs`、`sharp`、`@resvg/resvg-js`、`lucide-static`、`@iconify-json/ph`、`@iconify-json/noto`。
+> **工作区定位**：跨平台公开云端仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
+> **联动全局技能**：`elem-edu-pptx` (`v5.0`) & `video-deep-learner` (`v2.0`)（由 `setup.ps1` / `setup.sh` 自动挂载并通过 `.workspace_path` 动态绑定本工作区，全仓 `0` 个人用户名硬编码）。
+> **5 秒接棒铁律**：任何新对话接手本工程时，**只需先读本文件 + `skills/elem-edu-pptx/SKILL.md`**，按需挑选 `references/` 下 1–2 张轻量模块卡即可开工；**严禁在主对话直接读取大批历史散图或一次性吞入全部百科长文**（一切看视频与真机审图一律派独立轻快子代理仅读合成好的单张 4K 拼图 `atlas_4k.jpg` / `contact_sheet.jpg` / `motion_filmstrip.jpg`）。
 
 ---
 
-## 二、长期持久战演进路线（未来随时可拓展方向）
+## 一、五层标准目录与单一真源规范
 
-- **母版库（`.potx`）沉淀**：可将已验证成熟的五大流派进一步导出为学校/个人专属徽标母版 `.potx` 存入 `03_asset_vault/templates/`。
-- **更多细分学科拓展**：英语自然拼读音频联动课件、小学科学 PhET 仿真实验嵌入课件、班主任家长会/毕业典礼温情叙事流派。
-- **持续喂课进化协议**：遇到任何惊艳的新 B 站教程，直接派子代理跑 `watch_video.py` 读单张 `atlas_4k.jpg`，将新构图或新动画预设合入 `references/` 与 `ppt_motion_kit.py`，保持主技能文件永远精炼百行！
+1. **`skills/` —— AI 极速实战技能包（核心脚本唯一真源 Single Source of Truth）**
+   - `elem-edu-pptx/SKILL.md`：百行主脑路由 + 反无意识小字四把断头台 + 14 条真机避坑铁律。
+   - `elem-edu-pptx/references/`（5 张轻量模块卡）：
+     - `ARCHETYPES_AND_DENSE.md`（10 大殿堂流派选型矩阵 + 单页 `110–180 字` 四大稳态构图）
+     - `STUDIO_MASTERY_AND_CHARTS.md`（瑞士 12 栏母网格 + Z 轴穿插 + `1:2.2:4.0` 裸眼 3D 视差 + 里程表滚动数字 + 8 套 WCAG 色盘 + 高阶图表降噪）
+     - `UI_MICROINTERACTIONS_AND_FILTER.md`（“超过必丢” 7 条红线 + “创新必拿” 8 套跨界 UI 微交互）
+     - `MOTION_AND_TRANSITIONS.md`（`ppt_motion_kit.py` v5.0 23 种切换 + 27 种阻尼/路径预设 + `quiz` / `scratch_cards` / `flip_cards` / `lock_click`）
+     - `RESOURCE_AND_VAULT_GUIDE.md`（`vault_helper.js` v5.0 离线 15,486 矢量、在线免 Key 插画/公版名画、余弦融边、撕纸卡与数据图表 API）
+   - `elem-edu-pptx/scripts/` & `video-deep-learner/scripts/`：**所有自动化脚本的唯一真源**（禁止在别处复制维护第二份实体代码）。
+
+2. **`01_knowledge_base/` —— 深度教研与底层工程溯源百科库（替代原杂乱批次 `01_bili_digest`）**
+   - `INDEX.md`：两级阅读协议与全景索引。
+   - `01_LAYOUT_GRIDS_AND_PALETTES.md`：写意少字美学、12 栏精确英寸坐标表、重内容构图与 8 套 WCAG 实算色盘大全。
+   - `02_CINEMATIC_VISUALS_AND_DATA_STORY.md`：电影级裸眼 3D 视差、里程表滚动数字公式、博物馆古画裁边余弦融图与《经济学人》数据叙事。
+   - `03_OOXML_MOTION_AND_ENGINE_SPEC.md`：PowerPoint 16.0 原生切换、阻尼缓动、三次贝塞尔路径与多分支触发器 70 项 OOXML XSD 权威标定手册。
+   - `04_UI_MOTION_AND_SUBJECT_PLAYBOOK.md`：“7 丢 8 拿”跨界 UI 宪章与国内外一线平台小学全学科互动教学法 Playbook。
+
+3. **`02_engine_and_tools/` —— 金库初始化器与向后兼容转发层**
+   - `build_asset_vault.js`：一键生成并视觉无损量化本地 1080p 常驻底材与标准教学格线。
+   - `vault_helper.js` / `ppt_motion_kit.py` / `render_and_audit.py` / `watch_video.py`：均为 10 行以内的轻量兼容转发壳，自动指向 `skills/*/scripts/` 真源。
+
+4. **`03_asset_vault/` —— 常驻小教高审美资产金库**
+   - `RESOURCE_ATLAS.md`：本机 HTTP 200 实测零死链的 33 个国内外背景、日系教科书插画、故宫公版古画与科学 SVG 资源地图。
+   - `textures/`（6 套 1080p 底材）、`edu_vectors/`（7 套标准格线与印章）、`icons/`（按需渲染缓存目录，受 `.gitignore` 保护不污染云端）。
+
+5. **`04_style_archetypes/` —— 十大殿堂流派真机标杆库（60 页全 `CLEAN`）**
+   - 详见 [`04_style_archetypes/BENCHMARK_CATALOG.md`](./04_style_archetypes/BENCHMARK_CATALOG.md)，完整覆盖 `Archetype_A` 至 `Archetype_J`（古诗长卷、低段绘本、重内容答辩、数学动态相遇、科学镂空变焦、国赛画中画说课、英语灵动 UI 拼读、道法刮刮卡与抛物线班会、千里江山 3D 视差美育、发布会滚动数字与哑铃图育人故事）。
+
+---
+
+## 二、持续进化维护纪律
+
+1. **改代码只改一处**：更新动效、质检或金库函数时，只编辑 `skills/*/scripts/` 下的唯一真源，修改后运行 `setup.ps1`（或 `setup.sh`）同步至全局技能挂载目录。
+2. **新知识入卷不建 `batch`**：后续吸收的新教程或跨界新招式，提纯后直接增补进 `skills/elem-edu-pptx/references/` 对应速查卡与 `01_knowledge_base/` 四大专卷之一，严禁再新建 `batch6_*`、`phase3_*` 等过程态草稿文件夹。
+3. **上云前必跑三检**：① `validate.py` 校验 OOXML 零错误；② 单套 `.pptx` 体积控制在 `0.4–5.0 MB` 以内（无未压缩巨图与野生缓存漏网）；③ 全仓检索本地个人用户名与硬编码绝对路径泄露数为 `0`。

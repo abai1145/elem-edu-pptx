@@ -1,14 +1,12 @@
 /**
- * Elementary Education PPTX Asset Vault Helper v2.0 (`vault_helper.js`)
- * Zero-white-background, 4ms 300DPI transparent vector & illustration engine:
- *   1. Offline 15,486 vectors:
- *      - `renderNoto(name)` -> 3,819 colorful storybook illustrations (`@iconify-json/noto`)
- *      - `renderPhosphor(name, primaryHex, accentHex)` -> 9,161 icons w/ true two-tone duotone tinting!
- *      - `renderLucide(name, hex)` -> 2,506 crisp editorial line icons
- *   2. Online zero-key 200,000+ vectors & scene illustrations (auto-cached in `03_asset_vault/icons/`):
- *      - `fetchOnlineIconify("fluent-emoji-flat:school", sizePx)` -> Microsoft Fluent Flat / OpenMoji / etc.
- *      - `fetchUndrawScene("reading", "#B85A3A", 1024)` -> Searches unDraw scene illustrations & recolors `#6c63ff` to deck palette!
+ * Elementary Education PPTX Asset Vault Helper v5.0 (`vault_helper.js`)
+ * Single Source of Truth in `skills/elem-edu-pptx/scripts/vault_helper.js`.
+ * Zero-white-background, 4ms 300DPI transparent vector, museum edge-melting & data-chart engine:
+ *   1. Offline 15,486 vectors (`renderNoto`, `renderPhosphor` two-tone duotone, `renderLucide`)
+ *   2. Online zero-key 200,000+ vectors, unDraw recolored scenes & Wikimedia public-domain art (`fetchWikimediaImage`)
  *   3. Local 1080p textures & elementary grid vectors (`texturePath`, `eduVectorPath`, `renderSvgToPng`)
+ *   4. Studio optical masks & data-story builders (`meltImageEdges`, `buildSpotlightMask`, `buildKnockoutTextMask`,
+ *      `buildScratchCoating`, `buildTornPaperCard`, `buildRadialGauge`, `buildDumbbellChart`, `buildWaffleGrid`)
  */
 const fs = require("fs");
 const os = require("os");
@@ -323,6 +321,7 @@ async function meltImageEdges(srcPath, outPngPath, {
   top = 0.0,
   bottom = 0.0,
   radial = false,
+  compress = true,
 } = {}) {
   fs.mkdirSync(path.dirname(outPngPath), { recursive: true });
   let pipeline = sharp(srcPath);
@@ -363,7 +362,10 @@ async function meltImageEdges(srcPath, outPngPath, {
       rgba[idx] = Math.round(rgba[idx] * a);
     }
   }
-  await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toFile(outPngPath);
+  const pngOpts = compress
+    ? { compressionLevel: 9, palette: true, quality: 92, effort: 7 }
+    : { compressionLevel: 9 };
+  await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png(pngOpts).toFile(outPngPath);
   return outPngPath;
 }
 
@@ -429,7 +431,7 @@ function buildRadialGauge(outPath, {
             stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"
             transform="rotate(-90 ${cx} ${cy})"/>
     <text x="${cx}" y="${subLabel ? cy - 4 : cy + 16}" text-anchor="middle" dominant-baseline="central"
-          font-family="Georgia, Calibri, Arial" font-weight="700" font-size="76" fill="${primaryHex}">${mainLabel}</text>
+          font-family="Calibri, Arial, sans-serif" font-weight="700" font-size="76" fill="${primaryHex}">${mainLabel}</text>
     ${subSvg}
   </svg>`.replace(/# arcG/g, "#arcG").replace(/id=" arcG"/g, 'id="arcG"');
   return renderSvgToPng(svg, outPath, sizePx);
@@ -470,7 +472,7 @@ function buildDumbbellChart(outPath, {
       <circle cx="${bx}" cy="${y}" r="13" fill="#FFFFFF" stroke="${beforeHex}" stroke-width="5"/>
       <text x="${bx}" y="${y - 22}" text-anchor="middle" font-family="Calibri, Arial" font-weight="600" font-size="22" fill="#64748B">${it.before}${unit}</text>
       <circle cx="${ax}" cy="${y}" r="16" fill="${afterHex}"/>
-      <text x="${ax}" y="${y - 24}" text-anchor="middle" font-family="Georgia, Calibri" font-weight="700" font-size="25" fill="${afterHex}">${it.after}${unit}</text>
+      <text x="${ax}" y="${y - 24}" text-anchor="middle" font-family="Calibri, Arial, sans-serif" font-weight="700" font-size="25" fill="${afterHex}">${it.after}${unit}</text>
       <rect x="${x1 + 22}" y="${y - 20}" width="146" height="40" rx="20" fill="${accentHex}" fill-opacity="0.13"/>
       <text x="${x1 + 95}" y="${y + 8}" text-anchor="middle" font-family="Calibri, Noto Sans SC" font-weight="700" font-size="23" fill="${accentHex}">${sign}${diff}${unit}</text>
     `);

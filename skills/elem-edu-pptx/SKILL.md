@@ -4,25 +4,29 @@ description: >-
   Use when creating, redesigning, auditing, or evolving PowerPoint (.pptx / .potx) decks for Elementary Education (小学教育各学科课堂互动课件、古诗水墨画卷、低段绘本闯关、说课竞赛、五年制小教教研汇报与高信息密度毕业答辩) or any high-aesthetic Chinese presentation requiring native animations, rich transitions, zero AI clutter, and authentic Microsoft PowerPoint verification.
 ---
 
-# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v4.5 · 殿堂级视差栅格 × 十大流派全满贯版)
+# 小学教育顶配 PPT 进化体系 (`elem-edu-pptx` v5.0 · 架构提纯定版)
 
-> 沉淀自 **全球前沿 UI Motion & 瑞士编辑部 12 栏网格 + 《经济学人》高阶图表降噪 + 242 万播放电影级裸眼 3D 视差 & 发布会滚动数字窗 + 国内外一线教育平台 + 10 大殿堂流派 60 页全 `CLEAN` 真机多轮打磨闭环**。
+> 沉淀自 **全球前沿 UI Motion & 瑞士编辑部 12 栏网格 + 《经济学人》高阶图表降噪 + 电影级裸眼 3D 视差 & 发布会滚动数字窗 + 国内外一线教育平台 + 10 大殿堂流派 60 页全 `CLEAN` 真机多轮打磨闭环**。
 > 核心哲学：**“超过的就丢弃，创新点就拿走”** ｜ **70% 稳态骨架 + 30% 因题赋形独创留白** ｜ **零无意识废小字** ｜ **一句话殿堂级视觉与微交互** ｜ **子代理单图隔离审阅永不变蠢**。
 
 ---
 
-## 一、按需加载五张模块卡（动笔前只翻对应卡片，严禁死套单一模板！）
+## 一、两级知识加载体系（日常只翻轻量实战卡，深水区再查百科卷）
 
+### 第一级：日常实战五张轻量模块卡（动笔前按需只翻对应 1–2 张，严禁死套单一模板）
 1. **十大流派选型与重内容（`110–180 字/页`）稳态构图**：必读 `references/ARCHETYPES_AND_DENSE.md`
-   - 涵盖 **10 大差异化流派**（① 低段绘本与粉笔黑板流；② 东方水墨连绵推卷与古籍流；③ 数学动态路径与正误闯关流；④ 科学巨字镂空与聚光放大镜变焦流；⑤ 英语灵动胶囊与磁吸拼读/翻转闪卡/词块换位流；⑥ 道法/班会 Bento 微信冲突气泡与刮刮卡/抛物线分类流；⑦ **博物馆美育真迹无痕融图与裸眼 3D 多层视差流**；⑧ **发布会里程表滚动数字与经济学人哑铃图/华夫饼温度育人叙事流**；⑨ 国赛特等奖随课赋色画中画双轨说课流；⑩ 高密度学术教研与毕业答辩流）。
+   - 涵盖 **10 大差异化流派**（① 低段绘本与粉笔黑板流；② 东方水墨连绵推卷与古籍流；③ 数学动态路径与正误闯关流；④ 科学巨字镂空与聚光放大镜变焦流；⑤ 英语灵动胶囊与磁吸拼读/翻转闪卡/词块换位流；⑥ 道法/班会 Bento 微信冲突气泡与刮刮卡/抛物线分类流；⑦ 博物馆美育真迹无痕融图与裸眼 3D 多层视差流；⑧ 发布会里程表滚动数字与经济学人哑铃图/华夫饼温度育人叙事流；⑨ 国赛特等奖随课赋色画中画双轨说课流；⑩ 高密度学术教研与毕业答辩流）。
 2. **殿堂级视觉特技、12 栏瑞士网格、8 套 WCAG 矿物色盘与高阶数据叙事**：必读 `references/STUDIO_MASTERY_AND_CHARTS.md`
    - 含三层 Z 轴图文空间穿插、`1 : 2.2 : 4.0` 裸眼 3D 差速视差推镜、Apple 发布会里程表滚动数字翻牌公式、8 套投影级高对比色盘、以及班主任“左手儿童手迹温度 × 右手量化证据”模型。
 3. **跨界 UI 动效与全平台游戏交互取舍宪章**：必读 `references/UI_MICROINTERACTIONS_AND_FILTER.md`
    - 严守 **7 条“超过必丢”淘汰红线**，活用 **8 套“创新必拿”跨界 UI 配方**。
 4. **底材金库、无痕融图/手工撕纸/光学蒙版与零白底矢量管线**：必读 `references/RESOURCE_AND_VAULT_GUIDE.md`
-   - 通过 `scripts/vault_helper.js` v4.5 秒调公版名画真迹 `fetchWikimediaImage` + **余弦平滑 Alpha 无痕融底 `meltImageEdges`** + **手工撕纸卡片 `buildTornPaperCard`** + **环形仪表盘 `buildRadialGauge` / 前后测哑铃图 `buildDumbbellChart` / 45 人华夫饼温度阵 `buildWaffleGrid`** + 聚光灯/巨字镂空/刮刮卡蒙版 + 离线 `15,486` 与云端 `20万+` 矢量。
+   - 通过 `scripts/vault_helper.js` v5.0 秒调公版名画真迹 `fetchWikimediaImage` + 余弦平滑 Alpha 无痕融底 `meltImageEdges`（内置视觉无损量化防体积膨胀）+ 手工撕纸卡片 `buildTornPaperCard` + 环形仪表盘 `buildRadialGauge` / 前后测哑铃图 `buildDumbbellChart` / 45 人华夫饼温度阵 `buildWaffleGrid` + 聚光灯/巨字镂空/刮刮卡蒙版 + 离线 `15,486` 与云端 `20万+` 矢量。
 5. **一句话丝滑原生动画、抛物线路径与微交互引擎**：必读 `references/MOTION_AND_TRANSITIONS.md`
-   - 调用 `scripts/ppt_motion_kit.py` v4.0 一行注入 `23` 种切换 + `27` 种动效预设 + `scratch_cards` / `flip_cards` / `quiz` / `lock_click`。
+   - 调用 `scripts/ppt_motion_kit.py` v5.0 一行注入 `23` 种切换 + `27` 种动效预设 + `scratch_cards` / `flip_cards` / `quiz` / `lock_click`。
+
+### 第二级：仓库深度溯源百科库（位于工作区 `01_knowledge_base/`，仅在攻坚底层规范或拓展新流派时按需翻阅）
+- 总导航：`01_knowledge_base/INDEX.md`（连接第一卷《写意美学与 12 栏网格/色盘大全》、第二卷《裸眼 3D 视差与数据/美育叙事》、第三卷《OOXML 70 项底层切换/路径/触发器权威标定》、第四卷《跨界 UI 与全学科教学法 Playbook》及 `04_style_archetypes/` 十大标杆源码）。
 
 ---
 
@@ -57,12 +61,12 @@ description: >-
 - **发布会里程表滚动数字黄金步进常数**：使用齐线等高 `Calibri` Bold `92pt`（`lineSpacingMultiple: 1.0, margin: 0`）构建 `"0\n1...\n9"` 数字带，在 `y: 3.05"..4.45"`（高 `1.40"`）同底色遮罩视窗内，实测零露头居中公式为 `y(d) = 3.135 - d * 1.555`（英寸）！禁止在算式/滚动数字带使用下沉不等高的 `Georgia` 旧式数字。
 - **博物馆古画扫描件裁边再余弦消融**：公版古画卷轴（如《千里江山图》）边缘常带老绢暗边或装裱折痕，调用 `meltImageEdges` 时须先用 `crop` 裁去边缘 `8%–12%` 暗边，再施加 `0.28–0.45` 宽幅余弦 Alpha 消融，可彻底消除矩形晕边感。
 - **同一对象禁混绑进入动画与 `scale_pop`**：PowerPoint 在同一形状上先后绑定 `entr` 与 `<p:animScale>` (`scale_pop`) 时，会在点击前提前泄露该形状的静态底框！若需弹出感，直接给进场选用 `"zoom_in"`，仅对进页已可见的锚点对象使用 `"scale_pop"`。
-- **四线三格基线微调双定律**：汉语拼音框相对 `pinyin_four_lines.png` 顶边需下移约 `+0.10"`；英语单词框（`Calibri` Bold `64pt`）需踩准 `english_four_lines.png` 第三条红色基准线，使 `a, c` 稳居中格、`t` 伸上格。
+- **四线三格基线微调双定律**：Windows 字体框自带顶部行高内边距，汉语拼音框相对 `pinyin_four_lines.png` 顶边需下移约 `+0.10"`（使中格韵母精准落第 2–3 线间）；英语单词框（`Calibri` Bold `64pt`）需踩准 `english_four_lines.png` 第三条红色基准线，使 `a, c` 稳居中格、`t` 伸上格。
 - **触发器单对象合一**：触发按钮必用 `addText(..., { shape: pres.ShapeType.roundRect, objectName: "Btn_1" })` 单对象合并，禁矩形叠独立文本框拦截点击。
 - **Morph 对象禁叠进入动画**：跨页同名 `!!id` 对象在下一页严禁再绑进入动画（否则初始隐藏会破坏 Morph 插值）；跨页顶栏导航/关卡印章 100% 零进入动画。
 - **擦除动画方向反转铁律**：元素滤镜 `filter="wipe(left)"` 视觉上是**从左向右生长**（已封装为直观别名 `wipe_ltr`）；柱图从下向上拔高必用 `wipe_btt`（底层 `wipe(down)`）。
 - **3D 翻书与 `afterEffect` 规范**：双页卷曲翻页位于 `p15:prstTrans prst="pageCurlDouble"`（仅限左右对称版式）；`afterEffect` 依赖第 2 层波容器累积毫秒延迟，禁写 `<p:tn>`（`ppt_motion_kit.py` 已全自动编译）。
-- **四线三格拼音基线校准**：Windows 字体框自带顶部行高内边距，搭配 `pinyin_four_lines.png` 时需将拼音文本框顶边相对格顶微下移约 `0.10"`，使中格韵母精准坐落第 2–3 线间。
+- **高清融边大图与多页底材防膨胀铁律**：`meltImageEdges` 默认启用 8-bit Alpha 视觉无损量化将大图控制在数百 KB；多页共用同一肌理背景时，优先在 `defineSlideMaster` 注册或复用同一 `base64` 数据源，确保 6–15 页精品课件体积稳定在 `0.5–4.5 MB` 以内。
 - **`pptxgenjs` 4 元组 `margin` 顺序陷阱**：`margin: [a, b, c, d]` 映射 OOXML 的 **`[left, right, bottom, top]`**（非 CSS 顺序）！透明表格单元格必写 `fill: { color: "FFFFFF", transparency: 100 }`。
 - **跨页连绵推入画卷无缝切分**：制作 `push_left` 横向山水长卷时，先在 `3840px` 双倍宽统一 SVG 坐标系内绘制连续贝塞尔曲线，再在 `x=1920` 精准裁切为左右两卷，实现 100% 亚像素无缝拼接。
 - **数学内角扇形禁旋转内置 `pie`**：用 SVG / PIL 超采样渲染字永远正立的精确角度透明扇形 PNG，再配 `!!Angle1..3` 原生 Morph 飞下拼成 `180°` 平角。

@@ -1,6 +1,6 @@
-# 一句话丝滑原生动画、路径与跨界 UI 微交互手册 (`MOTION_AND_TRANSITIONS.md` v4.0)
+# 一句话丝滑原生动画、路径与跨界 UI 微交互手册 (`MOTION_AND_TRANSITIONS.md` v5.0)
 
-> 底层引擎：`scripts/ppt_motion_kit.py` v4.0（100% 微软原厂 OOXML + 70 项 XSD 校验通过 + 24fps 视频逐帧实测校准）。
+> 底层引擎：`scripts/ppt_motion_kit.py` v5.0（100% 微软原厂 OOXML + 70 项 XSD 校验通过 + 24fps 视频逐帧实测校准）。
 > **核心价值**：一行 JSON / Python 字典即可注入 **23 种切换**、**27 种动效预设**（阻尼进场、直线与**三次贝塞尔抛物线跳跃 `arc_by`**、精确旋转 `spin`、脉冲呼吸 `scale_pop`、原位退场换新），以及 **一句话正误双反馈选择题 `quiz`**、**原生手摸刮刮卡 `scratch_cards`**、**180° 物理翻转闪卡 `flip_cards`** 与 **希沃防误翻页锁 `lock_click`**！
 
 ---
@@ -44,7 +44,7 @@
 
 ---
 
-## 三（续）、v3.5 高阶绝招：路径移动、强调脉冲、几何旋转、原位退场与正误双反馈答题器
+## 四、高阶运动与微交互：路径移动、强调脉冲、旋转、退场与课堂互动器
 
 > 引擎会自动追踪每个元素在本页的**首次动画类别**：仅首次动作为进入（`entr`）的元素才写入 `<p:bldLst>`（进页初始隐藏）；首次动作为路径/强调/退出的元素进页天然可见！
 
@@ -62,7 +62,7 @@
 
 ---
 
-## 四、Node.js / CLI 一键注入极简调用示例
+## 五、Node.js / CLI 一键注入极简调用示例
 
 在 `pptxgenjs` 脚本给需要加动画或触发器的元素设置好唯一 `objectName`（**触发按钮严禁底框与文字拆成两层，必须单对象 `addText(..., { shape: pres.ShapeType.roundRect, objectName: "Btn_1" })`**），生成 `.pptx` 后直接一行注入：
 

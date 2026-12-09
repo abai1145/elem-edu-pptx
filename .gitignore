@@ -8,28 +8,25 @@ venv/
 # Temporary media & motion build files
 _tmp_media/
 _motion_frames/
+_local_study_cache/
 _export_com.ps1
 *.motion_tmp.pptx
 *.tmp.svg
 *.mp4
 *.wav
 
-# Generated local vault binaries (rebuilt in <1s by `setup.ps1` / `setup.sh` via `build_asset_vault.js`)
+# Generated local vault binaries & online caches (rebuilt in <1s by `setup.ps1` / `setup.sh`)
 03_asset_vault/textures/*.png
 03_asset_vault/edu_vectors/*.png
-03_asset_vault/icons/*.png
+03_asset_vault/icons/*
+!03_asset_vault/icons/.gitkeep
 
-# Raw video frames & early Phase 1 scratch archives (keep distilled Markdown playbooks clean & lightweight!)
-01_bili_digest/**/keyframes/
-01_bili_digest/**/_probe/
-01_bili_digest/**/*.jpg
-01_bili_digest/**/*.png
-01_bili_digest/**/study_index.json
-01_bili_digest/**/VIDEO_STUDY_PACK.md
-04_style_archetypes/phase1_archive/
+# Transient build & slide export artifacts inside benchmarks
 04_style_archetypes/**/slide_*.png
-04_style_archetypes/**/svg_assets/*.png
-04_style_archetypes/**/assets/*.png
+04_style_archetypes/**/svg_assets/
+04_style_archetypes/**/assets/
+04_style_archetypes/**/generated_assets/
+04_style_archetypes/**/thumbs/
 
 # Local pointers & OS junk
 .workspace_path

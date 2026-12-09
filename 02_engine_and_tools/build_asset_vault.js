@@ -205,6 +205,11 @@ function buildEduVectors() {
 
 (async () => {
   await buildTextures();
+  for (const f of fs.readdirSync(TEX_DIR).filter((n) => n.endsWith(".png"))) {
+    const fp = path.join(TEX_DIR, f);
+    const buf = await sharp(fp).png({ compressionLevel: 9, palette: true, quality: 94, effort: 7 }).toBuffer();
+    fs.writeFileSync(fp, buf);
+  }
   buildEduVectors();
-  console.log("ASSET VAULT GENERATED SUCCESSFULLY IN:", VAULT_DIR);
+  console.log("ASSET VAULT GENERATED & OPTIMIZED SUCCESSFULLY IN:", VAULT_DIR);
 })();

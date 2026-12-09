@@ -1,28 +1,24 @@
-"""Native OOXML Motion, Eased Transitions & Classroom Interactivity Engine v3.5 (`ppt_motion_kit.py`).
+"""Native OOXML Motion, Eased Transitions & Classroom UI Micro-Interactions Engine v5.0 (`ppt_motion_kit.py`).
+Single Source of Truth in `skills/elem-edu-pptx/scripts/ppt_motion_kit.py`.
 100% Native PowerPoint 16.0+ / Office 365 compatible, XSD-validated (`validate.py` PASSED), zero plugins!
 
-=== v3.5 Arsenal ===
-1. 23 Slide Transitions (`transition`):
+=== v5.0 Arsenal ===
+1. 23 Slide Transitions (`transition`) + `lock_click: true` (`advClick="0"` whiteboard kiosk lock):
    - "morph" | "push_left" / "push_right" / "push_up" / "push_down"
    - "page_curl" / "page_curl_single" / "peel_off" / "curtains"
    - "blinds_vert" / "blinds_horz" | "ripple" | "pull_left" | "cover_left" | "wipe_right" / "wipe_left" | "fade"
-2. 14 Damped Entrance Presets (`preset`, `presetClass="entr"`):
-   - "float_up" (65% SmoothEnd) | "fly_bottom" / "fly_left" / "fly_right" / "fly_top" (70% SmoothEnd)
-   - "wipe_ltr" / "wipe_rtl" / "wipe_btt" / "wipe_ttb"
-   - "zoom_in" / "zoom_box" | "blinds_horz" / "blinds_vert" | "fade"
-3. [NEW v3.5] Emphasis, Motion Path & Exit Moves (`preset` in `steps`):
-   - "move_by"   : Smooth ease-in-out relative motion path! Pass `"dx": 3.2, "dy": 0.0` (in inches on 13.333x7.5 canvas).
-   - "spin"      : Smooth damped geometric rotation! Pass `"deg": 180` (or `90`, `-45`, `360`).
-   - "scale_pop" : Gentle attention pulse (`100% -> 115% -> 100%` auto-reverse, or custom `"scale": 1.18`).
-   - "shake"     : Gentle horizontal wobble (`teeter` oscillation in place).
-   - "fade_out" / "wipe_out_ltr" / "zoom_out" : Clean exit animations (auto-hides shape at completion; pair with `after` entrance at same coords for in-place replacement!).
-4. Ergonomic High-Level Builders per Slide:
-   - `cascade`   : 1-click staggered group reveal (`shapes`, `preset`, `stagger_ms`, `then_after`)
-   - `steps`     : Multi-click choreography combining entrance, `move_by`, `spin`, `scale_pop`, `fade_out`, etc.
-   - `triggers`  : Free-order click triggers `[("Btn_1", "Ans_1", "zoom_in")]`
-   - [NEW v3.5] `quiz` : 1-line Classroom Dual-Feedback Interactive Quiz!
-       `"quiz": {"wrong": ["Opt_A", "Opt_C"], "right": [["Opt_B", "Ans_Panel", "zoom_in"]]}`
-       (Clicking wrong option gently shakes it in place; clicking right option pops it + reveals explanation!)
+2. 27 Element Motion Presets (`preset` across `entr`, `emph`, `path`, `exit`):
+   - Entrance : "float_up" (65% SmoothEnd) | "fly_bottom/left/right/top" (70% SmoothEnd) | "wipe_ltr/rtl/btt/ttb" | "zoom_in/box" | "blinds_horz/vert" | "fade"
+   - Path     : "move_by" (damped linear `dx, dy` inches) | "arc_by" (cubic Bezier parabolic jump `dx, dy, arc_h` inches)
+   - Emphasis : "spin" (`deg`) | "scale_pop" (`scale` auto-reverse pulse) | "shake" (horizontal wobble)
+   - Exit     : "fade_out" / "wipe_out_ltr/rtl/btt" / "zoom_out" / "collapse_horz" (auto-hides on completion)
+3. High-Level Micro-Interaction Builders per Slide:
+   - `cascade`       : 1-click staggered group reveal (`shapes`, `preset`, `stagger_ms`, `then_after`)
+   - `steps`         : Multi-click choreography combining entrance, `move_by`, `arc_by`, `spin`, `scale_pop`, `fade_out`
+   - `triggers`      : Free-order click triggers `[("Btn_1", "Ans_1", "zoom_in")]`
+   - `quiz`          : 1-line Dual-Feedback Quiz (`{"wrong": ["Opt_A"], "right": [["Opt_B", "Ans_Panel", "zoom_in"]]}`)
+   - `scratch_cards` : 1-line touch scratch-off mask wipe (`["Mask_1", "Mask_2"]`)
+   - `flip_cards`    : 1-line 180-deg accelerated/damped physical card flip (`[["Front_1", "Back_1"]]`)
 """
 import argparse
 import json
