@@ -49,7 +49,9 @@ from human_deck_surgeon import HumanDeckSurgeon, _resolve_default_capsules_dir  
 from ppt_motion_kit import apply_motion_spec  # noqa: E402
 from visual_and_motion_arsenal import (  # noqa: E402
     render_masked_artwork_png,
+    render_window_light_overlay_png,
     stage_infinite_canvas_roam,
+    stage_monochrome_splash_pair,
     stage_pentagon_invert_pair,
     stage_portal_dive_pair,
     stage_spotlight_lens_glide,
@@ -379,6 +381,25 @@ def _build_awe_pair_temp_deck(move_spec: dict, tmp_dir: Path, base_dir: Path, ca
             body_hex=move_spec.get("body_hex", "#3E4C47"),
             morph_prefix=f"Pent_{idx_tag}",
         )
+    elif kind == "monochrome_splash":
+        sa, sb = prs.slides.add_slide(blank), prs.slides.add_slide(blank)
+        bg_m = move_spec.get("bg_hex", "#141619")
+        _bg(sa, bg_m)
+        _bg(sb, bg_m)
+        img_p = _resolve_photo_input(move_spec["image"], cache_dir, base_dir)
+        stage_monochrome_splash_pair(
+            sa,
+            sb,
+            image_path=img_p,
+            title=move_spec.get("title", "极简黑白留白与单色破局"),
+            accent_word=move_spec.get("accent_word", ""),
+            body_b=move_spec.get("body_b", move_spec.get("reveal_body", "")),
+            accent_hex=move_spec.get("accent_hex", "#C83E2B"),
+            kicker_a=move_spec.get("kicker_a", move_spec.get("kicker", "")),
+            title_b=move_spec.get("title_b", move_spec.get("reveal_title", "")),
+            bg_hex=bg_m,
+            morph_prefix=f"Mono_{idx_tag}",
+        )
     else:
         raise ValueError(f"Unsupported awe_move: {kind}")
 
@@ -505,6 +526,24 @@ def build_from_blueprint(blueprint_path: Path):
             # Remove unwanted shapes last (sorted reverse inside remove_shapes)
             if op.get("remove"):
                 surgeon.remove_shapes(final_s_num, [int(x) for x in op["remove"]])
+
+            # Optional soft diagonal window light shadow overlay for plain light-background slides
+            if op.get("window_light"):
+                wl_cfg = op["window_light"] if isinstance(op["window_light"], dict) else {}
+                wl_bytes = render_window_light_overlay_png(
+                    width_in=float(wl_cfg.get("width_in", 13.333)),
+                    height_in=float(wl_cfg.get("height_in", 7.5)),
+                    angle_deg=float(wl_cfg.get("angle_deg", 28.0)),
+                    opacity=float(wl_cfg.get("opacity", 0.085)),
+                )
+                wl_pic = sl.shapes.add_picture(
+                    io.BytesIO(wl_bytes),
+                    Inches(0.0),
+                    Inches(0.0),
+                    Inches(13.333),
+                    Inches(7.5),
+                )
+                wl_pic.name = "WindowLightOverlay"
 
             if op.get("notes"):
                 surgeon.set_notes(final_s_num, op["notes"])

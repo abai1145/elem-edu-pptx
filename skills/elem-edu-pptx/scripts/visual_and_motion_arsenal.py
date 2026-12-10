@@ -741,3 +741,327 @@ def stage_pentagon_invert_pair(
                 text_specs_b.append((line.strip(), 17.5, body_rgb, False, "Microsoft YaHei", spc))
     _add_clean_cjk_textbox(slide_b, (0.95, 1.96, 5.65, 4.50), text_specs_b)
 
+
+def render_window_light_overlay_png(
+    width_in: float = 13.333,
+    height_in: float = 7.5,
+    angle_deg: float = 28.0,
+    opacity: float = 0.085,
+    dpi: int = 120,
+    stripe_count: float = 5.5,
+    shadow_rgb: tuple[int, int, int] = (34, 26, 20),
+) -> bytes:
+    """
+    Generate a soft diagonal sunlight venetian-blind shadow 32-bit RGBA PNG overlay.
+    Designed to lay over plain white or warm cream slides in one step for natural light depth.
+    """
+    w_px = max(320, int(round(width_in * dpi)))
+    h_px = max(180, int(round(height_in * dpi)))
+    theta = math.radians(angle_deg)
+
+    yy, xx = np.mgrid[0:h_px, 0:w_px].astype(np.float32)
+    x_in = xx / float(dpi)
+    y_in = yy / float(dpi)
+
+    u_in = x_in * math.cos(theta) + y_in * math.sin(theta)
+    span_in = width_in * abs(math.cos(theta)) + height_in * abs(math.sin(theta))
+    period_in = max(1.1, span_in / max(1.0, float(stripe_count)))
+
+    phase = 2.0 * math.pi * (u_in / period_in)
+    slat_shadow = np.power(0.5 * (1.0 + np.cos(phase)), 1.35)
+
+    nx = xx / float(w_px)
+    ny = yy / float(h_px)
+    beam_dist = np.hypot((nx - 0.42) * 1.05, (ny - 0.44) * 1.25)
+    envelope = 0.25 + 0.75 * (0.5 * (1.0 + np.cos(np.pi * np.clip(beam_dist / 0.96, 0.0, 1.0))))
+
+    rng = np.random.default_rng(42)
+    dither = (rng.random((h_px, w_px), dtype=np.float32) - 0.5) * 0.75
+    alpha_f = slat_shadow * envelope * (float(opacity) * 255.0) + dither
+    alpha_u8 = np.clip(np.round(alpha_f), 0, 255).astype(np.uint8)
+
+    rgba = np.empty((h_px, w_px, 4), dtype=np.uint8)
+    rgba[..., 0] = int(shadow_rgb[0])
+    rgba[..., 1] = int(shadow_rgb[1])
+    rgba[..., 2] = int(shadow_rgb[2])
+    rgba[..., 3] = alpha_u8
+
+    buf = io.BytesIO()
+    Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def _render_hollow_outline_png(
+    text: str,
+    box_w_in: float,
+    box_h_in: float,
+    stroke_rgb: tuple[int, int, int] = (245, 242, 236),
+    alpha_opacity: float = 0.28,
+    font_pt: float = 130.0,
+    stroke_px: int = 2,
+    dpi: int = 180,
+) -> bytes:
+    """Render crisp 2x supersampled hollow-stroke typography with pure transparent interior."""
+    ss = 2
+    pw, ph = max(160, int(round(box_w_in * dpi))), max(80, int(round(box_h_in * dpi)))
+    sw, sh = pw * ss, ph * ss
+
+    px_sz = int(round(font_pt * dpi * ss / 72.0))
+    font = _pick_bold_cjk_font(px_sz)
+    probe = ImageDraw.Draw(Image.new("L", (16, 16), 0))
+    bbox = probe.textbbox((0, 0), text, font=font)
+    text_w = max(1, bbox[2] - bbox[0])
+    max_w = int(sw * 0.92)
+    if text_w > max_w:
+        px_sz = max(28, int(px_sz * (max_w / float(text_w))))
+        font = _pick_bold_cjk_font(px_sz)
+        bbox = probe.textbbox((0, 0), text, font=font)
+        text_w = max(1, bbox[2] - bbox[0])
+    text_h = max(1, bbox[3] - bbox[1])
+
+    draw_x = int(sw * 0.02) - bbox[0]
+    draw_y = (sh - text_h) // 2 - bbox[1]
+
+    fill_hi = Image.new("L", (sw, sh), 0)
+    ImageDraw.Draw(fill_hi).text((draw_x, draw_y), text, fill=255, font=font)
+
+    outer_hi = Image.new("L", (sw, sh), 0)
+    ImageDraw.Draw(outer_hi).text(
+        (draw_x, draw_y),
+        text,
+        fill=255,
+        font=font,
+        stroke_width=max(1, stroke_px * ss),
+        stroke_fill=255,
+    )
+
+    ring_hi = ImageChops.subtract(outer_hi, fill_hi)
+    ring_lo = ring_hi.resize((pw, ph), Image.Resampling.LANCZOS)
+    alpha_arr = np.clip(np.round(np.asarray(ring_lo, dtype=np.float32) * float(alpha_opacity)), 0, 255).astype(np.uint8)
+
+    rgba = np.empty((ph, pw, 4), dtype=np.uint8)
+    rgba[..., 0] = int(stroke_rgb[0])
+    rgba[..., 1] = int(stroke_rgb[1])
+    rgba[..., 2] = int(stroke_rgb[2])
+    rgba[..., 3] = alpha_arr
+
+    buf = io.BytesIO()
+    Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def _build_single_side_dark_veil_png(vw_in: float = 18.0, vh_in: float = 7.5, dpi: int = 80) -> bytes:
+    """Build a wide single-side cosine dark veil PNG for smooth horizontal Morph transitions."""
+    vw, vh = max(320, int(round(vw_in * dpi))), max(180, int(round(vh_in * dpi)))
+    xx = np.broadcast_to(np.arange(vw, dtype=np.float32)[None, :], (vh, vw))
+    u = xx / float(vw)
+    t_norm = np.clip((u - 0.40) / 0.42, 0.0, 1.0)
+    alpha_curve = 0.14 + 0.70 * 0.5 * (1.0 + np.cos(np.pi * t_norm))
+
+    rng = np.random.default_rng(7)
+    dither = (rng.random((vh, vw), dtype=np.float32) - 0.5) * 0.65
+    alpha_u8 = np.clip(np.round(alpha_curve * 255.0 + dither), 0, 255).astype(np.uint8)
+
+    rgba = np.empty((vh, vw, 4), dtype=np.uint8)
+    rgba[..., 0] = 14
+    rgba[..., 1] = 16
+    rgba[..., 2] = 20
+    rgba[..., 3] = alpha_u8
+
+    buf = io.BytesIO()
+    Image.fromarray(rgba, mode="RGBA").save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def _add_splash_headline(
+    slide,
+    box_in: tuple[float, float, float, float],
+    title: str,
+    accent_word: str,
+    accent_rgb: tuple[int, int, int],
+    base_rgb: tuple[int, int, int] = (244, 241, 235),
+    muted_rgb: tuple[int, int, int] = (204, 210, 218),
+    font_pt_main: float = 40.0,
+    font_pt_accent: float = 48.0,
+    bold_main: bool = False,
+):
+    from pptx.dml.color import RGBColor
+    from pptx.enum.text import PP_ALIGN
+    from pptx.util import Pt
+
+    tb = slide.shapes.add_textbox(Inches(box_in[0]), Inches(box_in[1]), Inches(box_in[2]), Inches(box_in[3]))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    bodyPr = tf._txBody.find(qn("a:bodyPr"))
+    if bodyPr is not None:
+        for atag in ("a:normAutofit", "a:spAutoFit", "a:noAutofit"):
+            old_a = bodyPr.find(qn(atag))
+            if old_a is not None:
+                bodyPr.remove(old_a)
+        LET.SubElement(bodyPr, qn("a:noAutofit"))
+
+    def _add_run(p, txt: str, pt_sz: float, rgb: tuple[int, int, int], is_bold: bool):
+        r = p.add_run()
+        r.text = txt
+        r.font.size = Pt(pt_sz)
+        r.font.bold = is_bold
+        r.font.color.rgb = RGBColor(*rgb)
+        r.font.name = "Calibri"
+        rPr = r._r.get_or_add_rPr()
+        ea = rPr.find(qn("a:ea"))
+        if ea is None:
+            ea = LET.SubElement(rPr, qn("a:ea"))
+        ea.set("typeface", "STZhongsong")
+
+    def _prep_para(p, spc_before: float = 0.0):
+        p.alignment = PP_ALIGN.LEFT
+        p.line_spacing = 1.24
+        if spc_before > 0:
+            p.space_before = Pt(spc_before)
+        pPr = p._p.get_or_add_pPr()
+        if pPr.find(qn("a:buNone")) is None:
+            LET.SubElement(pPr, qn("a:buNone"))
+
+    p0 = tf.paragraphs[0]
+    _prep_para(p0)
+    clean_acc = accent_word.strip()
+    if clean_acc and clean_acc in title:
+        before, _, after = title.partition(clean_acc)
+        if before:
+            _add_run(p0, before, font_pt_main, muted_rgb, bold_main)
+        _add_run(p0, clean_acc, font_pt_accent, accent_rgb, True)
+        if after:
+            _add_run(p0, after, font_pt_main, muted_rgb, bold_main)
+    elif clean_acc:
+        _add_run(p0, clean_acc, font_pt_accent + 4.0, accent_rgb, True)
+        if title.strip():
+            p1 = tf.add_paragraph()
+            _prep_para(p1, spc_before=8.0)
+            _add_run(p1, title, max(24.0, font_pt_main - 8.0), muted_rgb, bold_main)
+    else:
+        _add_run(p0, title, font_pt_accent, base_rgb, True)
+    return tb
+
+
+def stage_monochrome_splash_pair(
+    slide_a,
+    slide_b,
+    image_path: Path | str,
+    title: str,
+    accent_word: str = "",
+    body_b: str = "",
+    accent_hex: str = "#C83E2B",
+    kicker_a: str = "",
+    title_b: str = "",
+    bg_hex: str = "#141619",
+    morph_prefix: str = "MonoSplash",
+):
+    """
+    Minimalist Monochrome + Single Accent Splash Two-Slide Morph Sequence.
+    1. Converts any input photo into a full-bleed micro-contrast grayscale backdrop shared across
+       both slides (`!!<prefix>_Photo`) with a single-side cosine dark veil (`!!<prefix>_Veil`)
+       that slides smoothly rightward on Slide B as the photo pushes in (1.16x Morph zoom).
+    2. Highlights `accent_word` in the single high-contrast `accent_hex` paired with a hollow
+       outline watermark (`!!<prefix>_Hollow`) and de-emphasized auxiliary words, turning any
+       single photo and headline into a cohesive cover-to-content transition pair.
+    """
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+
+    dpi = 160
+    W, H = int(round(SLIDE_W_IN * dpi)), int(round(SLIDE_H_IN * dpi))
+    src_im = ImageOps.fit(Image.open(image_path).convert("RGB"), (W, H), Image.Resampling.LANCZOS)
+    gray = ImageOps.grayscale(src_im)
+    gray = ImageOps.autocontrast(gray, cutoff=1)
+    gray = ImageEnhance.Contrast(gray).enhance(1.18)
+    gray = ImageEnhance.Brightness(gray).enhance(0.92)
+    mono_rgb = gray.convert("RGB")
+    m_buf = io.BytesIO()
+    mono_rgb.save(m_buf, format="JPEG", quality=91)
+    mono_bytes = m_buf.getvalue()
+
+    veil_w_in = 18.0
+    veil_bytes = _build_single_side_dark_veil_png(vw_in=veil_w_in, vh_in=SLIDE_H_IN, dpi=80)
+
+    hollow_label = (accent_word.strip() or title.strip()[:4] or "FOCUS")
+    hollow_bytes = _render_hollow_outline_png(hollow_label, 6.20, 2.35, alpha_opacity=0.28, font_pt=128.0)
+
+    acc_rgb = _hex_to_rgb_tuple(accent_hex)
+    bg_rgb = _hex_to_rgb_tuple(bg_hex)
+    soft_text_rgb = (218, 222, 228)
+    kicker_rgb = (164, 172, 182)
+
+    # Slide A: Full-bleed monochrome cover + left-anchored veil + hollow watermark + accented title
+    _bind_raw_media_shape(slide_a, mono_bytes, 0.0, 0.0, SLIDE_W_IN, SLIDE_H_IN, f"!!{morph_prefix}_Photo")
+    _bind_raw_media_shape(slide_a, veil_bytes, -4.0, 0.0, veil_w_in, SLIDE_H_IN, f"!!{morph_prefix}_Veil")
+    _bind_raw_media_shape(slide_a, hollow_bytes, 0.72, 1.15, 6.20, 2.35, f"!!{morph_prefix}_Hollow")
+
+    if kicker_a:
+        _add_clean_cjk_textbox(
+            slide_a,
+            (0.85, 1.55, 5.50, 0.45),
+            [(kicker_a, 15.5, kicker_rgb, False, "Microsoft YaHei", 0.0)],
+        )
+
+    t_len = len(title.strip())
+    pt_main = 42.0 if t_len <= 10 else (36.0 if t_len <= 16 else 31.0)
+    pt_acc = pt_main + 6.0
+    _add_splash_headline(
+        slide_a,
+        (0.85, 2.32, 6.90, 2.15),
+        title=title,
+        accent_word=accent_word,
+        accent_rgb=acc_rgb,
+        font_pt_main=pt_main,
+        font_pt_accent=pt_acc,
+        bold_main=False,
+    )
+
+    rule_a = slide_a.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.56), Inches(1.05), Inches(0.055))
+    rule_a.name = f"!!{morph_prefix}_Rule"
+    rule_a.fill.solid()
+    rule_a.fill.fore_color.rgb = RGBColor(*acc_rgb)
+    rule_a.line.fill.background()
+
+    # Slide B: Smooth 1.16x camera push-in + veil glides right to deepen reading space + concise body
+    scale_b = 1.16
+    wb, hb = SLIDE_W_IN * scale_b, SLIDE_H_IN * scale_b
+    xb, yb = -0.38, (SLIDE_H_IN - hb) * 0.45
+    _bind_raw_media_shape(slide_b, mono_bytes, xb, yb, wb, hb, f"!!{morph_prefix}_Photo")
+    _bind_raw_media_shape(slide_b, veil_bytes, -1.5, 0.0, veil_w_in, SLIDE_H_IN, f"!!{morph_prefix}_Veil")
+    _bind_raw_media_shape(slide_b, hollow_bytes, 8.05, 0.72, 4.45, 1.68, f"!!{morph_prefix}_Hollow")
+
+    rule_b = slide_b.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(1.38), Inches(1.25), Inches(0.055))
+    rule_b.name = f"!!{morph_prefix}_Rule"
+    rule_b.fill.solid()
+    rule_b.fill.fore_color.rgb = RGBColor(*acc_rgb)
+    rule_b.line.fill.background()
+
+    hdr_b = title_b.strip() or title.strip()
+    _add_splash_headline(
+        slide_b,
+        (0.85, 1.64, 6.30, 1.15),
+        title=hdr_b,
+        accent_word=accent_word,
+        accent_rgb=acc_rgb,
+        font_pt_main=28.0,
+        font_pt_accent=32.0,
+        bold_main=True,
+    )
+
+    body_text = body_b.strip()
+    if body_text:
+        b_specs: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
+        for idx_line, line in enumerate(body_text.split("\n")):
+            clean_l = line.strip()
+            if clean_l:
+                spc = 10.0 if idx_line > 0 else 0.0
+                b_specs.append((clean_l, 17.5, soft_text_rgb, False, "Microsoft YaHei", spc))
+        if b_specs:
+            _add_clean_cjk_textbox(slide_b, (0.85, 2.86, 6.15, 3.80), b_specs)
+    else:
+        # Keep Slide B visually balanced with background tone reference if body_b is omitted
+        _ = bg_rgb
+
+
