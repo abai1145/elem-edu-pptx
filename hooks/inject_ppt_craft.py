@@ -21,7 +21,7 @@ PROGRESSIVE_SLICES: list[tuple[str, re.Pattern | None, str]] = [
         "CORE",
         None,  # Surfaces on first PPT-related turn
         "[elem-edu-pptx v8.5 核心路由准则（设计重点顺序：1.图片与空间构图，2.连续Morph过渡与原装动态组件，3.简练中文排版）]\n"
-        "1. 优先复用现成组件以节省上下文：禁止在空白页手写大量代码拼凑暖米底、红印章与三张并排圆角卡片等固定套路。默认使用 `scripts/deck_composer.py`，先用 `list` 或 `schema <id>` 查看约 15 行槽位信息，再编写约 40 行 JSON 配置文件（可组合 19 套静态模板 `capsules/`、5 套原装动态交互模板 `motion_wheels/`、内联 `awe_move` 过渡镜头，图片可填 `cleveland:`、`openverse:`、`iconify:`、`artic:` 免密钥 URI），最后执行 `build` 在约 1.4s 内无 COM 生成文件。\n"
+        "1. 优先复用现成组件并严守单一视觉体系：同一份 PPT 必须保持统一的母体色卡、字体比例与版式继承关系，严禁为堆砌技巧把多种冲突风格拼成多模板拼盘；所有设计服务于表达（文字服务信息、图片服务理解且入页前须核验实物对版、互动指向高阶思考、史实年份与原著引文须查证准确）。默认使用 `scripts/deck_composer.py` 配置化合成，节省上下文开销。\n"
         "2. 页面符号与列表规范：PPT 页面正文与卡片排版中禁止在每段文字前习惯性添加小圆点符号，禁止放置 emoji 表情与奇怪装饰符号。\n"
         "3. 按需查阅参考文档（切勿一次全读）：模板选型查 `CATALOG.md`；极简几何反选写意排版读 `references/EFFORTLESS_ONE_STROKE_MOVES.md`；图片构图读 `references/PILLAR1_IMAGE_STAGING.md`；动画设计读 `references/PILLAR2_AWE_MOTION.md`；文案排版读 `references/PILLAR3_COPY_TYPOGRAPHY.md`。\n"
         "4. 单图隔离质检与轻快子代理：生成后运行 `validate.py` 与 `render_and_audit.py --check-motion`，调用子代理显式传 `Model=\"flash\"` 仅读取合成后的单张 4K 拼图完成检查。"

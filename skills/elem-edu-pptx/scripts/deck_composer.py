@@ -471,7 +471,7 @@ def _build_awe_pair_temp_deck(move_spec: dict, tmp_dir: Path, base_dir: Path, ca
             footnote=move_spec.get("footnote", ""),
             bg_hex=bg_t,
             accent_hex=move_spec.get("accent_hex", "#B83B2A"),
-            window_light=bool(move_spec.get("window_light", True)),
+            window_light=bool(move_spec.get("window_light", False)),
         )
     elif kind == "magnifier_reveal":
         sa, sb = prs.slides.add_slide(blank), prs.slides.add_slide(blank)
