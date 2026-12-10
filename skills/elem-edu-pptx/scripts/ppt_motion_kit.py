@@ -1,24 +1,24 @@
-"""Native OOXML Motion, Eased Transitions & Classroom UI Micro-Interactions Engine v5.0 (`ppt_motion_kit.py`).
+"""Native OOXML Motion, Eased Transitions & Classroom UI Micro-Interactions Engine v5.1 (`ppt_motion_kit.py`).
 Single Source of Truth in `skills/elem-edu-pptx/scripts/ppt_motion_kit.py`.
-100% Native PowerPoint 16.0+ / Office 365 compatible, XSD-validated (`validate.py` PASSED), zero plugins!
+100% Native PowerPoint 16.0+ / Office 365 compatible, XSD-validated (`validate.py` PASSED), zero plugins.
 
-=== v5.0 Arsenal ===
+v5.1 Capabilities:
 1. 23 Slide Transitions (`transition`) + `lock_click: true` (`advClick="0"` whiteboard kiosk lock):
-   - "morph" | "push_left" / "push_right" / "push_up" / "push_down"
-   - "page_curl" / "page_curl_single" / "peel_off" / "curtains"
-   - "blinds_vert" / "blinds_horz" | "ripple" | "pull_left" | "cover_left" | "wipe_right" / "wipe_left" | "fade"
-2. 27 Element Motion Presets (`preset` across `entr`, `emph`, `path`, `exit`):
-   - Entrance : "float_up" (65% SmoothEnd) | "fly_bottom/left/right/top" (70% SmoothEnd) | "wipe_ltr/rtl/btt/ttb" | "zoom_in/box" | "blinds_horz/vert" | "fade"
-   - Path     : "move_by" (damped linear `dx, dy` inches) | "arc_by" (cubic Bezier parabolic jump `dx, dy, arc_h` inches)
-   - Emphasis : "spin" (`deg`) | "scale_pop" (`scale` auto-reverse pulse) | "shake" (horizontal wobble)
-   - Exit     : "fade_out" / "wipe_out_ltr/rtl/btt" / "zoom_out" / "collapse_horz" (auto-hides on completion)
+   "morph" | "push_left" / "push_right" / "push_up" / "push_down"
+   "page_curl" / "page_curl_single" / "peel_off" / "curtains"
+   "blinds_vert" / "blinds_horz" | "ripple" | "pull_left" | "cover_left" | "wipe_right" / "wipe_left" | "fade"
+2. Element Motion Presets (`preset` across `entr`, `emph`, `path`, `exit`) + optional `repeat` ("indefinite" or int >= 1):
+   Entrance : "float_up" (65% SmoothEnd) | "fly_bottom/left/right/top" (70% SmoothEnd) | "wipe_ltr/rtl/btt/ttb" | "zoom_in/box" | "blinds_horz/vert" | "fade"
+   Path     : "move_by" (damped linear `dx, dy` inches) | "arc_by" (cubic Bezier parabolic jump `dx, dy, arc_h` inches) | "circle_orbit" (closed 4-segment cubic Bezier orbit `radius` or `rx, ry` inches)
+   Emphasis : "spin" (`deg`) | "scale_pop" (`scale` auto-reverse pulse) | "shake" (horizontal wobble)
+   Exit     : "fade_out" / "wipe_out_ltr/rtl/btt" / "zoom_out" / "collapse_horz" (auto-hides on completion)
 3. High-Level Micro-Interaction Builders per Slide:
-   - `cascade`       : 1-click staggered group reveal (`shapes`, `preset`, `stagger_ms`, `then_after`)
-   - `steps`         : Multi-click choreography combining entrance, `move_by`, `arc_by`, `spin`, `scale_pop`, `fade_out`
-   - `triggers`      : Free-order click triggers `[("Btn_1", "Ans_1", "zoom_in")]`
-   - `quiz`          : 1-line Dual-Feedback Quiz (`{"wrong": ["Opt_A"], "right": [["Opt_B", "Ans_Panel", "zoom_in"]]}`)
-   - `scratch_cards` : 1-line touch scratch-off mask wipe (`["Mask_1", "Mask_2"]`)
-   - `flip_cards`    : 1-line 180-deg accelerated/damped physical card flip (`[["Front_1", "Back_1"]]`)
+   `cascade`       : 1-click staggered group reveal (`shapes`, `preset`, `stagger_ms`, `then_after`)
+   `steps`         : Multi-click choreography combining entrance, `move_by`, `arc_by`, `circle_orbit`, `spin`, `scale_pop`, `fade_out`, `repeat`
+   `triggers`      : Free-order click triggers `[("Btn_1", "Ans_1", "zoom_in")]`
+   `quiz`          : 1-line Dual-Feedback Quiz (`{"wrong": ["Opt_A"], "right": [["Opt_B", "Ans_Panel", "zoom_in"]]}`)
+   `scratch_cards` : 1-line touch scratch-off mask wipe (`["Mask_1", "Mask_2"]`)
+   `flip_cards`    : 1-line 180-deg accelerated/damped physical card flip (`[["Front_1", "Back_1"]]`)
 """
 import argparse
 import json
@@ -86,6 +86,7 @@ PRESET_ALIASES = {
     "teeter": ("path", "shake", None),
     "move_by": ("path", "move_by", None),
     "arc_by": ("path", "arc_by", None),
+    "circle_orbit": ("path", "circle_orbit", None),
     "barn_in_vert": ("entr", "barn_in", "outVertical"),
     # Exit ("exit")
     "fade_out": ("exit", "fade_out", None),
@@ -267,6 +268,27 @@ def _resolve_preset(preset_name: str, explicit_dir: str | None = None) -> tuple[
     return "entr", preset_name, explicit_dir
 
 
+def _format_repeat_count(repeat_val) -> tuple[str | None, float | None]:
+    """Map repeat option ('indefinite' or positive number) to OOXML repeatCount and duration multiplier."""
+    if repeat_val is None:
+        return None, 1.0
+    if isinstance(repeat_val, str):
+        token = repeat_val.strip().lower()
+        if token == "indefinite":
+            return "indefinite", None
+        try:
+            num = float(token)
+        except ValueError as exc:
+            raise ValueError(f"Unsupported repeat value: {repeat_val!r}") from exc
+    elif isinstance(repeat_val, (int, float)) and not isinstance(repeat_val, bool):
+        num = float(repeat_val)
+    else:
+        raise ValueError(f"Unsupported repeat value: {repeat_val!r}")
+    if num <= 0:
+        raise ValueError(f"repeat value must be positive or 'indefinite', got {repeat_val!r}")
+    return str(int(round(num * 1000))), num
+
+
 def _build_effect_par_xml(
     ids: _IdGen,
     spid: str,
@@ -443,13 +465,18 @@ def _build_effect_par_xml(
             p_id, p_sub = 8, 0
             deg = float(extra.get("deg", 180))
             rot_units = int(round(deg * 60000))
-            accel = 20000
+            accel = int(extra.get("accel", 20)) * 1000
             decel = (60 if decel_pct is None else decel_pct) * 1000
             ar = ids.next()
+            inner_eases = ""
+            if accel > 0:
+                inner_eases += f' accel="{accel}"'
+            if decel > 0:
+                inner_eases += f' decel="{decel}"'
             behaviors = f"""
             <p:animRot by="{rot_units}">
               <p:cBhvr>
-                <p:cTn id="{ar}" dur="{dur_ms}" accel="{accel}" decel="{decel}" fill="hold"/>
+                <p:cTn id="{ar}" dur="{dur_ms}"{inner_eases} fill="hold"/>
                 <p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>
                 <p:attrNameLst><p:attrName>r</p:attrName></p:attrNameLst>
               </p:cBhvr>
@@ -511,6 +538,38 @@ def _build_effect_par_xml(
             <p:animMotion origin="layout" path="{path_d}" pathEditMode="relative">
               <p:cBhvr>
                 <p:cTn id="{am}" dur="{dur_ms}" accel="{accel}" decel="{decel}" fill="hold"/>
+                <p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>
+                <p:attrNameLst><p:attrName>ppt_x</p:attrName><p:attrName>ppt_y</p:attrName></p:attrNameLst>
+              </p:cBhvr>
+            </p:animMotion>
+            """
+            eff_dur = dur_ms
+        elif base_preset == "circle_orbit":
+            default_r = float(extra.get("radius", 1.5))
+            rx_in = float(extra.get("rx", default_r))
+            ry_in = float(extra.get("ry", default_r))
+            ccw = bool(extra.get("ccw", False) or (resolved_dir == "ccw"))
+            nrx = (-rx_in if ccw else rx_in) / SLIDE_W_IN
+            nry = ry_in / SLIDE_H_IN
+            kappa = 0.5522847498
+            path_d = (
+                f"M 0 0 "
+                f"C {kappa * nrx:.5f} 0 {nrx:.5f} {(1.0 - kappa) * nry:.5f} {nrx:.5f} {nry:.5f} "
+                f"C {nrx:.5f} {(1.0 + kappa) * nry:.5f} {kappa * nrx:.5f} {2.0 * nry:.5f} 0 {2.0 * nry:.5f} "
+                f"C {-kappa * nrx:.5f} {2.0 * nry:.5f} {-nrx:.5f} {(1.0 + kappa) * nry:.5f} {-nrx:.5f} {nry:.5f} "
+                f"C {-nrx:.5f} {(1.0 - kappa) * nry:.5f} {-kappa * nrx:.5f} 0 0 0 Z"
+            )
+            accel = int(extra.get("accel", 0)) * 1000
+            decel = (0 if decel_pct is None else decel_pct) * 1000
+            inner_eases = ""
+            if accel > 0:
+                inner_eases += f' accel="{accel}"'
+            if decel > 0:
+                inner_eases += f' decel="{decel}"'
+            behaviors = f"""
+            <p:animMotion origin="layout" path="{path_d}" pathEditMode="relative">
+              <p:cBhvr>
+                <p:cTn id="{am}" dur="{dur_ms}"{inner_eases} fill="hold"/>
                 <p:tgtEl><p:spTgt spid="{spid}"/></p:tgtEl>
                 <p:attrNameLst><p:attrName>ppt_x</p:attrName><p:attrName>ppt_y</p:attrName></p:attrNameLst>
               </p:cBhvr>
@@ -584,7 +643,13 @@ def _build_effect_par_xml(
     else:
         raise ValueError(f"Unsupported preset class: {p_class}")
 
+    repeat_attr, repeat_mult = _format_repeat_count(extra.get("repeat"))
+    if repeat_mult is not None:
+        eff_dur = int(round(eff_dur * repeat_mult))
+
     timing_attrs = ""
+    if repeat_attr is not None:
+        timing_attrs += f' repeatCount="{repeat_attr}"'
     if accel > 0:
         timing_attrs += f' accel="{accel}"'
     if decel > 0:
@@ -615,13 +680,16 @@ def _expand_slide_spec_to_groups(spec: dict) -> list[list[dict]]:
         first_trig = "auto" if c_block.get("auto") else "click"
         grp = []
         for idx, s_name in enumerate(shapes):
-            grp.append({
+            c_item = {
                 "shape": s_name,
                 "preset": preset,
                 "dur": dur,
                 "trigger": first_trig if idx == 0 else "with",
                 "delay": 0 if idx == 0 else idx * stagger,
-            })
+            }
+            if "repeat" in c_block:
+                c_item["repeat"] = c_block["repeat"]
+            grp.append(c_item)
         after_cfg = c_block.get("then_after")
         if after_cfg and after_cfg.get("shape"):
             item_after = dict(after_cfg)

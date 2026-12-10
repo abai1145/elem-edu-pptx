@@ -1,16 +1,18 @@
-"""Verification & Anti-Clutter Audit Engine v3.1 for elem-edu-pptx:
+"""Verification & Anti-Clutter Audit Engine v3.2 for elem-edu-pptx:
 1. Renders any .pptx to 1:1 authentic 1920x1080 PNGs via local Microsoft PowerPoint COM,
    or cross-platform LibreOffice + pdftoppm fallback (`--renderer auto|com|soffice`).
 2. Stacks rendered slides onto ONE 4K Contact Sheet (`contact_sheet.jpg`, 3840px wide)
    so a subagent can inspect every detail in a single image read.
 3. Supports `--audit-only` (fast OOXML check without rendering) and `--slides 1,3,5`
    (partial slide export and contact sheet composition).
-4. Anti-clutter and typography checks:
+4. Anti-clutter, typography, box-farm, and motion coverage checks:
    1) MICRO_TEXT_CLUTTER: catches tiny decorative text (< 20pt in classroom, < 13.5pt in defense).
    2) DECORATIVE_ENGLISH_TAG: catches pointless all-caps UI tags in non-English decks.
    3) UI_PROMPT_NOISE: catches on-screen click prompts that belong in speaker notes.
    4) AI_META_OR_JARGON: catches meta-phrases and template jargon unsuitable for slides.
    5) BULLET_OR_EMOJI_NOISE: catches leading bullet symbols, residual `<a:buChar>`, and emoji characters.
+   6) COVER_BOX_CLUTTER / BOX_FARM_CLUTTER: catches excessive bordered/filled small boxes on cover (>= 2) or content slides (>= 5).
+   7) OBJECT_MOTION_COVERAGE: parses `<p:timing>` per slide to report `anim=YES(types)` / `anim=NONE` and total coverage.
 5. Optional `--check-motion`: drives PowerPoint COM `CreateVideo()` at 24fps to render animations and
    slide transitions and packs a single composite `motion_filmstrip.jpg`.
 """
@@ -32,6 +34,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 from PIL import Image, ImageDraw, ImageFont
 from pptx import Presentation
+from pptx.enum.shapes import MSO_SHAPE, MSO_SHAPE_TYPE
 
 
 def _find_ffmpeg() -> str:
@@ -113,6 +116,7 @@ try {
 """
 
 A_NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+P_NS = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
 RE_ALLCAPS_TAG = re.compile(r"^[A-Z][A-Z0-9\s·/\-&\.]{3,42}$")
 RE_UI_PROMPT = re.compile(r"(点我|点击揭晓|点击查看|点击上方|点击下方|点击卡片|点击色卡|点击按钮|请点击|翻牌揭晓|点按揭晓)")
 RE_AI_META_BRAG = re.compile(r"(极简汇报范式|汇报范式|轻松写意|配套真机|课件实景|真机实景|视觉减负双实证|原生触发|某小学\s*\d|XX小学|高密度稳态页|低密度钩子)")
@@ -560,8 +564,173 @@ def _check_paragraph_bullet_and_emoji(p, bullet_emoji_offenders: list[str]):
             bullet_emoji_offenders.append(f"emoji:'{m_emoji.group(0)}'")
 
 
+_BOX_AUTO_SHAPES = {
+    MSO_SHAPE.RECTANGLE,
+    MSO_SHAPE.ROUNDED_RECTANGLE,
+    MSO_SHAPE.ROUND_1_RECTANGLE,
+    MSO_SHAPE.ROUND_2_SAME_RECTANGLE,
+    MSO_SHAPE.ROUND_2_DIAG_RECTANGLE,
+    MSO_SHAPE.SNIP_1_RECTANGLE,
+    MSO_SHAPE.SNIP_2_SAME_RECTANGLE,
+    MSO_SHAPE.SNIP_2_DIAG_RECTANGLE,
+    MSO_SHAPE.SNIP_ROUND_RECTANGLE,
+    MSO_SHAPE.FLOWCHART_PROCESS,
+    MSO_SHAPE.FLOWCHART_ALTERNATE_PROCESS,
+    MSO_SHAPE.FLOWCHART_TERMINATOR,
+}
+
+
+def _fill_elem_is_visible(fill_el) -> bool:
+    if fill_el is None:
+        return False
+    tag = fill_el.tag
+    if tag == f"{A_NS}solidFill":
+        for alpha_el in fill_el.findall(f".//{A_NS}alpha"):
+            if alpha_el.attrib.get("val") == "0":
+                return False
+        return True
+    if tag in (f"{A_NS}gradFill", f"{A_NS}pattFill", f"{A_NS}blipFill"):
+        return True
+    return False
+
+
+def _shape_has_visible_fill_or_border(sh) -> bool:
+    el = getattr(sh, "_element", None)
+    if el is None:
+        return False
+    sp_pr = getattr(el, "spPr", None)
+    if sp_pr is None:
+        sp_pr = el.find(f"{P_NS}spPr")
+    style_el = el.find(f"{P_NS}style")
+
+    has_fill = False
+    if sp_pr is not None:
+        if sp_pr.find(f"{A_NS}noFill") is None:
+            for f_tag in (f"{A_NS}solidFill", f"{A_NS}gradFill", f"{A_NS}pattFill", f"{A_NS}blipFill"):
+                f_el = sp_pr.find(f_tag)
+                if _fill_elem_is_visible(f_el):
+                    has_fill = True
+                    break
+            else:
+                if style_el is not None:
+                    fill_ref = style_el.find(f"{A_NS}fillRef")
+                    if fill_ref is not None and fill_ref.attrib.get("idx", "0") not in ("", "0"):
+                        alpha_el = fill_ref.find(f".//{A_NS}alpha")
+                        if alpha_el is None or alpha_el.attrib.get("val") != "0":
+                            has_fill = True
+
+    has_border = False
+    ln_el = sp_pr.find(f"{A_NS}ln") if sp_pr is not None else None
+    if ln_el is not None:
+        if ln_el.find(f"{A_NS}noFill") is None and ln_el.attrib.get("w") != "0":
+            for f_tag in (f"{A_NS}solidFill", f"{A_NS}gradFill", f"{A_NS}pattFill"):
+                if _fill_elem_is_visible(ln_el.find(f_tag)):
+                    has_border = True
+                    break
+            else:
+                if style_el is not None:
+                    ln_ref = style_el.find(f"{A_NS}lnRef")
+                    if ln_ref is not None and ln_ref.attrib.get("idx", "0") not in ("", "0"):
+                        has_border = True
+    elif style_el is not None:
+        ln_ref = style_el.find(f"{A_NS}lnRef")
+        if ln_ref is not None and ln_ref.attrib.get("idx", "0") not in ("", "0"):
+            if ln_ref.find(f"{A_NS}noFill") is None:
+                has_border = True
+
+    return has_fill or has_border
+
+
+def _classify_visible_box(sh, slide_w: int, slide_h: int) -> tuple[bool, bool]:
+    """Return (is_independent_box, is_cover_small_box) excluding full/half-slide backgrounds, thin lines, and tables."""
+    if getattr(sh, "has_table", False):
+        return False, False
+    st = getattr(sh, "shape_type", None)
+    if st == MSO_SHAPE_TYPE.TEXT_BOX:
+        pass
+    elif st == MSO_SHAPE_TYPE.AUTO_SHAPE:
+        ast = getattr(sh, "auto_shape_type", None)
+        if ast not in _BOX_AUTO_SHAPES:
+            return False, False
+    elif st == MSO_SHAPE_TYPE.PLACEHOLDER:
+        pass
+    else:
+        return False, False
+
+    w = getattr(sh, "width", 0) or 0
+    h = getattr(sh, "height", 0) or 0
+    left = getattr(sh, "left", 0) or 0
+    top = getattr(sh, "top", 0) or 0
+    if w <= 0 or h <= 0:
+        return False, False
+    if left >= slide_w or top >= slide_h or (left + w) <= 0 or (top + h) <= 0:
+        return False, False
+    # Exclude thin divider rules / narrow decorative bars (< 0.15 in)
+    if w < 137160 or h < 137160:
+        return False, False
+    if not _shape_has_visible_fill_or_border(sh):
+        return False, False
+
+    area_ratio = (w * h) / max(1, slide_w * slide_h)
+    is_large_bg = (
+        area_ratio >= 0.45
+        or (w >= slide_w * 0.85 and h >= slide_h * 0.48)
+        or (h >= slide_h * 0.85 and w >= slide_w * 0.48)
+    )
+    if is_large_bg:
+        return False, False
+
+    is_cover_small = (w < slide_w * 0.5) and (h < slide_h * 0.5)
+    return True, is_cover_small
+
+
+def analyze_object_motion_coverage(pptx_path: Path) -> dict[int, dict]:
+    """Check each slide's <p:timing> for object-level animation nodes inside mainSeq or interactiveSeq."""
+    motion_tags = {
+        f"{P_NS}animMotion": "motion",
+        f"{P_NS}animRot": "rot",
+        f"{P_NS}animScale": "scale",
+        f"{P_NS}animEffect": "effect",
+        f"{P_NS}set": "set",
+    }
+    coverage: dict[int, dict] = {}
+    try:
+        with zipfile.ZipFile(pptx_path, "r") as zf:
+            slide_files = sorted(
+                [n for n in zf.namelist() if re.match(r"^ppt/slides/slide\d+\.xml$", n)],
+                key=lambda s: int(re.search(r"slide(\d+)\.xml", s).group(1)),
+            )
+            for s_name in slide_files:
+                s_idx = int(re.search(r"slide(\d+)\.xml", s_name).group(1))
+                root = ET.fromstring(zf.read(s_name))
+                found_types: list[str] = []
+                timing_el = root.find(f"{P_NS}timing")
+                if timing_el is not None:
+                    for seq_el in timing_el.findall(f".//{P_NS}seq"):
+                        ctn = seq_el.find(f"{P_NS}cTn")
+                        if ctn is None:
+                            continue
+                        if ctn.attrib.get("nodeType") not in ("mainSeq", "interactiveSeq"):
+                            continue
+                        for node in seq_el.iter():
+                            t_label = motion_tags.get(node.tag)
+                            if t_label and t_label not in found_types:
+                                found_types.append(t_label)
+                has_anim = len(found_types) > 0
+                coverage[s_idx] = {
+                    "has_anim": has_anim,
+                    "anim_types": found_types,
+                    "anim_label": f"YES({','.join(found_types)})" if has_anim else "NONE",
+                }
+    except Exception:
+        return {}
+    return coverage
+
+
 def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = "general") -> list[dict]:
     prs = Presentation(str(pptx_path))
+    slide_w = int(prs.slide_width or 12192000)
+    slide_h = int(prs.slide_height or 6858000)
     min_allowed_pt = 20.0 if mode == "classroom" else 13.5
     rows = []
 
@@ -574,6 +743,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
         meta_offenders,
         bullet_emoji_offenders,
         pt_bounds,
+        box_counts,
     ):
         for sh in shapes:
             if sh.shape_type == 6 and hasattr(sh, "shapes"):  # GroupShape
@@ -586,8 +756,14 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
                     meta_offenders,
                     bullet_emoji_offenders,
                     pt_bounds,
+                    box_counts,
                 )
                 continue
+            is_box, is_cover_small = _classify_visible_box(sh, slide_w, slide_h)
+            if is_box:
+                box_counts[0] += 1
+                if is_cover_small:
+                    box_counts[1] += 1
             if sh.has_text_frame:
                 full_t = sh.text_frame.text.strip()
                 if full_t:
@@ -638,6 +814,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
         texts = []
         micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, bullet_emoji_offenders = [], [], [], [], []
         pt_bounds = [999.0, 0.0]
+        box_counts = [0, 0]
         inspect_shapes(
             slide.shapes,
             texts,
@@ -647,6 +824,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
             meta_offenders,
             bullet_emoji_offenders,
             pt_bounds,
+            box_counts,
         )
 
         joined = " ".join(texts)
@@ -662,6 +840,8 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
             "visible_chars": non_ws_chars,
             "notes_chars": sum(1 for c in notes_text if not c.isspace()),
             "shape_count": len(slide.shapes),
+            "box_count": box_counts[0],
+            "cover_small_box_count": box_counts[1],
             "min_font_pt": pt_bounds[0] if pt_bounds[0] < 900 else None,
             "max_font_pt": pt_bounds[1] if pt_bounds[1] > 0 else None,
             "micro_offenders": list(dict.fromkeys(micro_offenders)),
@@ -751,6 +931,7 @@ def main():
     audit_mode = "classroom" if args.mode == "classroom" else "defense"
     text_rows = extract_text_and_clutter_metrics(args.pptx, mode=audit_mode, subject=args.subject)
     lazy_reuse_map = detect_lazy_image_reuse(args.pptx)
+    motion_coverage_map = analyze_object_motion_coverage(args.pptx)
     target_slides = _parse_slides_arg(args.slides, len(text_rows))
 
     pngs: list[Path] = []
@@ -779,7 +960,16 @@ def main():
         s_num = t_row["slide"]
         png = png_by_slide.get(s_num)
         v_row = analyze_slide_image(png) if png else {"whitespace_pct": 0.0, "margin_intrusion_pct": 0.0, "garish_color_pct": 0.0, "bg_rgb": [255, 255, 255]}
-        merged = {**t_row, **v_row, "png": png.name if png else None, "rendered": bool(png)}
+        anim_info = motion_coverage_map.get(s_num, {"has_anim": False, "anim_types": [], "anim_label": "NONE"})
+        merged = {
+            **t_row,
+            **v_row,
+            "has_object_anim": anim_info["has_anim"],
+            "object_anim_types": anim_info["anim_types"],
+            "anim_label": anim_info["anim_label"],
+            "png": png.name if png else None,
+            "rendered": bool(png),
+        }
         flags = []
         if merged["visible_chars"] > char_limit:
             flags.append(f"TEXT_OVERLOAD({merged['visible_chars']}>{char_limit})")
@@ -797,6 +987,12 @@ def main():
             total_clutter_fails += 1
         if merged["bullet_emoji_offenders"]:
             flags.append(f"BULLET_OR_EMOJI_NOISE({','.join(merged['bullet_emoji_offenders'][:2])})")
+            total_clutter_fails += 1
+        if s_num == 1 and merged["cover_small_box_count"] >= 2:
+            flags.append(f"COVER_BOX_CLUTTER({merged['cover_small_box_count']})")
+            total_clutter_fails += 1
+        elif s_num > 1 and merged["box_count"] >= 5:
+            flags.append(f"BOX_FARM_CLUTTER({merged['box_count']})")
             total_clutter_fails += 1
         if merged["slide"] in lazy_reuse_map:
             flags.append(f"IMAGE_LAZY_REUSE({','.join(lazy_reuse_map[merged['slide']][:1])})")
@@ -833,13 +1029,17 @@ def main():
 
     elapsed = time.perf_counter() - t_start
     mode_tag = "AUDIT-ONLY" if args.audit_only else "FULL"
-    print(f"=== AUDIT v3.1 COMPLETE ({args.mode}, {mode_tag}, {elapsed:.2f}s): {args.pptx.name} ===")
+    animated_slides = sum(1 for r in report if r["has_object_anim"])
+    total_slides = len(report)
+    anim_pct = int(round(100.0 * animated_slides / total_slides)) if total_slides else 0
+    print(f"=== AUDIT v3.2 COMPLETE ({args.mode}, {mode_tag}, {elapsed:.2f}s): {args.pptx.name} ===")
     if args.audit_only:
-        print(f"Slides audited: {len(report)} | Clutter fails: {total_clutter_fails} | Report: {rep_path}")
+        print(f"Slides audited: {total_slides} | Clutter fails: {total_clutter_fails} | Report: {rep_path}")
     else:
         rendered_cnt = len(selected_pngs) if png_by_slide else 0
         atlas_info = str(grid_path) if (png_by_slide and grid_path.exists()) else "N/A"
-        print(f"Slides rendered: {rendered_cnt}/{len(report)} | Clutter fails: {total_clutter_fails} | 4K Static Atlas: {atlas_info}")
+        print(f"Slides rendered: {rendered_cnt}/{total_slides} | Clutter fails: {total_clutter_fails} | 4K Static Atlas: {atlas_info}")
+    print(f"Object-Animated Slides: {animated_slides}/{total_slides} ({anim_pct}%)")
     if filmstrip_path:
         print(f"Motion Filmstrip (24fps): {filmstrip_path}")
     for r in report:
@@ -848,7 +1048,7 @@ def main():
         sat_str = f"{r['garish_color_pct']:4.1f}%" if r["rendered"] else "  -- "
         print(f"  S{r['slide']:02d} | chars={r['visible_chars']:3d} | notes={r['notes_chars']:3d} | "
               f"ws={ws_str} | sat={sat_str} | "
-              f"pt={r['min_font_pt']}~{r['max_font_pt']} | {f_str}")
+              f"pt={r['min_font_pt']}~{r['max_font_pt']} | anim={r['anim_label']} | {f_str}")
 
 
 if __name__ == "__main__":
