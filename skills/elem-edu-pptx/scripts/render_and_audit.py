@@ -317,14 +317,22 @@ def build_motion_filmstrip(video_path: Path, out_jpg: Path, max_frames: int = 20
         for k in range(1, len(t_px)):
             mad = sum(abs(a - b) for a, b in zip(t_px[k], t_px[k - 1])) / len(t_px[k])
             diffs.append(mad)
-        # Half uniform anchors + half highest-motion transition mid-frames (non-maximum suppressed by >= 2 frames)
+        # Windowed motion-aware + uniform sampling: guarantee EVERY transition window across the timeline gets its peak mid-motion frame captured!
         n_uni = max_frames // 2
         chosen = {round(i * (len(raw) - 1) / max(1, n_uni - 1)) for i in range(n_uni)}
-        ranked_motion = sorted(range(1, len(raw) - 1), key=lambda k: diffs[k], reverse=True)
-        for idx_m in ranked_motion:
+        n_buckets = max(4, max_frames - len(chosen))
+        bucket_w = max(1, (len(raw) - 2) / n_buckets)
+        for b_i in range(n_buckets):
+            lo = max(1, int(round(b_i * bucket_w)))
+            hi = min(len(raw) - 1, int(round((b_i + 1) * bucket_w)))
+            cands = [k for k in range(lo, hi) if all(abs(k - c) >= 1 for c in chosen)]
+            if cands:
+                best_k = max(cands, key=lambda k: diffs[k])
+                if diffs[best_k] >= 0.35:
+                    chosen.add(best_k)
+        # Fill any remaining slots with global top motion peaks
+        for idx_m in sorted(range(1, len(raw) - 1), key=lambda k: diffs[k], reverse=True):
             if len(chosen) >= max_frames:
-                break
-            if diffs[idx_m] < 0.8:
                 break
             if all(abs(idx_m - c) >= 2 for c in chosen):
                 chosen.add(idx_m)

@@ -36,6 +36,18 @@ foreach ($Item in @("plugin.json", "README.md", "hooks.json", "assets", "hooks",
   }
 }
 
+# Bundle distilled Human-DNA PPTX Capsules & Catalog directly inside the installed plugin for any-directory instant cloning!
+$CapSrc = Join-Path $RepoRoot "06_human_template_bank\capsules"
+if (Test-Path $CapSrc) {
+  Copy-Item -Path $CapSrc -Destination (Join-Path $PluginDst "capsules") -Recurse -Force
+}
+foreach ($BankDoc in @("CATALOG.md", "CAPSULE_INDEX.json", "HUMAN_DESIGN_DECONSTRUCTION.md")) {
+  $DocSrc = Join-Path $RepoRoot "06_human_template_bank\$BankDoc"
+  if (Test-Path $DocSrc) {
+    Copy-Item -Path $DocSrc -Destination (Join-Path $PluginDst $BankDoc) -Force
+  }
+}
+
 # Bind dynamic workspace pointers inside plugin & bundled skills (zero hardcoded username paths!)
 Set-Content -Path (Join-Path $PluginDst ".workspace_path") -Value $RepoRoot -Encoding UTF8 -NoNewline
 foreach ($SkillName in @("elem-edu-pptx", "video-deep-learner")) {
@@ -67,4 +79,4 @@ foreach ($Root in $OtherRoots) {
   }
 }
 
-Write-Host "`nAll set! Plugin 'elem-edu-pptx' v6.0 (Prompt Injection + 108-Source Vault + Next-Gen Visuals) is active." -ForegroundColor Yellow
+Write-Host "`nAll set! Plugin 'elem-edu-pptx' v8.0 (Human-DNA Capsule Arsenal + Smart Surgeon + 108-Source Vault) is active." -ForegroundColor Yellow

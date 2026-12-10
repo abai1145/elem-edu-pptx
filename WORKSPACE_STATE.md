@@ -1,4 +1,6 @@
-# 小学教育与高审美双轨 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v7.0 人类顶级母版基因手术与反预制菜定版)
+# 小学教育与高审美双轨 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v8.0 十九大人类净版胶囊、震撼镜头库与渐进浮现定版)
+
+> **置顶防失忆必读**：每逢上下文压缩或新对话接棒，先读 [`MASTER_ROADMAP.md`](./MASTER_ROADMAP.md) + `skills/elem-edu-pptx/SKILL.md`（仅 35 行高密度决策树），按需渐进加载 `PILLAR1_IMAGE_STAGING.md` / `PILLAR2_AWE_MOTION.md` / `PILLAR3_COPY_TYPOGRAPHY.md` 与 [`06_human_template_bank/CATALOG.md`](./06_human_template_bank/CATALOG.md)！
 
 > **工作区定位**：跨平台公开云端插件仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
 > **核心战略（主支线分明 × 双赛道分治）**：
@@ -42,9 +44,10 @@
    - `RESOURCE_ATLAS.md`：本机实测零死链的 **108 个全品类国内外资源与创意成品 `.pptx` 站点地图**。
    - `textures/`（6 套底材）、`edu_vectors/`（7 套标准格线与印章）、`fonts/`（按需自动拉取缓存 5 款开源高颜值展示字体，`.gitignore` 免入库）、`icons/`（按需矢量缓存）。
 
-5. **`04_style_archetypes/`、`05_showcase_decks/` & `06_human_template_bank/` —— 十大流派基准、人类母版基因库与旗舰代表作**
-   - `06_human_template_bank/`：**7 套风格迥异人类设计师原生 `.pptx` 成品基因拆解库**（`MANIFEST.json`、`DNA_REPORT.json`、`HUMAN_DESIGN_DECONSTRUCTION.md` 五大 OOXML 暗礁手术铁律，配合 `skills/elem-edu-pptx/scripts/pptx_dna_harvester.py`）。
-   - `05_showcase_decks/Tom_Sawyer_Human_DNA_10P/`：**[v7.0 人类原生母版基因手术旗舰]** 五年制小教大三《儿童文学》课堂展示《汤姆·索亚历险记》10 页（融合 1876 复古新闻纸母版 + 胡桃木桌拍立得波点胶带手账 + 1,140 条暗场贝塞尔岩洞电影幕，配同源物理拍立得旋转推镜与琥珀金取景框双硬件 `Morph`，`10/10 CLEAN`，`4.7 MB`）。
+5. **`04_style_archetypes/`、`05_showcase_decks/` & `06_human_template_bank/` —— 十大流派基准、十九大人类净版母版胶囊库与旗舰代表作**
+   - `06_human_template_bank/`：**19 套多源优胜（SlidesCarnival / SlidesMania / Showeet / GitHub）并经 3 路 4K 挑刺官铁面淘汰水货后保留的 S/A 级人类净版 `.pptx` 胶囊军火库**（`capsules/*.pptx` 共 `445 页`、`9,200+` 条贝塞尔矢量，总大小仅 `~19 MB` 直接随 Git 与全局插件内置分发！配 `CATALOG.md`、`CAPSULE_INDEX.json`、`distill_clean_capsules.py` 与 `human_deck_surgeon.py`）。
+   - `05_showcase_decks/Awe_Visual_And_Motion_Reel_6P/`：**[v8.0 高阶图片表现 × 震撼 60fps 连续 `Morph` 镜头实证集]** 演示笔画内切核锁定的巨字画窗穿行、连续像素防白丝五切片归拢 + 32-bit 古典拱门微距窗、32-bit 余弦聚光灯透镜精确游走（`6/6 CLEAN`）。
+   - `05_showcase_decks/Tom_Sawyer_Human_DNA_10P/`：**[人类原生母版换血旗舰]** 五年制小教大三《儿童文学》《汤姆·索亚历险记》10 页（`10/10 CLEAN`，`4.7 MB`）。
    - `04_style_archetypes/`：`Archetype_A` 至 `Archetype_J` 十大流派 60 页全 `CLEAN` 基准（详见 `BENCHMARK_CATALOG.md`）。
    - `05_showcase_decks/Uni_Pedagogy_Minimal_Repro_4P/`：**[轨道 B · 极简素底主线 & 快速复现旗舰]** 五年制小教大三硬骨头 4 大母版（全出血无框双栏+零竖线三线表、`4+8` 圆环数据阵、匿名说课五环双轨师生泳道图、大创开题 `1pt` 虚线容器技术路线图，`4/4 CLEAN`）。
    - `05_showcase_decks/Labor_Class_Meeting_12P/`：**[轨道 A · 小学班会 & 特殊高颜值字体/安卓莫奈支线旗舰]** 四年级劳动班会《双手种出的光》12 页全栈课件（8 幅不重样实景/名画、马善政书法单字错落+印章、真 5 条独立百叶跨页 `Morph` 合拢、瑞士细丝十字四象限、高对比撕纸刮刮卡，`12/12 CLEAN`）。

@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 高审美与小学教育双轨原生 PPT 创作插件、人类顶级母版基因手术台与 108 站资源金库 (v7.0)
+# `elem-edu-pptx` — 19 大人类净版母版胶囊军火库、60fps 震撼连续 `Morph` 镜头引擎与渐进式浮现插件 (v8.0)
 
-> **标准 Antigravity 插件 (`plugin.json` + 智能提示词注入 `hooks.json` + 常驻美学规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 双核心技能) · 100% 原生可编辑 `.pptx`**
-> **反预制菜世界观定制 × 主支线分明 × 双赛道分治**：内置 **`06_human_template_bank/` 7 套风格迥异人类设计师原生 `.pptx` 成品基因拆解库与 `pptx_dna_harvester.py` 手术引擎** + **`blueprint_extractor.py` 0.2s 视觉逆向快速复现引擎**；常规教研学术守**「极简素底主线」**，人文与主题课堂展出版物/画报级独特审美锋芒；锁定**少字好中文**与**同源硬件级连续 `Morph` 电影镜头语言**！
+> **标准 Antigravity 插件 (`plugin.json` + 意图感知渐进式浮现 `hooks.json` + 常驻规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 内置 19 套净版母版胶囊 `capsules/*.pptx`) · 100% 原生可编辑 `.pptx`**
+> **三大灵魂支柱优先级**：**① 图片内容与 8 大非方框空间表现形式** ＞ **② 震撼级 60fps 硬件连续 `Morph` 镜头表现形式** ＞ **③ 凝练好中文与画面留白共生**；内置 **意图触发式渐进按需浮现（Progressive Disclosure）提示词引擎**——哪里需要，对应的高密度微胶囊才在当前轮精准浮现，永不把几万字规则一股脑倾倒给新生 AI！
 
 ---
 
@@ -71,13 +71,15 @@ elem-edu-pptx/
 ├── 02_engine_and_tools/                   # 本地金库构建器 build_asset_vault.js + 指向 skills/ 真源的轻量兼容转发壳
 ├── 03_asset_vault/                        # 108 站零死链全品类资源图谱 RESOURCE_ATLAS.md + 本地底材/格线/按需开源字体缓存
 ├── 04_style_archetypes/                   # 十大流派 60 页全 CLEAN 真机基准（BENCHMARK_CATALOG.md + Archetype_A..J）
-├── 05_showcase_decks/                     # 【双赛道实战代表作】
-│   ├── Tom_Sawyer_Human_DNA_10P/          # ⭐ [v7.0 人类原生母版基因手术旗舰] 五年制小教大三《儿童文学》<汤姆·索亚历险记> 10P (融合复古新闻画报+胡桃木拍立得手账+1140线暗场岩洞三幕与双硬件Morph, 10/10 CLEAN)
+├── 05_showcase_decks/                     # 【双赛道与震撼镜头实战代表作】
+│   ├── Awe_Visual_And_Motion_Reel_6P/     # ⭐ [v8.0 图片表现 × 震撼镜头实证集] 巨字画窗穿行 + 五切片丝滑归拢 + 拱门微距窗 + 32-bit余弦聚光灯游走 (6/6 CLEAN)
+│   ├── Tom_Sawyer_Human_DNA_10P/          # ⭐ [人类原生母版换血旗舰] 五年制小教大三《儿童文学》<汤姆·索亚历险记> 10P (复古画报+胡桃木拍立得+暗场岩洞三幕与双Morph, 10/10 CLEAN)
 │   ├── Uni_Pedagogy_Minimal_Repro_4P/     # ⭐ [轨道 B 极简主线 & 快速复现标杆] 小教大三见习三线表/问卷圆环/匿名说课泳道/开题路线图 (4/4 CLEAN)
 │   ├── Labor_Class_Meeting_12P/           # ⭐ [轨道 A 小学班会 & 高颜值字体标杆] 四年级《双手种出的光》12 页全栈互动班会 (12/12 CLEAN)
 │   └── Monet_Light_And_Writing_12P/       # [早期审美演进反面对照样本] 保留供第七卷病理切片对照参考
-├── 06_human_template_bank/                # 【人类顶尖设计师原生 PPTX 基因拆解库】7 大迥异流派 MANIFEST / DNA_REPORT / 五大 OOXML 手术排雷铁律
-├── setup.ps1 / setup.sh                   # 跨平台一键初始化与插件自动安装脚本
+├── 06_human_template_bank/                # 【19 套多源优胜人类原生 PPTX 净版胶囊军火库】含 capsules/*.pptx (随 Git 离线秒用) / CATALOG.md / CAPSULE_INDEX.json
+├── MASTER_ROADMAP.md                      # 【置顶防失忆战略锚点】三大支柱优先级、L0-L2 渐进浮现架构与长线状态机
+├── setup.ps1 / setup.sh                   # 跨平台一键初始化与插件（含内置 19 套 capsules）自动安装脚本
 ├── USER_HABITS_AND_SANDBOX.md             # 创作者个人哲学与战前沙盘独立侧挂本
 └── WORKSPACE_STATE.md                     # AI 代理 5 秒无缝接棒总账本
 ```

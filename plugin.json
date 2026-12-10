@@ -1,13 +1,13 @@
 {
   "name": "elem-edu-pptx",
   "displayName": "Elem-Edu & Studio PPTX Craft",
-  "version": "7.0.0",
-  "description": "高审美与小学教育双轨原生 PPT 创作插件 v7.0：新增 7 套风格迥异人类顶级原生 PPTX 母版基因库与 DNA 手术解剖引擎（pptx_dna_harvester.py）、极简素底主线与跨流派世界观定制、海报级少字好中文、同源硬件级连续 Morph 运镜及 4K 单图毒舌挑刺质检。",
+  "version": "8.0.0",
+  "description": "高审美与小学教育原生 PPT 创作插件 v8.0：内置 19 套多源优胜净版人类母版胶囊（capsules/*.pptx）与跨画布换血手术引擎（human_deck_surgeon.py）、8 大非方框高阶图片表现与 5 大 60fps 震撼级连续 Morph 镜头代码库（visual_and_motion_arsenal.py）、意图触发式渐进按需浮现提示词钩子及 4K 单图毒舌挑刺质检。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "从 06_human_template_bank 人类顶级成品母版基因库挑选契合世界观的版式，做一份大学课堂展示 PPT（拒绝预制菜套娃与营销号冒号标题）",
-    "用极简素底学术主线，做一份小教大三专业课汇报或课题开题答辩 PPT（含原生研究技术路线图与三线表）",
-    "做一份小学公开课互动课件或主题班会 PPT，文案自然紧扣课眼，配单一连续 Morph 镜头与 4K 单图挑刺质检"
+    "从内置的 19 套人类净版母版胶囊按课题世界观选型，做一份视觉与连续 Morph 运镜俱佳的大学专业课展示 PPT",
+    "用巨字画窗 14x 穿行开场 + 五切片合拢或聚光灯游走镜头，做一份小学古诗/美育或绘本公开课课件",
+    "用瑞士极简学术母版与原生矢量逻辑图库，做一份小教大三竞赛说课或开题答辩 PPT"
   ],
   "author": {
     "name": "abai1145",

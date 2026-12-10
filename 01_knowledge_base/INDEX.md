@@ -8,12 +8,15 @@
 
 | 层级 | 所在目录 | 总量规模 | 目标读者与触发时机 |
 | :--- | :--- | :--- | :--- |
-| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` + 7 张速查卡共 `< 54 KB` | **日常生成、修改、快速逆向复现或审核 PPT 时必读**。AI 主对话先读 `SKILL.md`，按赛道挑 `WORKFLOW_AND_INSERTION_MATRIX.md` 或 `RAPID_REPRODUCTION_AND_UNI_GUIDE.md` 等 1–2 张卡片，上下文极度精炼、零视觉污染。 |
-| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 八大专题卷共 `~285 KB` | **研习极简主线与双赛道分治、优秀 PPT 逆向快速复现、五年制小教高校硬骨头 6 大逻辑图、莫奈/外光可选支线、去 AI 味人话、封面章节大字或底层 OOXML XSD 规范时按卷查阅**。 |
+| **第一级：极速实战路由层** | [`../skills/elem-edu-pptx/`](../skills/elem-edu-pptx/) | `SKILL.md` + 8 张速查卡共 `< 60 KB` | **日常生成、修改、人类母版换血、快速逆向复现或审核 PPT 时必读**。AI 主对话先读 `SKILL.md` 与 `../06_human_template_bank/CATALOG.md`，按需挑 `HUMAN_CAPSULE_SURGERY_GUIDE.md` 等 1–2 张卡片，上下文精炼、零视觉污染。 |
+| **第二级：深度教研与工程溯源百科层** | `01_knowledge_base/`（本目录） | 九大专题卷共 `~295 KB` | **研习人类顶级原生 `.pptx` 净版母版胶囊工程与五大 OOXML 排雷铁律、极简主线与双赛道分治、优秀 PPT 逆向快速复现、五年制小教高校硬骨头 6 大逻辑图、莫奈可选支线或底层 OOXML 规范时按卷查阅**。 |
 
 ---
 
-## 二、八大专题百科卷导览
+## 二、九大专题百科卷导览
+
+### 🏆 [第九卷（Human-DNA-First 范式革命卷）：人类顶级原生 `.pptx` 母版基因胶囊工程与 OOXML 换血手术全书](./09_HUMAN_PPTX_CAPSULES_AND_OOXML_SURGERY.md)
+- **核心解决**：从“靠文字规则徒手画矩形框”彻底转向**「站在人类顶尖设计师肩膀上做原生母版换血手术」**——实证剖析外网原始 `.pptx` 的五大底层暗礁（边缘转曲 `FREEFORM` 水印、照片框 `flipH="1"` 镜像反字、跨母版合并主题串色、生僻字体回退与异源图片 `Morph` 失效）；详解 `distill_clean_capsules.py` 如何保留 100% 纸纹底材、半透明拍立得框/和纸胶带 PNG 与上千条 `<a:custGeom>` 贝塞尔曲线并将单套体积从 `26 MB` 脱脂至 `200–700 KB` 随 Git 离线秒用；以及 `human_deck_surgeon.py` 预烘焙色彩隔离合并、8 大出版物滤镜与同源 OPC `ImagePart` 硬件级 `Morph` 引擎。
 
 ### 👑 [第八卷（总纲校准与硬骨头双轨卷）：主支线体系反思、极简素底正统、五年制小教（大三～大五）学术说课硬骨头与优秀 PPT 快速逆向复现全书](./08_DUAL_TRACK_REFLECTION_AND_RAPID_REPRODUCTION.md)
 - **核心解决**：**主支线拨乱反正**——确立 **85%–90% 场景默认走「极简素底主线」**（纯白 `#FFFFFF` / 微冷灰 `#F8FAFC` + 单一克制主色 + 强字号级差 + `0.5pt` 细丝与逻辑图解），将莫奈/外光/矿物取色明确归位为**可选特色支线**；新增精读海内外 **6 节** 高口碑纯人声大课（One Skill PPT 网格逆向课、清华答辩、科研原生模型图、说课竞赛指南、极简白底爆改）；建构**五年制小教大三～大五 4 大硬骨头场景**（专业课深度汇报、教育见习实证调研、匿名说课竞赛、大创与毕业开题答辩）及 **6 大高频教育学术原生逻辑图 + 4 套极简素底母版 `13.333"×7.500"` 精确坐标表**；结合 `blueprint_extractor.py` 打通 **3 分钟计算机视觉逆向测算与同神韵快速复现闭环**。
@@ -43,7 +46,8 @@
 
 ## 三、配套资产地图交叉索引
 
+- **人类顶级设计师原生 `.pptx` 净版母版胶囊军火库**：[`../06_human_template_bank/CATALOG.md`](../06_human_template_bank/CATALOG.md)
 - **外部 108 站全品类零死链“资源与创意 PPT 大户”地图**：[`../03_asset_vault/RESOURCE_ATLAS.md`](../03_asset_vault/RESOURCE_ATLAS.md)
 - **十大殿堂流派 60 页真机标杆与代码复用地图**：[`../04_style_archetypes/BENCHMARK_CATALOG.md`](../04_style_archetypes/BENCHMARK_CATALOG.md)
 - **创作者个人创作哲学与战前沙盘侧挂档（不走极端 · 主观能动性优先）**：[`../USER_HABITS_AND_SANDBOX.md`](../USER_HABITS_AND_SANDBOX.md)
-- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`、`blueprint_extractor.py`、`ppt_to_video.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)
+- **核心自动化代码唯一真源**：[`../skills/elem-edu-pptx/scripts/`](../skills/elem-edu-pptx/scripts/)（`human_deck_surgeon.py`、`distill_clean_capsules.py`、`pptx_dna_harvester.py`、`ppt_motion_kit.py`、`vault_helper.js`、`render_and_audit.py`、`blueprint_extractor.py`、`ppt_to_video.py`）与 [`../skills/video-deep-learner/scripts/watch_video.py`](../skills/video-deep-learner/scripts/watch_video.py)

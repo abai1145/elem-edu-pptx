@@ -1,72 +1,8 @@
 {
   "collection_name": "06_human_template_bank",
-  "description": "全球顶尖人类设计师原生 .pptx 成品源文件库（多流派风格样本，全部通过 python-pptx 解析验证）",
-  "total_files": 7,
+  "description": "18套多源优胜人类顶尖设计师原生 .pptx 母版基因库（覆盖 SlidesCarnival / SlidesMania / Showeet / GitHub 开源精品，已按 4K 挑刺评审淘汰低质量模板并完成东方侘寂水墨母版替补）",
+  "total_files": 19,
   "templates": [
-    {
-      "filename": "bauhaus_geometric.pptx",
-      "relative_path": "raw_pptx/bauhaus_geometric.pptx",
-      "file_size_bytes": 1779302,
-      "file_size_kb": 1737.6,
-      "title": "Morris Bauhaus Presentation Template",
-      "source_page": "https://slidesmania.com/morris-bauhaus-free-presentation-template/",
-      "download_url": "https://docs.google.com/presentation/d/1DR09jfny0ZAR5Nde7kPJiSKASMB1LQF_WyqRebmRkoU/export/pptx",
-      "style_genre": "包豪斯几何撞色 / 现代主义创意海报风",
-      "visual_highlights": [
-        "包豪斯原色撞色(红/黄/蓝/黑)与极简圆弧方格构成",
-        "518个自定义矢量图形与338个标准几何形精准嵌套",
-        "20套包豪斯网格母版布局，结构模块化极强",
-        "极具张力的创意海报构图与无框色块分割"
-      ],
-      "slide_count": 24,
-      "dimensions_in": {
-        "width": 13.333,
-        "height": 7.5,
-        "aspect_ratio": "1.78:1"
-      },
-      "slide_masters": 1,
-      "slide_layouts": 20,
-      "structure_metrics": {
-        "custGeom_count": 518,
-        "group_shape_count": 65,
-        "picture_count": 14,
-        "picture_placeholder_count": 0,
-        "shape_type_breakdown": {
-          "PLACEHOLDER": 166,
-          "PICTURE": 14,
-          "AUTO_SHAPE": 338,
-          "GROUP": 65,
-          "FREEFORM": 460,
-          "TEXT_BOX": 22,
-          "LINE": 1
-        }
-      },
-      "top_fonts": [
-        "Barlow Condensed",
-        "Poppins",
-        "Nova Square",
-        "Homemade Apple",
-        "Aldrich"
-      ],
-      "top_srgb_colors": [
-        "#000000",
-        "#FFFFFF",
-        "#3F3F3F",
-        "#262626",
-        "#171717",
-        "#FFCB25",
-        "#BFBFBF",
-        "#707887"
-      ],
-      "sample_texts_first3_slides": [
-        "HERE GOES YOUR PRESENTATION TITLE",
-        "And here your subtitle.",
-        "Hello! I’m...",
-        "Here is where you introduce yourself. | You can add your name, title and a littl",
-        "Here is where you add your talking points.",
-        "We will talk about this first. | We will talk about this second. | We will talk "
-      ]
-    },
     {
       "filename": "cinema_dark_hendrix.pptx",
       "relative_path": "raw_pptx/cinema_dark_hendrix.pptx",
@@ -75,7 +11,7 @@
       "title": "Hendrix Modern Dark Presentation Template",
       "source_page": "https://slidesmania.com/hendrix-free-presentation-template/",
       "download_url": "https://docs.google.com/presentation/d/1Ln-Y6ff2_iYF6exAHuEYujtedSyXKgNoTEmY2Cv2gJE/export/pptx",
-      "style_genre": "暗场故事叙事 / 现代电影感渐变暗调风",
+      "style_genre": "1061线暗场贝塞尔等高线 / 电影宽银幕叙事风",
       "visual_highlights": [
         "深邃暗黑舞台背景与高饱和霓虹/渐变焦点光斑",
         "极丰富的矢量曲线与有机流体装饰(1140个custGeom)",
@@ -128,61 +64,14 @@
         "Hello! I’m...",
         "Here is where you introduce yourself. | You can add your name, title and a littl",
         "Table of contents"
-      ]
-    },
-    {
-      "filename": "cinema_hepburn.pptx",
-      "relative_path": "raw_pptx/cinema_hepburn.pptx",
-      "file_size_bytes": 143924,
-      "file_size_kb": 140.6,
-      "title": "Hepburn Classic Cinema Presentation Template",
-      "source_page": "https://slidesmania.com/hepburn-free-template-powerpoint-google-slides/",
-      "download_url": "https://drive.google.com/uc?export=download&id=1tAC52UlgCbxPHaboxZATt1PvRAySxrGu",
-      "style_genre": "经典电影分镜 / 复古胶片影院叙事风",
-      "visual_highlights": [
-        "模拟胶片齿孔、电影幕布与银幕分镜框构图",
-        "35个精细组合图形(GroupShape)与450个基础几何块拼合",
-        "原生PowerPoint格式直出，10页精炼电影叙事流程",
-        "暗红/黑金/胶片灰经典影院色彩系统"
       ],
-      "slide_count": 10,
-      "dimensions_in": {
-        "width": 13.333,
-        "height": 7.5,
-        "aspect_ratio": "1.78:1"
-      },
-      "slide_masters": 1,
-      "slide_layouts": 7,
-      "structure_metrics": {
-        "custGeom_count": 0,
-        "group_shape_count": 35,
-        "picture_count": 4,
-        "picture_placeholder_count": 0,
-        "shape_type_breakdown": {
-          "GROUP": 35,
-          "AUTO_SHAPE": 450,
-          "TEXT_BOX": 17,
-          "PICTURE": 4
-        }
-      },
-      "top_fonts": [
-        "Limelight",
-        "Raleway Medium",
-        "Raleway",
-        "Aharoni"
+      "best_for_scenarios": [
+        "小说高潮冲突幕",
+        "戏剧与影视鉴赏",
+        "高张力故事开场",
+        "暗夜思辨演讲"
       ],
-      "top_srgb_colors": [
-        "#F4DA98",
-        "#C30E0D",
-        "#FFFF00",
-        "#FF0000",
-        "#980A0A"
-      ],
-      "sample_texts_first3_slides": [
-        "SlidesMania | PRESENTS",
-        "YOUR TITLE",
-        "YOU CAN EMBED VIDEOS FROM YOUTUBE HERE OR EVEN VIDEOS PREVIOUSLY UPLOADED TO YOU"
-      ]
+      "source_site": "SlidesMania"
     },
     {
       "filename": "collage_magazine.pptx",
@@ -192,7 +81,7 @@
       "title": "Mixed Media Magazine Cutout Presentation Template",
       "source_page": "https://slidesmania.com/mixed-media-magazine-cutout-presentation/",
       "download_url": "https://docs.google.com/presentation/d/1mH3siUyt7B4E5OfcvZjK_mINqWF9Ja0apPhciaB7s04/export/pptx",
-      "style_genre": "混合媒介拼贴 / 大胆撞色杂志剪报手工风",
+      "style_genre": "拍立得阴影相框 + 和纸胶带手工剪报风",
       "visual_highlights": [
         "撕纸纹理、打字机剪报字母与Zine独立刊物拼贴感",
         "43张高质感纹理/实物素材图与457个不规则剪裁路径",
@@ -246,137 +135,507 @@
         "P",
         "r",
         "O"
+      ],
+      "best_for_scenarios": [
+        "儿童文学人物志",
+        "小学成长相册班会",
+        "校园实践记录",
+        "创意作品集"
+      ],
+      "source_site": "SlidesMania"
+    },
+    {
+      "filename": "elem_boardgame_quest.pptx",
+      "relative_path": "raw_pptx/elem_boardgame_quest.pptx",
+      "title": "Frogtastic! Digital Board Game Template",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/frogtastic-free-digital-board-game/",
+      "download_url": "https://docs.google.com/presentation/d/1ImO_mkwdl5T1i9QGMZniIGIfDXaD-mb-mDQetj0EpIA/export/pptx",
+      "style_genre": "趣味桌面棋盘闯关 / 冒险地图任务卡风",
+      "best_for_scenarios": [
+        "小学全科单元复习闯关竞赛课（语文/数学/英语通用）",
+        "课堂小组积分PK与趣味抢答游戏活动",
+        "开学破冰与期末游园闯关展示"
+      ],
+      "slide_count": 43,
+      "shape_count": 243,
+      "top_shape_count": 219,
+      "custGeom_count": 51,
+      "custGeom_all_layers": 664,
+      "png_count": 6,
+      "file_size_kb": 575.5,
+      "visual_highlights": [
+        "首页即为完整S型池塘荷叶1–20关闯关路线棋盘，并配4枚独立青蛙玩家棋子可供课堂实时移动",
+        "20套双向超链接互动任务卡（第1–20关木牌路标 + 可点击小青蛙返回主棋盘 + 点击揭晓答案触发按钮）",
+        "全包内置664个精细矢量路径（custGeom），池塘水波、荷叶草丛、木质路标均为纯正可编辑矢量",
+        "43页超完整游戏流程结构，天然适配课堂互动问答与分组闯关"
       ]
     },
     {
-      "filename": "interactive_notebook.pptx",
-      "relative_path": "raw_pptx/interactive_notebook.pptx",
-      "file_size_bytes": 181414,
-      "file_size_kb": 177.2,
-      "title": "Digital Notebook (Editable Colors) Presentation Template",
-      "source_page": "https://slidesmania.com/free-digital-notebook-editable-colors/",
-      "download_url": "https://docs.google.com/presentation/d/1xfKplrjQJQpzPQXwRPfD6nt0HdVK_OutCxWUIJePqBg/export/pptx",
-      "style_genre": "清爽教育 / 可交互标签手账笔记本风",
-      "visual_highlights": [
-        "拟物活页笔记本结构，右侧带可点击跳转索引标签(Tabs)",
-        "活页环装订细节与清爽网格/横线笔记本内页",
-        "15个高度结构化母版布局与176个功能文本区域",
-        "支持主题色一键换肤，适合教学大纲与互动学习手册"
+      "filename": "elem_botanical_science.pptx",
+      "relative_path": "raw_pptx/elem_botanical_science.pptx",
+      "title": "Watercolor Botanical Garden Field Trip Presentation",
+      "source_site": "SlidesCarnival",
+      "source_page": "https://www.slidescarnival.com/template/botanical-garden-fieldtrip/38783",
+      "download_url": "https://www.slidescarnival.com/download/sc00568/botanical-garden-fieldtrip/pptx",
+      "style_genre": "自然科学博物手记 / 水彩植物生态田野探索风",
+      "best_for_scenarios": [
+        "小学科学植物生长与生态观察探究课",
+        "劳动实践种植日记与校园自然研学汇报",
+        "春游田野探索与环保主题班会"
       ],
-      "slide_count": 20,
+      "slide_count": 15,
+      "shape_count": 252,
+      "top_shape_count": 242,
+      "custGeom_count": 156,
+      "custGeom_all_layers": 156,
+      "png_count": 9,
+      "file_size_kb": 23239.4,
+      "visual_highlights": [
+        "70%清透留白纸底搭配四周环绕的水彩蕨类、多肉与野花边框，还原自然博物手记质感",
+        "内置156个自定义矢量图形（custGeom）与多形状圆形/矩形植物田野照片遮罩框架",
+        "尾页附带整页独立可拆植物图鉴矢量素材库（30+片叶/花朵/仙人掌/昆虫手绘图标）",
+        "清雅薄荷绿、苔藓绿与浅米底配色，兼具科普条理性与自然艺术气息"
+      ]
+    },
+    {
+      "filename": "elem_chalk_classroom.pptx",
+      "relative_path": "raw_pptx/elem_chalk_classroom.pptx",
+      "title": "Doodles Chalkboard Presentation Template",
+      "source_site": "Showeet",
+      "source_page": "https://www.showeet.com/20/04/2020/templates/doodles-template-powerpoint-google-slides/",
+      "download_url": "https://www.showeet.com/download/doodles/",
+      "style_genre": "清透黑板粉笔手绘 / 涂鸦板书课堂风",
+      "best_for_scenarios": [
+        "小学数学思维导图与公式推导新授课",
+        "小学英语情景词汇与趣味板书课",
+        "科学实验猜想记录与课堂头脑风暴"
+      ],
+      "slide_count": 27,
+      "shape_count": 591,
+      "top_shape_count": 321,
+      "custGeom_count": 356,
+      "custGeom_all_layers": 864,
+      "png_count": 0,
+      "file_size_kb": 2324.9,
+      "visual_highlights": [
+        "深海蓝板岩黑板肌理底色搭配全手绘白色与彩粉笔矢量涂鸦（地球仪、烧杯、灯泡、E=mc²、1+1=2、尺规等）",
+        "全套零死图纯矢量构建：包含356个幻灯片层custGeom（全包864个）与591个递归图形，所有板书元素与彩色便利贴均可自由改色",
+        "27页不重复教学版式：手绘云朵气泡、折角便利贴、撕纸胶带框、4步手绘时间轴、活页夹与彩色气球卡片",
+        "极佳的中文字体高对比适配性，暗底亮色板书在教室投影大屏上清晰醒目"
+      ]
+    },
+    {
+      "filename": "elem_math_manipulatives.pptx",
+      "relative_path": "raw_pptx/elem_math_manipulatives.pptx",
+      "title": "Geometrical Shapes and Volume",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/geometrical-shapes-and-volume-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/16aZQXqwIPNaThizUPQQZuMYM_o5d4VhWldrPtfjG1FI/export/pptx",
+      "style_genre": "小学数学几何积木与可视化教具互动风",
+      "best_for_scenarios": [
+        "小学数学公开课",
+        "图形与几何探究",
+        "趣味数学思维课",
+        "低中段算理演示"
+      ],
+      "slide_count": 21,
+      "custGeom_count": 2032,
+      "visual_highlights": "16:9 宽屏原生矢量课件（共 21 页、16 个母版版式），正片含 2032 个自定义矢量路径（custGeom，含母版共 3220 个）及 304 个标准几何图形（prstGeom）。采用手账纸感底纹配明快清透的荧光彩铅/教具色系，内含可拆解几何立体/平面教具、直尺/圆规等学习工具矢量构件、01/02 分区卡片、时间轴、课堂公告板、结业证书及整页（第20页）99枚可编辑数学/课堂矢量图标库。"
+    },
+    {
+      "filename": "elem_papercut_origami.pptx",
+      "relative_path": "raw_pptx/elem_papercut_origami.pptx",
+      "title": "Volumnia - Colorful Cut-Paper Art Presentation Template",
+      "source_site": "SlidesCarnival",
+      "source_page": "https://www.slidescarnival.com/template/volumnia-free-presentation-template/10290",
+      "download_url": "https://www.slidescarnival.com/download/sc00145/volumnia-free-presentation-template/pptx",
+      "style_genre": "立体多层剪纸折纸与手工艺术美育风",
+      "best_for_scenarios": [
+        "小学美术与手工课",
+        "音乐与律动美育",
+        "传统节气与非遗班会",
+        "低段童话公开课"
+      ],
+      "slide_count": 39,
+      "custGeom_count": 1416,
+      "visual_highlights": "全套 39 页原生立体剪纸拼贴构图，含 1416 处自定义矢量剪纸路径（custGeom）与 276 处多层叠影（outerShdw），涵盖波浪剪纸层叠、彩纸折角几何块、手工镂空画窗、多色卡片与成套手绘图标，可直接拆解复用于小学美育与手工课件。"
+    },
+    {
+      "filename": "elem_pastel_scrapbook.pptx",
+      "relative_path": "raw_pptx/elem_pastel_scrapbook.pptx",
+      "title": "Book Review Scrapbook Presentation",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/book-review-scrapbook-free-template/",
+      "download_url": "https://docs.google.com/presentation/d/1Yd_xRzKJ5S4FWgRxrLOjmolLNZ9jb6SCah8dqM5VQy4/export/pptx",
+      "style_genre": "温暖手账便签夹子 / 胶带贴纸成长相册风",
+      "best_for_scenarios": [
+        "小学读书分享会与好书推荐阅读汇报",
+        "学生成长档案记录与学期回顾主题班会",
+        "温馨感恩主题活动与班级相册展示"
+      ],
+      "slide_count": 26,
+      "shape_count": 715,
+      "top_shape_count": 273,
+      "custGeom_count": 457,
+      "custGeom_all_layers": 1507,
+      "png_count": 7,
+      "file_size_kb": 11005.2,
+      "visual_highlights": [
+        "物理级手工桌面叠层质感：包含金属回形针、牛皮纸底卡、横线/格纹活页纸、方格笔记本与和纸胶带贴纸",
+        "柔和明亮马卡龙暖色调（奶杏米、浅肉粉、牛皮卡其、雾蓝灰），区别于高饱和拼贴风",
+        "全套含457个幻灯片层custGeom（全包1507个）与715个递归图形，便签条、回形针与相框均为原生精细矢量",
+        "26页丰富布局含读书卡表单、时间轴、手绘柱状图、三栏便签夹与拍立得照片展示页"
+      ]
+    },
+    {
+      "filename": "elem_watercolor_storybook.pptx",
+      "relative_path": "raw_pptx/elem_watercolor_storybook.pptx",
+      "title": "Most Popular Fables Storybook Presentation",
+      "source_site": "SlidesCarnival",
+      "source_page": "https://www.slidescarnival.com/template/most-popular-fables-storybook/59534",
+      "download_url": "https://www.slidescarnival.com/download/sc00879/most-popular-fables-storybook/pptx",
+      "style_genre": "水彩手绘插画 / 儿童绘本故事书风",
+      "best_for_scenarios": [
+        "小学语文绘本精读课（如寓言故事、童话叙事）",
+        "儿童诗与看图写话美育课堂",
+        "低年级故事分享会与阅读推广班会"
+      ],
+      "slide_count": 28,
+      "shape_count": 429,
+      "top_shape_count": 325,
+      "custGeom_count": 223,
+      "custGeom_all_layers": 223,
+      "png_count": 3,
+      "file_size_kb": 3909.6,
+      "visual_highlights": [
+        "半透明水彩绿叶环绕边框与折纸缎带标题横幅，营造柔和立体的童话绘本翻页感",
+        "全套含兔子、乌龟、灰狼、小猪等223个自定义矢量插画路径（custGeom）及完整《龟兔赛跑》《三只小猪》分镜插画场景",
+        "含绘本主角档案异形画框、时间线、连环画故事页与可编辑手绘角色组",
+        "暖米纸质底色搭配鼠尾草绿与柔粉，护眼不刺眼，适配小学低中段儿童审美"
+      ]
+    },
+    {
+      "filename": "pro_bento_keynote.pptx",
+      "relative_path": "raw_pptx/pro_bento_keynote.pptx",
+      "title": "Dark Minimal Consumer Electronics Brand Presentation (Bento Grid)",
+      "source_site": "SlidesCarnival",
+      "source_page": "https://www.slidescarnival.com/template/consumer-electronics-brand/154101",
+      "download_url": "https://www.slidescarnival.com/download/sc01538/consumer-electronics-brand/pptx",
+      "style_genre": "Apple Keynote 级暗夜 Bento Grid / 科技硬件产品发布会风",
+      "best_for_scenarios": [
+        "大学生创新创业大赛 / 互联网+大赛路演",
+        "AI+教育产品发布会与系统架构展示",
+        "高冲击力技术报告与工程成果答辩"
+      ],
+      "slide_count": 21,
+      "custGeom_count": 174,
+      "visual_highlights": [
+        "纯正深曜石黑(#101010)底色与暗紫(#7153FF)微光梯度边框便当盒(Bento Grid)卡片矩阵",
+        "含21页完整产品发布会叙事流：非对称Bento目录、2x2+横幅公司概览、Gallery网格图墙、大字核心参数卡(100%/90m)",
+        "全原生可编辑多层结构：含174个自定义几何节点(custGeom)、25个渐变填充(gradFill，页内20处+母版5处)与82个组合图形(GROUP)",
+        "无任何整页拍扁位图，Inter极简无衬线排版克制高级，兼具极强硬件工业质感"
+      ],
+      "file_size_kb": 21617.3,
       "dimensions_in": {
-        "width": 11.5,
-        "height": 7.0,
-        "aspect_ratio": "1.64:1"
+        "width": 20.0,
+        "height": 11.25
       },
-      "slide_masters": 1,
-      "slide_layouts": 15,
+      "slide_layouts": 6,
       "structure_metrics": {
-        "custGeom_count": 9,
-        "group_shape_count": 2,
-        "picture_count": 17,
-        "picture_placeholder_count": 0,
+        "custGeom_slide_shapes": 174,
+        "custGeom_xml_slides": 106,
+        "custGeom_xml_layouts": 16,
+        "gradFill_xml_slides": 20,
+        "gradFill_xml_layouts": 5,
+        "group_shape_count": 82,
         "shape_type_breakdown": {
-          "PLACEHOLDER": 48,
-          "TEXT_BOX": 176,
-          "AUTO_SHAPE": 15,
-          "PICTURE": 17,
-          "GROUP": 2,
-          "FREEFORM": 8,
-          "TABLE": 1,
-          "LINE": 1
+          "GROUP": 82,
+          "FREEFORM": 106,
+          "TEXT_BOX": 158,
+          "PICTURE": 26,
+          "LINE": 5
         }
       },
       "top_fonts": [
-        "Fira Sans Medium",
-        "Barlow Condensed",
-        "Poppins",
-        "Georgia",
-        "Homemade Apple"
+        "Inter"
       ],
       "top_srgb_colors": [
+        "#101010",
         "#FFFFFF",
-        "#D9D9D9",
+        "#242424",
+        "#7153FF",
         "#000000",
-        "#3F3F3F",
-        "#FFCB25",
-        "#252525"
-      ],
-      "sample_texts_first3_slides": [
-        "And here your subtitle",
-        "Here Goes Your Title",
-        "Or a table of contents.  |  | Do not delete or add slides, duplicate the existin",
-        "You Can Add An Intro Here.",
-        "TOPIC A"
+        "#888888"
       ]
     },
     {
-      "filename": "minimal_editorial.pptx",
-      "relative_path": "raw_pptx/minimal_editorial.pptx",
-      "file_size_bytes": 933817,
-      "file_size_kb": 911.9,
-      "title": "Lloyd Editorial Presentation Template",
-      "source_page": "https://slidesmania.com/lloyd-free-presentation-template-for-google-slides-or-powerpoint/",
-      "download_url": "https://docs.google.com/presentation/d/1r__8yZfC86ZsQe0b7QvBWkntud17gZp3jEvA6qwq4qA/export/pptx",
-      "style_genre": "现代极简独立杂志 / 编辑部摄影画册风",
-      "visual_highlights": [
-        "高对比极简编辑部留白与非对称杂志网格",
-        "大字号优雅标题与克制中性灰/米白底色",
-        "112个组合图形与632个自定义几何矢量装饰",
-        "含4个极简排版表格与22张画册级配图"
+      "filename": "pro_cinematic_story.pptx",
+      "relative_path": "raw_pptx/pro_cinematic_story.pptx",
+      "title": "Maine, lighthouse animated slides theme.",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/maine-lighthouse-animated-free-presenation-template-theme/",
+      "download_url": "https://docs.google.com/presentation/d/1NnXhpg4IP38JPDTJ_nt99Qb0pjp53ObG2ajMe4SXkGU/export/pptx",
+      "style_genre": "多层景深视差与电影分镜叙事风",
+      "best_for_scenarios": [
+        "视差推镜开场",
+        "无限画布故事漫游",
+        "科学地理探索",
+        "高震撼力主题演讲"
       ],
-      "slide_count": 25,
+      "slide_count": 26,
+      "custGeom_count": 809,
+      "visual_highlights": [
+        "海岸灯塔与海浪云雾多层矢量插画(809个custGeom自定义矢量，母版414个+幻灯片395个)",
+        "原生分镜分层骨架：22套独立母版布局，每页由多组Group前景/中景/远景矢量图元构成，天然适配裸眼3D差速视差Morph推镜",
+        "内置2页原生PowerPoint时间轴动画(<p:timing>)与平滑动态景深场景",
+        "冷峻电影级海蓝/岩灰/珊瑚红克制调色(#213D58 / #2C85C1 / #4B575D / #BF3F2F)，16:9宽银幕比例(13.333x7.5in)"
+      ]
+    },
+    {
+      "filename": "pro_gradient_aurora.pptx",
+      "relative_path": "raw_pptx/pro_gradient_aurora.pptx",
+      "title": "Lévient Blurred Gradient & Glassmorphism Presentation Template",
+      "source_site": "GitHub (ZhangJing-gugugaga/999-PPT-templates)",
+      "source_page": "https://github.com/ZhangJing-gugugaga/999-PPT-templates/blob/main/%E8%89%BA%E6%9C%AF%E9%A3%8E/%E5%BC%A5%E6%95%A3%E6%B8%90%E5%8F%98/0018.pptx",
+      "download_url": "https://raw.githubusercontent.com/ZhangJing-gugugaga/999-PPT-templates/main/%E8%89%BA%E6%9C%AF%E9%A3%8E/%E5%BC%A5%E6%95%A3%E6%B8%90%E5%8F%98/0018.pptx",
+      "style_genre": "现代弥散极光 / 柔和流体渐变与毛玻璃(Glassmorphism)视觉大片风",
+      "best_for_scenarios": [
+        "音乐美育、数字艺术鉴赏与视觉传达课程",
+        "创意设计提案、品牌美学发布与青年创新路演",
+        "UI/UX交互展示与现代化演讲汇报"
+      ],
+      "slide_count": 40,
+      "custGeom_count": 195,
+      "visual_highlights": [
+        "40页超完整视觉体系与30套母版布局，全片零静态位图拍扁，纯矢量呈现粉紫/晴蓝/熏衣草流体弥散极光渐变",
+        "内置195个原生gradFill渐变填充(页内186处+母版9处)与195个自定义矢量形状，构建通透圆角悬浮毛玻璃(Glassmorphism)卡片",
+        "配备渐变3D球体、3D金字塔、SWOT巨型透视字母背景与39个图片占位符，支持无缝换图",
+        "整体通透明快、流动感极强，具有国际前沿设计工作室级现代视觉大片质感"
+      ],
+      "file_size_kb": 311.1,
       "dimensions_in": {
-        "width": 10.0,
-        "height": 5.625,
+        "width": 26.661,
+        "height": 15.0
+      },
+      "slide_layouts": 30,
+      "structure_metrics": {
+        "custGeom_slide_shapes": 195,
+        "custGeom_xml_slides": 153,
+        "custGeom_xml_layouts": 7,
+        "gradFill_xml_slides": 186,
+        "gradFill_xml_layouts": 9,
+        "group_shape_count": 47,
+        "shape_type_breakdown": {
+          "AUTO_SHAPE": 173,
+          "TEXT_BOX": 354,
+          "LINE": 73,
+          "PLACEHOLDER": 39,
+          "GROUP": 47,
+          "FREEFORM": 153,
+          "CHART": 2
+        }
+      },
+      "top_fonts": [
+        "Open Sans",
+        "Poppins",
+        "Lora Italic",
+        "WORK SANS REGULAR ROMAN"
+      ],
+      "top_srgb_colors": [
+        "#FFC000",
+        "#FFD76B",
+        "#000000",
+        "#FF0000",
+        "#FAFAFA",
+        "#FFEA9F"
+      ]
+    },
+    {
+      "filename": "pro_oriental_aesthetic.pptx",
+      "relative_path": "raw_pptx/pro_oriental_aesthetic.pptx",
+      "file_size_bytes": 4016860,
+      "file_size_kb": 3922.7,
+      "title": "Agnes - Wabi-Sabi Botanical & Washi Shadow Presentation Template",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/agnes-free-botanical-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1NjTCpZmqhL-DkcWeq6tCsVDdj2nPiBNwcRVwjd7w0M0/export/pptx",
+      "style_genre": "侘寂素宣光影 / 极简东方水墨植物留白风 (Wabi-Sabi & Washi Botanical)",
+      "visual_highlights": [
+        "彻底摒弃俗气大红大金，以素雅和纸米灰(#EBE8DF)与大片呼吸留白构建清冷高级的侘寂自然空间",
+        "融合半透明植物叶影投射、水墨孤枝尤加利植物图元(20处图片构件)与纤细东方框线画窗",
+        "全套24页完整版式与21套母版布局，内置460个自定义矢量路径(custGeom)与64个组合图形",
+        "克制低饱和墨灰(#171717/#262626)与竹青(#158158)点缀，极佳适配古诗词、宋韵美育、自然散文与人文课堂"
+      ],
+      "slide_count": 24,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
         "aspect_ratio": "1.78:1"
       },
       "slide_masters": 1,
-      "slide_layouts": 8,
+      "slide_layouts": 21,
+      "custGeom_count": 460,
       "structure_metrics": {
-        "custGeom_count": 632,
-        "group_shape_count": 112,
-        "picture_count": 22,
+        "custGeom_count": 460,
+        "custGeom_xml_slides": 460,
+        "custGeom_xml_layouts": 0,
+        "gradFill_xml_slides": 0,
+        "gradFill_xml_layouts": 0,
+        "group_shape_count": 64,
+        "picture_count": 20,
         "picture_placeholder_count": 0,
         "shape_type_breakdown": {
-          "PLACEHOLDER": 110,
-          "PICTURE": 22,
-          "GROUP": 112,
-          "LINE": 5,
-          "TEXT_BOX": 34,
-          "AUTO_SHAPE": 102,
-          "FREEFORM": 535,
-          "TABLE": 4
+          "LINE": 33,
+          "PLACEHOLDER": 89,
+          "PICTURE": 20,
+          "AUTO_SHAPE": 30,
+          "TEXT_BOX": 5,
+          "GROUP": 64,
+          "FREEFORM": 460
         }
       },
       "top_fonts": [
-        "Montserrat",
-        "Montserrat ExtraBold",
-        "Montserrat Medium",
-        "Montserrat SemiBold",
-        "Poppins",
-        "Barlow Condensed",
-        "Roboto",
-        "Homemade Apple"
+        "EB Garamond",
+        "Playfair Display"
       ],
       "top_srgb_colors": [
         "#000000",
-        "#282828",
         "#FFFFFF",
-        "#F3F3F3",
-        "#D8D8D8",
-        "#D9D9D9",
-        "#6FA8DC",
-        "#262626"
+        "#3F3F3F",
+        "#EBE8DF",
+        "#171717",
+        "#FFCB25",
+        "#262626",
+        "#252525"
       ],
       "sample_texts_first3_slides": [
-        "YOUR",
-        "Here goes",
-        "TITLE",
-        "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula ",
-        "INTRODUCE",
-        "YOURSELF"
+        "here goes",
+        "And here your subtitle.",
+        "your title",
+        "hello! I’m...",
+        "Here is where you introduce yourself.",
+        "You can add your name, title and a little background. Right click the image and "
+      ],
+      "best_for_scenarios": [
+        "小学/中学古诗词意境赏析与宋韵美学课",
+        "自然散文、植物观察与文学研读汇报",
+        "极简人文社科说课与清雅东方主题展示"
       ]
+    },
+    {
+      "filename": "uni_art_museum.pptx",
+      "relative_path": "raw_pptx/uni_art_museum.pptx",
+      "title": "Beth - Elegant and Versatile Presentation Template",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/beth-elegant-and-versatile-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1I_Yz1Dof8-HFiytSBT87kHQnqPtgY9ZfaaE8KkPLvfc/export/pptx",
+      "style_genre": "美术馆艺术策展 / 现代画廊画册留白风",
+      "best_for_scenarios": [
+        "文学与名著研读",
+        "小学美术鉴赏课",
+        "人物传记展示",
+        "美育公开课"
+      ],
+      "slide_count": 25,
+      "custGeom_count": 1976,
+      "visual_highlights": "全套25页采用Cormorant Infant与Cormorant SC古典衬线大标题，搭配大地暖白高留白画布、round2SameRect拱门弧顶照片遮罩（2处独立拱门画框及多处画册矩形图窗）与大量有机矢量线框及植物装饰（slides+layouts+masters共含1975+处custGeom矢量路径），呈现现代画廊策展画册质感。"
+    },
+    {
+      "filename": "uni_data_infographic.pptx",
+      "relative_path": "raw_pptx/uni_data_infographic.pptx",
+      "title": "Essential Marketing Models for PowerPoint and Google Slides",
+      "source_site": "Showeet",
+      "source_page": "https://www.showeet.com/14/05/2020/charts-and-diagrams/essential-marketing-models-powerpoint-google-slides/",
+      "download_url": "https://www.showeet.com/download/essential-marketing-models/?tmstv=1796907712",
+      "style_genre": "高阶编辑部原生矢量逻辑图与信息图军火包",
+      "best_for_scenarios": [
+        "研究技术路线图",
+        "教学设计五环流程",
+        "实证数据对比",
+        "课程结构拆解"
+      ],
+      "slide_count": 28,
+      "custGeom_count": 181,
+      "visual_highlights": "包含24页独立不重复的16:9原生可编辑矢量逻辑模型（含588个可编辑矢量形状与181个custGeom路径），覆盖漏斗转化(AIDA/STP)、生命周期与创新扩散曲线时间轴、七要素中心辐射拓扑(McKinsey 7S/7P)、五力辐射模型、四象限及九宫格矩阵(SWOT/BCG/GE/Ansoff)、RACE循环流程与PESTLE多维拆解，色彩克制高级且结构精准可拆解复用。"
+    },
+    {
+      "filename": "uni_history_archival.pptx",
+      "relative_path": "raw_pptx/uni_history_archival.pptx",
+      "title": "Old Maps History Lesson Presentation Template",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/old-maps-history-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1s_gddNv5NJ9vQDoEGfR2Aqjl-owwUpsuffYNwr4CpFQ/export/pptx",
+      "style_genre": "古典古籍羊皮卷 / 历史文献史料档案风",
+      "best_for_scenarios": [
+        "教育史与思想史",
+        "中外历史人文课",
+        "古典名著导读",
+        "博物馆研学"
+      ],
+      "slide_count": 20,
+      "custGeom_count": 294,
+      "visual_highlights": [
+        "16:9高清宽屏(13.33×7.50 in)共20页与16套母版，内置泛黄羊皮纸纹理底材、古地图、黄铜罗盘与古典地球仪博物元素",
+        "采用17世纪牛津活字印刷风衬线体(IM Fell French Canon)搭配Merriweather，还原典雅的古典书籍手稿与史料档案排版质感",
+        "含294个自定义矢量路径(custGeom：页面281处+母版13处)与64个组合构件，覆盖文献卡片、双栏史料对比、时间轴、思维导图及可拆矢量图标库",
+        "整体色调沉稳克制、留白呼吸感强，适合中外思想史考据、古典文本细读与博物馆文物研学展示"
+      ],
+      "file_size_kb": 29818.0,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5
+      },
+      "slide_layouts": 16,
+      "top_fonts": [
+        "IM Fell French Canon",
+        "Merriweather",
+        "Lato"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#3F3F3F",
+        "#FFFFFF",
+        "#FFCB25",
+        "#252525",
+        "#424242"
+      ]
+    },
+    {
+      "filename": "uni_organic_psychology.pptx",
+      "relative_path": "raw_pptx/uni_organic_psychology.pptx",
+      "title": "Rita - Organic Shapes Presentation Template",
+      "source_site": "SlidesMania",
+      "source_page": "https://slidesmania.com/rita-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1paH28eGUqa8dfpN29xCepEnOCBQ9O0LdBMBUzutMNuY/export/pptx",
+      "style_genre": "莫兰迪有机流体曲线 / 教育心理学温暖治愈风",
+      "best_for_scenarios": [
+        "教育心理学汇报",
+        "儿童发展个案分享",
+        "心理健康班会",
+        "师德与育人故事"
+      ],
+      "slide_count": 24,
+      "custGeom_count": 903,
+      "visual_highlights": "16:9 宽屏 24 页原生模板，全包共含 903 处手绘有机流体贝塞尔矢量图形（<a:custGeom>，其中页面正文 514 处、母版版式 364 处）；以暖沙米（#ECDDCF / #D8BC9D）、温柔粉杏陶土（#E4A890 / #CE8677 / #A34F3D）与莫兰迪雾霾灰蓝（#C6CFD6 / #707887）为主色调，搭配有机异形图片遮罩、圆润时间轴与柔和曲线叙事版式，氛围温暖治愈、松弛通透。"
+    },
+    {
+      "filename": "uni_swiss_academic.pptx",
+      "relative_path": "raw_pptx/uni_swiss_academic.pptx",
+      "title": "Modern Minimalist Architecture Slides",
+      "source_site": "SlidesCarnival",
+      "source_page": "https://www.slidescarnival.com/template/minimalist-architecture-slides/237931",
+      "download_url": "https://docs.google.com/presentation/d/17qKE8JSJbmgJsm18FjdFdmqPU8e_-L-UirGCxpD1OpY/export/pptx",
+      "style_genre": "瑞士国际主义极简学术 / 高校答辩与说课网格风",
+      "best_for_scenarios": [
+        "大学专业课汇报",
+        "毕业与大创开题答辩",
+        "竞赛匿名说课",
+        "教育见习调研"
+      ],
+      "slide_count": 23,
+      "custGeom_count": 110,
+      "visual_highlights": "16:9灰白极简建筑网格体系，全套采用Inter无衬线字体与克制黑白灰阶配色，内含编号议程页、双栏/三栏模块化卡片、统计数据展板、多图画廊栅格、引文页与110个自定义矢量几何分割构件（23页共281个原生形状，零单图死背景页）。"
     },
     {
       "filename": "vintage_newspaper.pptx",
@@ -386,7 +645,7 @@
       "title": "MacCarthy Old Newspaper Presentation Template",
       "source_page": "https://slidesmania.com/maccarthy-free-template-powerpoint-google-slides/",
       "download_url": "https://docs.google.com/presentation/d/1_Bs5ZCrztpUgWfCb_tTQft7-9L96hFWssXk7u9_0GoM/export/pptx",
-      "style_genre": "复古报刊 / 经典文学与老报纸画报风",
+      "style_genre": "1870s 复古新闻画报 / 经典文学专刊风",
       "visual_highlights": [
         "做旧新闻纸肌理背景与多栏报纸版式编排",
         "经典衬线报头字体与复古线框分割线",
@@ -440,7 +699,14 @@
         "MM/DD/YYYY",
         "J",
         "John Smith."
-      ]
+      ],
+      "best_for_scenarios": [
+        "外国文学与名著研读",
+        "历史新闻专题",
+        "人物传记画报",
+        "人文读书会"
+      ],
+      "source_site": "SlidesMania"
     }
   ]
 }

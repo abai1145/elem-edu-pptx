@@ -25,6 +25,15 @@ for ITEM in plugin.json README.md hooks.json assets hooks rules agents skills; d
   fi
 done
 
+if [ -d "$REPO_ROOT/06_human_template_bank/capsules" ]; then
+  cp -R "$REPO_ROOT/06_human_template_bank/capsules" "$PLUGIN_DST/capsules"
+fi
+for DOC in CATALOG.md CAPSULE_INDEX.json HUMAN_DESIGN_DECONSTRUCTION.md; do
+  if [ -f "$REPO_ROOT/06_human_template_bank/$DOC" ]; then
+    cp "$REPO_ROOT/06_human_template_bank/$DOC" "$PLUGIN_DST/$DOC"
+  fi
+done
+
 printf "%s" "$REPO_ROOT" > "$PLUGIN_DST/.workspace_path"
 for SKILL in "elem-edu-pptx" "video-deep-learner"; do
   if [ -d "$PLUGIN_DST/skills/$SKILL" ]; then
@@ -50,4 +59,4 @@ for ROOT in "${TARGETS[@]}"; do
 done
 
 echo ""
-echo "All set! Plugin elem-edu-pptx v6.0 (Prompt Injection + 108-Source Vault + Next-Gen Visuals) is active."
+echo "All set! Plugin elem-edu-pptx v8.0 (Human-DNA Capsule Arsenal + Smart Surgeon + 108-Source Vault) is active."
