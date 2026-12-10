@@ -104,11 +104,12 @@ RE_AI_JARGON_SMELL = re.compile(r"(破冰诊断|多维赋能|闭环赋能|核心
 
 
 def _photo_color_hist(data: bytes) -> tuple[str, list[float] | None]:
-    """Return (md5_10, 64-bin normalized RGB histogram for photographic content visuals)."""
+    """Return (md5_10, combined autocontrasted 64-bin RGB + 16-bin 4x4 spatial luminance descriptor)."""
     md5_10 = hashlib.md5(data).hexdigest()[:10]
     try:
-        im = Image.open(io.BytesIO(data)).convert("RGBA").resize((120, 120), Image.Resampling.BILINEAR)
-        px = _pixels(im)
+        from PIL import ImageOps
+        im_raw = Image.open(io.BytesIO(data)).convert("RGBA").resize((120, 120), Image.Resampling.BILINEAR)
+        px = _pixels(im_raw)
         opaque = [(r, g, b) for r, g, b, a in px if a > 220]
         # Skip tiny icons/text cutouts or flat low-variance paper/gradient backgrounds
         if len(opaque) < 2500:
@@ -116,12 +117,27 @@ def _photo_color_hist(data: bytes) -> tuple[str, list[float] | None]:
         lum = [0.299 * r + 0.587 * g + 0.114 * b for r, g, b in opaque]
         if statistics.pstdev(lum) < 11.5:
             return md5_10, None
+        # Autocontrast RGB so two unrelated dark paintings don't collapse into bin (0,0,0)
+        im_ac = ImageOps.autocontrast(im_raw.convert("RGB"), cutoff=1)
+        ac_px = _pixels(im_ac)
         hist = [0.0] * 64
-        for r, g, b in opaque:
-            idx = ((r >> 6) << 4) | ((g >> 6) << 2) | (b >> 6)
-            hist[idx] += 1.0
-        norm = math.sqrt(sum(v * v for v in hist)) or 1.0
-        return md5_10, [v / norm for v in hist]
+        for idx_p, (r, g, b, a) in enumerate(px):
+            if a > 220:
+                ar, ag, ab = ac_px[idx_p]
+                b_idx = ((ar >> 6) << 4) | ((ag >> 6) << 2) | (ab >> 6)
+                hist[b_idx] += 1.0
+        norm_h = math.sqrt(sum(v * v for v in hist)) or 1.0
+        vec_h = [v / norm_h for v in hist]
+        # Add 4x4 spatial luminance grid (weighted 0.45) to distinguish distinct compositions
+        im_g = im_ac.convert("L").resize((4, 4), Image.Resampling.BILINEAR)
+        g_px = [float(v) for v in _pixels(im_g)]
+        g_mean = sum(g_px) / 16.0
+        g_cent = [v - g_mean for v in g_px]
+        norm_g = math.sqrt(sum(v * v for v in g_cent)) or 1.0
+        vec_g = [0.45 * (v / norm_g) for v in g_cent]
+        comb = vec_h + vec_g
+        norm_c = math.sqrt(sum(v * v for v in comb)) or 1.0
+        return md5_10, [v / norm_c for v in comb]
     except Exception:
         return md5_10, None
 
@@ -282,9 +298,9 @@ def build_motion_filmstrip(video_path: Path, out_jpg: Path, max_frames: int = 20
         return False
     tmp_f = video_path.parent / "_motion_frames"
     tmp_f.mkdir(parents=True, exist_ok=True)
-    # Sample at 4 fps across the rendered presentation video, then pick evenly spaced frames up to max_frames
+    # Sample at 8 fps across the rendered presentation video so fast 0.8s-1.2s Morph transitions are captured mid-flight
     proc = subprocess.run(
-        [FFMPEG, "-y", "-loglevel", "error", "-i", str(video_path), "-vf", "fps=4", "-q:v", "2",
+        [FFMPEG, "-y", "-loglevel", "error", "-i", str(video_path), "-vf", "fps=8", "-q:v", "2",
          str(tmp_f / "mf_%04d.jpg")],
         capture_output=True, text=True,
     )
@@ -294,10 +310,34 @@ def build_motion_filmstrip(video_path: Path, out_jpg: Path, max_frames: int = 20
         return False
 
     if len(raw) > max_frames:
-        idxs = [round(i * (len(raw) - 1) / (max_frames - 1)) for i in range(max_frames)]
-        selected = [(idx * 0.25, raw[idx]) for idx in sorted(set(idxs))]
+        # Hybrid motion-aware + uniform sampling: guarantee capturing active Morph/animation mid-frames!
+        thumbs = [Image.open(fp).convert("L").resize((96, 54), Image.Resampling.BILINEAR) for fp in raw]
+        t_px = [_pixels(t) for t in thumbs]
+        diffs = [0.0]
+        for k in range(1, len(t_px)):
+            mad = sum(abs(a - b) for a, b in zip(t_px[k], t_px[k - 1])) / len(t_px[k])
+            diffs.append(mad)
+        # Half uniform anchors + half highest-motion transition mid-frames (non-maximum suppressed by >= 2 frames)
+        n_uni = max_frames // 2
+        chosen = {round(i * (len(raw) - 1) / max(1, n_uni - 1)) for i in range(n_uni)}
+        ranked_motion = sorted(range(1, len(raw) - 1), key=lambda k: diffs[k], reverse=True)
+        for idx_m in ranked_motion:
+            if len(chosen) >= max_frames:
+                break
+            if diffs[idx_m] < 0.8:
+                break
+            if all(abs(idx_m - c) >= 2 for c in chosen):
+                chosen.add(idx_m)
+        # Fill any remaining slots uniformly
+        if len(chosen) < max_frames:
+            for i in range(max_frames * 2):
+                cand = round(i * (len(raw) - 1) / (max_frames * 2 - 1))
+                chosen.add(cand)
+                if len(chosen) >= max_frames:
+                    break
+        selected = [(idx * 0.125, raw[idx]) for idx in sorted(chosen)[:max_frames]]
     else:
-        selected = [(i * 0.25, fp) for i, fp in enumerate(raw)]
+        selected = [(i * 0.125, fp) for i, fp in enumerate(raw)]
 
     cols = 4
     tw, th = 880, 495

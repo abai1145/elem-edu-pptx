@@ -1,13 +1,13 @@
 {
   "name": "elem-edu-pptx",
   "displayName": "Elem-Edu & Studio PPTX Craft",
-  "version": "6.2.0",
-  "description": "高审美与小学教育双轨原生 PPT 创作插件：极简素底主线 + 莫奈/矿物可选支线、小学全科课堂与师范生高校学术/说课/答辩双赛道、优秀参考页 0.2s 视觉逆向快速复现引擎、5 款高颜值展示字体、108 站资源图谱及 4K 单图隔离质检。",
+  "version": "7.0.0",
+  "description": "高审美与小学教育双轨原生 PPT 创作插件 v7.0：新增 7 套风格迥异人类顶级原生 PPTX 母版基因库与 DNA 手术解剖引擎（pptx_dna_harvester.py）、极简素底主线与跨流派世界观定制、海报级少字好中文、同源硬件级连续 Morph 运镜及 4K 单图毒舌挑刺质检。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
+    "从 06_human_template_bank 人类顶级成品母版基因库挑选契合世界观的版式，做一份大学课堂展示 PPT（拒绝预制菜套娃与营销号冒号标题）",
     "用极简素底学术主线，做一份小教大三专业课汇报或课题开题答辩 PPT（含原生研究技术路线图与三线表）",
-    "用 blueprint_extractor 拆解这张优秀参考 PPT 的色盘与网格坐标，快速复现出同神韵的新课题页面",
-    "做一份小学公开课互动课件或竞赛匿名说课 PPT，文案自然紧扣课眼，不要 AI 八股腔和猎奇小字"
+    "做一份小学公开课互动课件或主题班会 PPT，文案自然紧扣课眼，配单一连续 Morph 镜头与 4K 单图挑刺质检"
   ],
   "author": {
     "name": "abai1145",

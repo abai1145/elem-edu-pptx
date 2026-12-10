@@ -1,0 +1,446 @@
+{
+  "collection_name": "06_human_template_bank",
+  "description": "全球顶尖人类设计师原生 .pptx 成品源文件库（多流派风格样本，全部通过 python-pptx 解析验证）",
+  "total_files": 7,
+  "templates": [
+    {
+      "filename": "bauhaus_geometric.pptx",
+      "relative_path": "raw_pptx/bauhaus_geometric.pptx",
+      "file_size_bytes": 1779302,
+      "file_size_kb": 1737.6,
+      "title": "Morris Bauhaus Presentation Template",
+      "source_page": "https://slidesmania.com/morris-bauhaus-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1DR09jfny0ZAR5Nde7kPJiSKASMB1LQF_WyqRebmRkoU/export/pptx",
+      "style_genre": "包豪斯几何撞色 / 现代主义创意海报风",
+      "visual_highlights": [
+        "包豪斯原色撞色(红/黄/蓝/黑)与极简圆弧方格构成",
+        "518个自定义矢量图形与338个标准几何形精准嵌套",
+        "20套包豪斯网格母版布局，结构模块化极强",
+        "极具张力的创意海报构图与无框色块分割"
+      ],
+      "slide_count": 24,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 20,
+      "structure_metrics": {
+        "custGeom_count": 518,
+        "group_shape_count": 65,
+        "picture_count": 14,
+        "picture_placeholder_count": 0,
+        "shape_type_breakdown": {
+          "PLACEHOLDER": 166,
+          "PICTURE": 14,
+          "AUTO_SHAPE": 338,
+          "GROUP": 65,
+          "FREEFORM": 460,
+          "TEXT_BOX": 22,
+          "LINE": 1
+        }
+      },
+      "top_fonts": [
+        "Barlow Condensed",
+        "Poppins",
+        "Nova Square",
+        "Homemade Apple",
+        "Aldrich"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#FFFFFF",
+        "#3F3F3F",
+        "#262626",
+        "#171717",
+        "#FFCB25",
+        "#BFBFBF",
+        "#707887"
+      ],
+      "sample_texts_first3_slides": [
+        "HERE GOES YOUR PRESENTATION TITLE",
+        "And here your subtitle.",
+        "Hello! I’m...",
+        "Here is where you introduce yourself. | You can add your name, title and a littl",
+        "Here is where you add your talking points.",
+        "We will talk about this first. | We will talk about this second. | We will talk "
+      ]
+    },
+    {
+      "filename": "cinema_dark_hendrix.pptx",
+      "relative_path": "raw_pptx/cinema_dark_hendrix.pptx",
+      "file_size_bytes": 9571406,
+      "file_size_kb": 9347.1,
+      "title": "Hendrix Modern Dark Presentation Template",
+      "source_page": "https://slidesmania.com/hendrix-free-presentation-template/",
+      "download_url": "https://docs.google.com/presentation/d/1Ln-Y6ff2_iYF6exAHuEYujtedSyXKgNoTEmY2Cv2gJE/export/pptx",
+      "style_genre": "暗场故事叙事 / 现代电影感渐变暗调风",
+      "visual_highlights": [
+        "深邃暗黑舞台背景与高饱和霓虹/渐变焦点光斑",
+        "极丰富的矢量曲线与有机流体装饰(1140个custGeom)",
+        "强视觉对比度与多达20种母版页面布局",
+        "适合夜间叙事、科技发布或高张力故事呈现"
+      ],
+      "slide_count": 24,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 20,
+      "structure_metrics": {
+        "custGeom_count": 1140,
+        "group_shape_count": 81,
+        "picture_count": 13,
+        "picture_placeholder_count": 0,
+        "shape_type_breakdown": {
+          "AUTO_SHAPE": 39,
+          "PLACEHOLDER": 184,
+          "PICTURE": 13,
+          "GROUP": 81,
+          "FREEFORM": 1061,
+          "LINE": 2,
+          "TEXT_BOX": 21
+        }
+      },
+      "top_fonts": [
+        "Barlow Condensed",
+        "Poppins",
+        "DM Sans",
+        "Homemade Apple"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#666666",
+        "#3F3F3F",
+        "#FFFFFF",
+        "#262A2D",
+        "#686A6E",
+        "#FFCB25",
+        "#252525"
+      ],
+      "sample_texts_first3_slides": [
+        "And here you can write a subtitle.",
+        "Here Goes Your",
+        "Your Presentation Title",
+        "Hello! I’m...",
+        "Here is where you introduce yourself. | You can add your name, title and a littl",
+        "Table of contents"
+      ]
+    },
+    {
+      "filename": "cinema_hepburn.pptx",
+      "relative_path": "raw_pptx/cinema_hepburn.pptx",
+      "file_size_bytes": 143924,
+      "file_size_kb": 140.6,
+      "title": "Hepburn Classic Cinema Presentation Template",
+      "source_page": "https://slidesmania.com/hepburn-free-template-powerpoint-google-slides/",
+      "download_url": "https://drive.google.com/uc?export=download&id=1tAC52UlgCbxPHaboxZATt1PvRAySxrGu",
+      "style_genre": "经典电影分镜 / 复古胶片影院叙事风",
+      "visual_highlights": [
+        "模拟胶片齿孔、电影幕布与银幕分镜框构图",
+        "35个精细组合图形(GroupShape)与450个基础几何块拼合",
+        "原生PowerPoint格式直出，10页精炼电影叙事流程",
+        "暗红/黑金/胶片灰经典影院色彩系统"
+      ],
+      "slide_count": 10,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 7,
+      "structure_metrics": {
+        "custGeom_count": 0,
+        "group_shape_count": 35,
+        "picture_count": 4,
+        "picture_placeholder_count": 0,
+        "shape_type_breakdown": {
+          "GROUP": 35,
+          "AUTO_SHAPE": 450,
+          "TEXT_BOX": 17,
+          "PICTURE": 4
+        }
+      },
+      "top_fonts": [
+        "Limelight",
+        "Raleway Medium",
+        "Raleway",
+        "Aharoni"
+      ],
+      "top_srgb_colors": [
+        "#F4DA98",
+        "#C30E0D",
+        "#FFFF00",
+        "#FF0000",
+        "#980A0A"
+      ],
+      "sample_texts_first3_slides": [
+        "SlidesMania | PRESENTS",
+        "YOUR TITLE",
+        "YOU CAN EMBED VIDEOS FROM YOUTUBE HERE OR EVEN VIDEOS PREVIOUSLY UPLOADED TO YOU"
+      ]
+    },
+    {
+      "filename": "collage_magazine.pptx",
+      "relative_path": "raw_pptx/collage_magazine.pptx",
+      "file_size_bytes": 9463777,
+      "file_size_kb": 9242.0,
+      "title": "Mixed Media Magazine Cutout Presentation Template",
+      "source_page": "https://slidesmania.com/mixed-media-magazine-cutout-presentation/",
+      "download_url": "https://docs.google.com/presentation/d/1mH3siUyt7B4E5OfcvZjK_mINqWF9Ja0apPhciaB7s04/export/pptx",
+      "style_genre": "混合媒介拼贴 / 大胆撞色杂志剪报手工风",
+      "visual_highlights": [
+        "撕纸纹理、打字机剪报字母与Zine独立刊物拼贴感",
+        "43张高质感纹理/实物素材图与457个不规则剪裁路径",
+        "高饱和撞色(明紫/明黄/涂鸦黑)打破常规网格",
+        "含图片占位符与68个多层叠放组合元素"
+      ],
+      "slide_count": 17,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 15,
+      "structure_metrics": {
+        "custGeom_count": 457,
+        "group_shape_count": 68,
+        "picture_count": 43,
+        "picture_placeholder_count": 3,
+        "shape_type_breakdown": {
+          "FREEFORM": 390,
+          "AUTO_SHAPE": 77,
+          "PLACEHOLDER": 134,
+          "PICTURE": 43,
+          "LINE": 19,
+          "GROUP": 68,
+          "TEXT_BOX": 2
+        }
+      },
+      "top_fonts": [
+        "Alex Brush",
+        "DM Sans",
+        "Poppins",
+        "Anton",
+        "Alice",
+        "Barlow Semi Condensed;600",
+        "Abril Fatface",
+        "Aclonica"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#3F3F3F",
+        "#FFCB25",
+        "#252525",
+        "#FFFFFF"
+      ],
+      "sample_texts_first3_slides": [
+        "e",
+        "GROUP",
+        "This is your subtitle.",
+        "P",
+        "r",
+        "O"
+      ]
+    },
+    {
+      "filename": "interactive_notebook.pptx",
+      "relative_path": "raw_pptx/interactive_notebook.pptx",
+      "file_size_bytes": 181414,
+      "file_size_kb": 177.2,
+      "title": "Digital Notebook (Editable Colors) Presentation Template",
+      "source_page": "https://slidesmania.com/free-digital-notebook-editable-colors/",
+      "download_url": "https://docs.google.com/presentation/d/1xfKplrjQJQpzPQXwRPfD6nt0HdVK_OutCxWUIJePqBg/export/pptx",
+      "style_genre": "清爽教育 / 可交互标签手账笔记本风",
+      "visual_highlights": [
+        "拟物活页笔记本结构，右侧带可点击跳转索引标签(Tabs)",
+        "活页环装订细节与清爽网格/横线笔记本内页",
+        "15个高度结构化母版布局与176个功能文本区域",
+        "支持主题色一键换肤，适合教学大纲与互动学习手册"
+      ],
+      "slide_count": 20,
+      "dimensions_in": {
+        "width": 11.5,
+        "height": 7.0,
+        "aspect_ratio": "1.64:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 15,
+      "structure_metrics": {
+        "custGeom_count": 9,
+        "group_shape_count": 2,
+        "picture_count": 17,
+        "picture_placeholder_count": 0,
+        "shape_type_breakdown": {
+          "PLACEHOLDER": 48,
+          "TEXT_BOX": 176,
+          "AUTO_SHAPE": 15,
+          "PICTURE": 17,
+          "GROUP": 2,
+          "FREEFORM": 8,
+          "TABLE": 1,
+          "LINE": 1
+        }
+      },
+      "top_fonts": [
+        "Fira Sans Medium",
+        "Barlow Condensed",
+        "Poppins",
+        "Georgia",
+        "Homemade Apple"
+      ],
+      "top_srgb_colors": [
+        "#FFFFFF",
+        "#D9D9D9",
+        "#000000",
+        "#3F3F3F",
+        "#FFCB25",
+        "#252525"
+      ],
+      "sample_texts_first3_slides": [
+        "And here your subtitle",
+        "Here Goes Your Title",
+        "Or a table of contents.  |  | Do not delete or add slides, duplicate the existin",
+        "You Can Add An Intro Here.",
+        "TOPIC A"
+      ]
+    },
+    {
+      "filename": "minimal_editorial.pptx",
+      "relative_path": "raw_pptx/minimal_editorial.pptx",
+      "file_size_bytes": 933817,
+      "file_size_kb": 911.9,
+      "title": "Lloyd Editorial Presentation Template",
+      "source_page": "https://slidesmania.com/lloyd-free-presentation-template-for-google-slides-or-powerpoint/",
+      "download_url": "https://docs.google.com/presentation/d/1r__8yZfC86ZsQe0b7QvBWkntud17gZp3jEvA6qwq4qA/export/pptx",
+      "style_genre": "现代极简独立杂志 / 编辑部摄影画册风",
+      "visual_highlights": [
+        "高对比极简编辑部留白与非对称杂志网格",
+        "大字号优雅标题与克制中性灰/米白底色",
+        "112个组合图形与632个自定义几何矢量装饰",
+        "含4个极简排版表格与22张画册级配图"
+      ],
+      "slide_count": 25,
+      "dimensions_in": {
+        "width": 10.0,
+        "height": 5.625,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 8,
+      "structure_metrics": {
+        "custGeom_count": 632,
+        "group_shape_count": 112,
+        "picture_count": 22,
+        "picture_placeholder_count": 0,
+        "shape_type_breakdown": {
+          "PLACEHOLDER": 110,
+          "PICTURE": 22,
+          "GROUP": 112,
+          "LINE": 5,
+          "TEXT_BOX": 34,
+          "AUTO_SHAPE": 102,
+          "FREEFORM": 535,
+          "TABLE": 4
+        }
+      },
+      "top_fonts": [
+        "Montserrat",
+        "Montserrat ExtraBold",
+        "Montserrat Medium",
+        "Montserrat SemiBold",
+        "Poppins",
+        "Barlow Condensed",
+        "Roboto",
+        "Homemade Apple"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#282828",
+        "#FFFFFF",
+        "#F3F3F3",
+        "#D8D8D8",
+        "#D9D9D9",
+        "#6FA8DC",
+        "#262626"
+      ],
+      "sample_texts_first3_slides": [
+        "YOUR",
+        "Here goes",
+        "TITLE",
+        "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula ",
+        "INTRODUCE",
+        "YOURSELF"
+      ]
+    },
+    {
+      "filename": "vintage_newspaper.pptx",
+      "relative_path": "raw_pptx/vintage_newspaper.pptx",
+      "file_size_bytes": 26052511,
+      "file_size_kb": 25441.9,
+      "title": "MacCarthy Old Newspaper Presentation Template",
+      "source_page": "https://slidesmania.com/maccarthy-free-template-powerpoint-google-slides/",
+      "download_url": "https://docs.google.com/presentation/d/1_Bs5ZCrztpUgWfCb_tTQft7-9L96hFWssXk7u9_0GoM/export/pptx",
+      "style_genre": "复古报刊 / 经典文学与老报纸画报风",
+      "visual_highlights": [
+        "做旧新闻纸肌理背景与多栏报纸版式编排",
+        "经典衬线报头字体与复古线框分割线",
+        "内置图片占位符与多样式剪报插图相框",
+        "332个自定义矢量路径(custGeom)与61个组合元素"
+      ],
+      "slide_count": 21,
+      "dimensions_in": {
+        "width": 13.333,
+        "height": 7.5,
+        "aspect_ratio": "1.78:1"
+      },
+      "slide_masters": 1,
+      "slide_layouts": 15,
+      "structure_metrics": {
+        "custGeom_count": 332,
+        "group_shape_count": 61,
+        "picture_count": 27,
+        "picture_placeholder_count": 10,
+        "shape_type_breakdown": {
+          "PLACEHOLDER": 228,
+          "PICTURE": 27,
+          "AUTO_SHAPE": 52,
+          "GROUP": 61,
+          "FREEFORM": 273,
+          "TEXT_BOX": 8,
+          "LINE": 30
+        }
+      },
+      "top_fonts": [
+        "Poppins",
+        "UnifrakturMaguntia",
+        "IM Fell English SC",
+        "Playfair Display",
+        "Homemade Apple"
+      ],
+      "top_srgb_colors": [
+        "#000000",
+        "#3F3F3F",
+        "#FFFFFF",
+        "#262A2D",
+        "#686A6E",
+        "#FFCB25",
+        "#252525",
+        "#424242"
+      ],
+      "sample_texts_first3_slides": [
+        "You can add a subtitle here.",
+        "Your Presentation Title Goes Here",
+        "You can add your name here.",
+        "MM/DD/YYYY",
+        "J",
+        "John Smith."
+      ]
+    }
+  ]
+}

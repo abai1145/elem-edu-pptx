@@ -1,0 +1,1970 @@
+[
+  {
+    "file": "bauhaus_geometric.pptx",
+    "canvas_in": {
+      "w": 13.333,
+      "h": 7.5
+    },
+    "slide_count": 24,
+    "layout_count": 20,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "FFFFFF",
+      "dk2": "158158",
+      "lt2": "F3F3F3",
+      "accent1": "058DC7",
+      "accent2": "50B432",
+      "accent3": "ED561B",
+      "accent4": "EDEF00",
+      "accent5": "24CBE5",
+      "accent6": "64E572",
+      "hlink": "2200CC",
+      "folHlink": "551A8B"
+    },
+    "top_srgb_colors": [
+      "000000",
+      "FFFFFF",
+      "171717",
+      "262626",
+      "BFBFBF",
+      "80709C",
+      "707887",
+      "D8D8D8",
+      "393536",
+      "C6CFD6"
+    ],
+    "top_fonts": [
+      "Calibri",
+      "Arial",
+      "Nova Square"
+    ],
+    "font_pt_range": [
+      24.0,
+      51.0
+    ],
+    "avg_chars_per_slide": 177.4,
+    "preset_geometries": {
+      "rect": 101,
+      "ellipse": 6,
+      "roundRect": 5,
+      "trapezoid": 3,
+      "round2SameRect": 1
+    },
+    "slides_with_custom_bezier": [
+      15,
+      18,
+      21,
+      23
+    ],
+    "custom_bezier_total": 460,
+    "masked_photo_total": 0,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 56,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "HERE GOES YOUR PRESENTATION TITLE | And here your subtitle."
+      },
+      {
+        "slide": 2,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 155,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Hello! I’m... | Here is where you introduce yourself. | You can add your name, title and a"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 132,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Here is where you add your talking points. | We will talk about this first. | We will talk"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 145,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "01 | We will talk about this first. | Add a brief introduction of your section here. | Let"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 199,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Elephants and storms. | Did you know that elephants can sense storms? | El"
+      },
+      {
+        "slide": 6,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 485,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Did you know that a cat uses its whiskers as feelers to determine if a spa"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 104,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Clearly, animals know more than we think, and think a great deal more than we know. | ― Ir"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 577,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Pandas don’t hibernate. | It is estimated that more than 50 million kangar"
+      },
+      {
+        "slide": 9,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 136,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Very interesting facts! | This is where you section ends. Duplicate this set of slides as "
+      },
+      {
+        "slide": 10,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 57,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Sometimes it only takes one image... | ...to tell the story."
+      },
+      {
+        "slide": 11,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 25,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And the bigger the better"
+      },
+      {
+        "slide": 12,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 96,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Some facts about my cats.  | Traveled by plane. Twice! | Of my cats are adorable. | 100% |"
+      },
+      {
+        "slide": 13,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 318,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Let’s review some facts. | Elephants | Koalas are even more lazy than cats. | Dogs | Eleph"
+      },
+      {
+        "slide": 14,
+        "pics": 3,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 321,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is our dream team! | Jane V. | Oscar S. | Mariann M. | Lorem ipsum dolor sit amet, co"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 211,
+        "chars": 236,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is an editable world map. | Showcase places | 100% Editable | You can use maps to sho"
+      },
+      {
+        "slide": 16,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 354,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And this is a timeline or process | Monday | Lorem ipsum dolor sit amet, consectetuer adip"
+      },
+      {
+        "slide": 17,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 0,
+        "chars": 123,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting a website? | If you are presenting a website, an internet product or an app, yo"
+      },
+      {
+        "slide": 18,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 1,
+        "chars": 123,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting a website? | If you are presenting a website, an internet product or an app, yo"
+      },
+      {
+        "slide": 19,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 120,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting an app? | If you are presenting a website, an internet product or an app, you c"
+      },
+      {
+        "slide": 20,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 120,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting an app? | If you are presenting a website, an internet product or an app, you c"
+      },
+      {
+        "slide": 21,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 5,
+        "chars": 73,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "hello@mail.com | 555-111-222 | mydomain.com | Thank you! | Do you have any questions?"
+      },
+      {
+        "slide": 22,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 112,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Credits. | Presentation Template:  | SlidesMania | Images:  | Unsplash | Fonts used in thi"
+      },
+      {
+        "slide": 23,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 52,
+        "custom_bezier_shapes": 243,
+        "chars": 14,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Editable Icons"
+      },
+      {
+        "slide": 24,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  },
+  {
+    "file": "cinema_dark_hendrix.pptx",
+    "canvas_in": {
+      "w": 13.333,
+      "h": 7.5
+    },
+    "slide_count": 24,
+    "layout_count": 20,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "E392FA",
+      "dk2": "FFFFFF",
+      "lt2": "EEEEEE",
+      "accent1": "E392FA",
+      "accent2": "93A9F9",
+      "accent3": "FFFFFF",
+      "accent4": "FFFFFF",
+      "accent5": "FFFFFF",
+      "accent6": "FFFFFF",
+      "hlink": "FFFFFF",
+      "folHlink": "0097A7"
+    },
+    "top_srgb_colors": [
+      "000000",
+      "FFFFFF",
+      "424242",
+      "010101",
+      "262A2D",
+      "686A6E",
+      "262626",
+      "434343",
+      "4E4F51",
+      "252525"
+    ],
+    "top_fonts": [
+      "Calibri",
+      "Arial",
+      "DM Sans"
+    ],
+    "font_pt_range": [
+      10.0,
+      68.0
+    ],
+    "avg_chars_per_slide": 199.9,
+    "preset_geometries": {
+      "rect": 106,
+      "roundRect": 26,
+      "ellipse": 8,
+      "straightConnector1": 1,
+      "round2SameRect": 1
+    },
+    "slides_with_custom_bezier": [
+      7,
+      17,
+      20,
+      21,
+      23
+    ],
+    "custom_bezier_total": 485,
+    "masked_photo_total": 5,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 71,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here you can write a subtitle. | Here Goes Your | Your Presentation Title"
+      },
+      {
+        "slide": 2,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 155,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Hello! I’m... | Here is where you introduce yourself. | You can add your name, title and a"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 269,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Table of contents | We will talk about this first. | We will talk about this second. | Aft"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 145,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Add a brief introduction of your section here. | Let’s dive in and get to know some intere"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 199,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Elephants and storms. | Did you know that elephants can sense storms? | El"
+      },
+      {
+        "slide": 6,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 485,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Did you know that a cat uses its whiskers as feelers to determine if a spa"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 1,
+        "custom_bezier_shapes": 4,
+        "chars": 102,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Clearly, animals know more than we think, and think a great deal more than we know. | Iren"
+      },
+      {
+        "slide": 8,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 203,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Dogs can smell your feelings. | Dogs can pick up on subtle changes in your scent, which ca"
+      },
+      {
+        "slide": 9,
+        "pics": 1,
+        "masked_pics": 1,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 157,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Pandas don’t hibernate. | When winter approaches, they head lower down their mountain home"
+      },
+      {
+        "slide": 10,
+        "pics": 1,
+        "masked_pics": 1,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 205,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Koalas are even more lazy than cats. | Koalas don’t have much energy and, when not feastin"
+      },
+      {
+        "slide": 11,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 195,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "C | ats use their whiskers as feelers... | ... | to determine if a space is too small to s"
+      },
+      {
+        "slide": 12,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 577,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Pandas don’t hibernate. | It is estimated that more than 50 million kangar"
+      },
+      {
+        "slide": 13,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 134,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is where you section ends. Duplicate this set of slides as many times you need to go "
+      },
+      {
+        "slide": 14,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 96,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Some facts about my cats.  | Traveled by plane. Twice! | Of my cats are adorable. | 100% |"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 262,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Let’s review some facts. | Elephants | Koalas are even more lazy than cats. | Dogs | Eleph"
+      },
+      {
+        "slide": 16,
+        "pics": 3,
+        "masked_pics": 3,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 313,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Erika V. | This is our team! | John S. | Marie M. | Lorem ipsum dolor sit amet, consectetu"
+      },
+      {
+        "slide": 17,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 211,
+        "chars": 236,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is an editable world map. | Showcase places | 100% Editable | You can use maps to sho"
+      },
+      {
+        "slide": 18,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 338,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And this is a timeline or process | 1995 | Lorem ipsum dolor sit amet, consectetuer adipis"
+      },
+      {
+        "slide": 19,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 133,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting a website or an app? | If you are presenting a website, an internet product or "
+      },
+      {
+        "slide": 20,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 22,
+        "chars": 133,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting a website or an app? | If you are presenting a website, an internet product or "
+      },
+      {
+        "slide": 21,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 5,
+        "chars": 73,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Do you have any questions? | hello@mail.com | 555-111-222 | mydomain.com | Thank you!"
+      },
+      {
+        "slide": 22,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 102,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Credits. | Presentation Template:  | SlidesMania | Sample  | Images:  | Unsplash | Fonts u"
+      },
+      {
+        "slide": 23,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 52,
+        "custom_bezier_shapes": 243,
+        "chars": 14,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Editable Icons"
+      },
+      {
+        "slide": 24,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  },
+  {
+    "file": "cinema_hepburn.pptx",
+    "canvas_in": {
+      "w": 13.333,
+      "h": 7.5
+    },
+    "slide_count": 10,
+    "layout_count": 7,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "FFFFFF",
+      "dk2": "44546A",
+      "lt2": "E7E6E6",
+      "accent1": "4472C4",
+      "accent2": "ED7D31",
+      "accent3": "A5A5A5",
+      "accent4": "FFC000",
+      "accent5": "5B9BD5",
+      "accent6": "70AD47",
+      "hlink": "0563C1",
+      "folHlink": "954F72"
+    },
+    "top_srgb_colors": [
+      "FFFF00",
+      "C30E0D",
+      "980A0A"
+    ],
+    "top_fonts": [
+      "Raleway Medium",
+      "Limelight",
+      "Raleway",
+      "Calibri Light",
+      "Calibri"
+    ],
+    "font_pt_range": [
+      24.0,
+      66.0
+    ],
+    "avg_chars_per_slide": 44.2,
+    "preset_geometries": {
+      "ellipse": 48,
+      "rect": 33,
+      "pie": 29,
+      "star5": 3,
+      "roundRect": 2
+    },
+    "slides_with_custom_bezier": [],
+    "custom_bezier_total": 0,
+    "masked_photo_total": 0,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      },
+      {
+        "slide": 2,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 0,
+        "chars": 28,
+        "has_morph": false,
+        "has_anim": true,
+        "sample_text": "SlidesMania | PRESENTS | YOUR  | TITLE"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 0,
+        "chars": 85,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "YOU CAN EMBED VIDEOS FROM  | YOUTUBE |  HERE OR EVEN VIDEOS PREVIOUSLY UPLOADED TO YOUR DR"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 0,
+        "chars": 23,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "30th  | CENTURY | WOLF | PRESENTS"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 50,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "OR HERE, SO THE CURTAIN DOES NOT GET IN THE WAY ;)"
+      },
+      {
+        "slide": 6,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 22,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "OR TAKE THE SITS AWAY."
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 52,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "HERE YOU CAN ADD AN INTRODUCTION FOR YOUR NEXT VIDEO"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 23,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "BARNER BROTHERS | PRESENTS"
+      },
+      {
+        "slide": 9,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 106,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "BIG THANKS FOR THOSE WHO PROVIDED THESE RESOURCES FOR FREE! | Fonts | used | :  | Limeligh"
+      },
+      {
+        "slide": 10,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 0,
+        "chars": 9,
+        "has_morph": false,
+        "has_anim": true,
+        "sample_text": "THANK YOU"
+      }
+    ]
+  },
+  {
+    "file": "collage_magazine.pptx",
+    "canvas_in": {
+      "w": 13.333,
+      "h": 7.5
+    },
+    "slide_count": 17,
+    "layout_count": 15,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "FFFFFF",
+      "dk2": "158158",
+      "lt2": "F3F3F3",
+      "accent1": "058DC7",
+      "accent2": "50B432",
+      "accent3": "ED561B",
+      "accent4": "EDEF00",
+      "accent5": "24CBE5",
+      "accent6": "64E572",
+      "hlink": "2200CC",
+      "folHlink": "551A8B"
+    },
+    "top_srgb_colors": [
+      "000000"
+    ],
+    "top_fonts": [
+      "Calibri",
+      "Alex Brush",
+      "Didact Gothic",
+      "DM Sans",
+      "Anton",
+      "Arial",
+      "Alice",
+      "Barlow Semi Condensed;600"
+    ],
+    "font_pt_range": [
+      12.0,
+      90.0
+    ],
+    "avg_chars_per_slide": 193.1,
+    "preset_geometries": {
+      "rect": 147,
+      "straightConnector1": 14,
+      "ellipse": 4,
+      "triangle": 2
+    },
+    "slides_with_custom_bezier": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16
+    ],
+    "custom_bezier_total": 312,
+    "masked_photo_total": 0,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 4,
+        "chars": 37,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "e | GROUP | This is your subtitle. | P | r | O | e | C | t | r | e | J"
+      },
+      {
+        "slide": 2,
+        "pics": 3,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 18,
+        "chars": 153,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "I’m… | Here is where you introduce yourself. | You can add your name, title and a little b"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 1,
+        "chars": 151,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": " T | able of contents. | 01 | We will talk about this first. | 02 | We will talk about thi"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 147,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "We will talk about this first. | Add a brief introduction of your section here: | Let’s di"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 1,
+        "chars": 268,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know | ? | Did you know that elephants can sense storms? | Elephants may be able t"
+      },
+      {
+        "slide": 6,
+        "pics": 2,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 3,
+        "chars": 214,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Koalas are even more lazy than cats. | Koalas don’t have much energy and, when not feastin"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 2,
+        "chars": 104,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Clearly, animals know more than we think, and think a great deal more than we know. | ― Ir"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 1,
+        "chars": 443,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Did you know? | Did you know that dogs can smell your feelings? | Dogs can pick up on subt"
+      },
+      {
+        "slide": 9,
+        "pics": 3,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 2,
+        "chars": 195,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Cats love to sleep. | A fifteen-year-old cat has probably spent ten years of its life slee"
+      },
+      {
+        "slide": 10,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 2,
+        "chars": 136,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "interesting facts! | This is where you section ends. Duplicate this set of slides as many "
+      },
+      {
+        "slide": 11,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 432,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Add your title here. | Far far away, behind the word mountains, far from the countries Vok"
+      },
+      {
+        "slide": 12,
+        "pics": 6,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 26,
+        "chars": 212,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is our team. | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. | Erika V. |"
+      },
+      {
+        "slide": 13,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 4,
+        "chars": 381,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "L | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. | Lorem ipsum dolor sit amet"
+      },
+      {
+        "slide": 14,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 5,
+        "chars": 74,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Do you have any questions? | hello@mail.com | 555-111-222 | mydomain.com | Y | N | O | k |"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 127,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Credits. | Presentation Template:  | SlidesMania | Sample Images:  | Unsplash | Fonts used"
+      },
+      {
+        "slide": 16,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 52,
+        "custom_bezier_shapes": 243,
+        "chars": 15,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Editable Icons."
+      },
+      {
+        "slide": 17,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  },
+  {
+    "file": "interactive_notebook.pptx",
+    "canvas_in": {
+      "w": 11.5,
+      "h": 7.0
+    },
+    "slide_count": 20,
+    "layout_count": 15,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "277DA1",
+      "dk2": "577590",
+      "lt2": "4D908E",
+      "accent1": "43AA8B",
+      "accent2": "90BE6D",
+      "accent3": "F9C74F",
+      "accent4": "F9844A",
+      "accent5": "F3722C",
+      "accent6": "F94144",
+      "hlink": "FF0000",
+      "folHlink": "0097A7"
+    },
+    "top_srgb_colors": [
+      "FFFFFF"
+    ],
+    "top_fonts": [
+      "Fira Sans Medium",
+      "Arial"
+    ],
+    "font_pt_range": [],
+    "avg_chars_per_slide": 56.4,
+    "preset_geometries": {
+      "rect": 172
+    },
+    "slides_with_custom_bezier": [],
+    "custom_bezier_total": 0,
+    "masked_photo_total": 0,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 42,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here your subtitle | Here Goes Your Title"
+      },
+      {
+        "slide": 2,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 550,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Or a table of contents.  | Do not delete or add slides, duplicate the existing ones so you"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC A"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title A"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC B"
+      },
+      {
+        "slide": 6,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title B"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC C"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title C"
+      },
+      {
+        "slide": 9,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC D"
+      },
+      {
+        "slide": 10,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title D"
+      },
+      {
+        "slide": 11,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC E"
+      },
+      {
+        "slide": 12,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title E"
+      },
+      {
+        "slide": 13,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC F"
+      },
+      {
+        "slide": 14,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title F"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC G"
+      },
+      {
+        "slide": 16,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title G"
+      },
+      {
+        "slide": 17,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 7,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TOPIC H"
+      },
+      {
+        "slide": 18,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 46,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And here goes your text. | Here Goes Your Title H"
+      },
+      {
+        "slide": 19,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      },
+      {
+        "slide": 20,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  },
+  {
+    "file": "minimal_editorial.pptx",
+    "canvas_in": {
+      "w": 10.0,
+      "h": 5.625
+    },
+    "slide_count": 25,
+    "layout_count": 8,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "FFFFFF",
+      "dk2": "595959",
+      "lt2": "EEEEEE",
+      "accent1": "6FA8DC",
+      "accent2": "0B5394",
+      "accent3": "073763",
+      "accent4": "3D85C6",
+      "accent5": "FFFFFF",
+      "accent6": "FFFFFF",
+      "hlink": "073763",
+      "folHlink": "0097A7"
+    },
+    "top_srgb_colors": [
+      "000000",
+      "FFFFFF",
+      "282828",
+      "D9D9D9",
+      "F3F3F3",
+      "D8D8D8",
+      "262626",
+      "3D85C6",
+      "171717",
+      "C2C2C2"
+    ],
+    "top_fonts": [
+      "Calibri",
+      "Montserrat",
+      "Arial",
+      "Montserrat ExtraBold",
+      "Montserrat Medium",
+      "Montserrat SemiBold",
+      "Roboto",
+      "Raleway"
+    ],
+    "font_pt_range": [
+      8.0,
+      96.0
+    ],
+    "avg_chars_per_slide": 208.6,
+    "preset_geometries": {
+      "rect": 139,
+      "ellipse": 13,
+      "roundRect": 5,
+      "straightConnector1": 4,
+      "wedgeRectCallout": 3,
+      "trapezoid": 3,
+      "round2SameRect": 1
+    },
+    "slides_with_custom_bezier": [
+      11,
+      14,
+      15,
+      19,
+      23
+    ],
+    "custom_bezier_total": 535,
+    "masked_photo_total": 0,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 18,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "YOUR | Here goes | TITLE"
+      },
+      {
+        "slide": 2,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 242,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor"
+      },
+      {
+        "slide": 3,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 164,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "POINTS HERE | ADD YOUR TALKING | We will talk about this first. | We will talk about this "
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 29,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "ABOUT THIS FIRST | WE WILL TALK  | 3"
+      },
+      {
+        "slide": 5,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 211,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "One of the keys to an effective presentation is keeping it simple, concentrate on your cor"
+      },
+      {
+        "slide": 6,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 24,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "MAIN POINT HERE | ADD YOUR | 5"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 10,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "GREAT | IDEA | 6"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 428,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Remember that most of our presentation templates allow you to change the colors by editing"
+      },
+      {
+        "slide": 9,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 429,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "TITLE  | HERE | ADD YOUR  | Here you can add a subtitle. | 8 | Did you know that pandas do"
+      },
+      {
+        "slide": 10,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 137,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Images are a big part of any slideshow presentation. They help your audience connect with "
+      },
+      {
+        "slide": 11,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 8,
+        "chars": 454,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Add diagrams to explain your ideas. | Vestibulum congue tempus | Lorem ipsum dolor sit ame"
+      },
+      {
+        "slide": 12,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 112,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And tables to compare data. | 11 | 1P | 2P | 3P | DOGS | 150,000 | 160,000 | 350,000 | CAT"
+      },
+      {
+        "slide": 13,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 498,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Use charts for a more visual way to present information. | 12 | TITLE A | TITLE B | TITLE "
+      },
+      {
+        "slide": 14,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 211,
+        "chars": 194,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "And tables to compare data. | 13 | You can use maps to  | show  | your offices |  or marke"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 39,
+        "custom_bezier_shapes": 80,
+        "chars": 527,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "You can create your own infographics using icons. | 14 | Far far away, behind the word mou"
+      },
+      {
+        "slide": 16,
+        "pics": 5,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 330,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Add your timeline here. | 15 | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. |"
+      },
+      {
+        "slide": 17,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 210,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Or use this |  timeline. | 16 | You can use this slide to show milestones | Or the history"
+      },
+      {
+        "slide": 18,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 0,
+        "chars": 202,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "If you are presenting a website, an internet product or an app, you can use this computer "
+      },
+      {
+        "slide": 19,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 2,
+        "custom_bezier_shapes": 1,
+        "chars": 200,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "If you are presenting a website, an internet product or an app, you can use this laptop mo"
+      },
+      {
+        "slide": 20,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 200,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "If you are presenting a website, an internet product or an app, you can use this tablet mo"
+      },
+      {
+        "slide": 21,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 204,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "If you are presenting a website, an internet product or an app, you can use this smartphon"
+      },
+      {
+        "slide": 22,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 30,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "THANK | YOU | 21 | Font used:  | Montserrat"
+      },
+      {
+        "slide": 23,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 51,
+        "custom_bezier_shapes": 235,
+        "chars": 15,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "ICONS | EDITABLE | 22"
+      },
+      {
+        "slide": 24,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 139,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "PRESENTATION TEMPLATE | SLIDESMANIA | Images: Unsplash | Please keep this slide or mention"
+      },
+      {
+        "slide": 25,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  },
+  {
+    "file": "vintage_newspaper.pptx",
+    "canvas_in": {
+      "w": 13.333,
+      "h": 7.5
+    },
+    "slide_count": 21,
+    "layout_count": 15,
+    "theme_colors": {
+      "dk1": "000000",
+      "lt1": "FFFFFF",
+      "dk2": "158158",
+      "lt2": "F3F3F3",
+      "accent1": "058DC7",
+      "accent2": "50B432",
+      "accent3": "ED561B",
+      "accent4": "EDEF00",
+      "accent5": "24CBE5",
+      "accent6": "64E572",
+      "hlink": "2200CC",
+      "folHlink": "551A8B"
+    },
+    "top_srgb_colors": [
+      "000000",
+      "FFFFFF",
+      "424242",
+      "010101",
+      "262A2D",
+      "686A6E",
+      "262626",
+      "434343",
+      "4E4F51",
+      "252525"
+    ],
+    "top_fonts": [
+      "Calibri",
+      "Arial",
+      "IM Fell English SC",
+      "UnifrakturMaguntia",
+      "Playfair Display"
+    ],
+    "font_pt_range": [
+      9.0,
+      100.0
+    ],
+    "avg_chars_per_slide": 243.7,
+    "preset_geometries": {
+      "rect": 165,
+      "roundRect": 10,
+      "straightConnector1": 2,
+      "ellipse": 2,
+      "round2SameRect": 1
+    },
+    "slides_with_custom_bezier": [
+      7,
+      17,
+      18,
+      20
+    ],
+    "custom_bezier_total": 272,
+    "masked_photo_total": 1,
+    "slides": [
+      {
+        "slide": 1,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 96,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "You can add a subtitle here. | Your Presentation  | Title |  Goes Here | You can add your "
+      },
+      {
+        "slide": 2,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 309,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "J | John Smith. | Here is where you introduce yourself. | You can add your name, title and"
+      },
+      {
+        "slide": 3,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 223,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Table Of Contents | We will talk about this first. | We will talk about this second. | Aft"
+      },
+      {
+        "slide": 4,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 179,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "We Will Talk About This First. | A | dd a brief introduction of your section here: let’s d"
+      },
+      {
+        "slide": 5,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 304,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "D | Did You Know? | Did you know that elephants can sense storms? | Elephants may be able "
+      },
+      {
+        "slide": 6,
+        "pics": 1,
+        "masked_pics": 1,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 238,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Koalas Are Even More Lazy Than Cats. | Koalas don’t have much energy and, when not feastin"
+      },
+      {
+        "slide": 7,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 2,
+        "chars": 144,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Clearly, Animals Know More Than We Think, And Think A Great Deal More Than We Know. | ― Ir"
+      },
+      {
+        "slide": 8,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 481,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "D | Did You Know? | Did you know that a cat uses its whiskers as feelers to determine if a"
+      },
+      {
+        "slide": 9,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 220,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Cats Love To Sleep. | A fifteen-year-old cat has probably spent ten years of its life slee"
+      },
+      {
+        "slide": 10,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 334,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "4 | 3 | 2 | 1 | Characteristics | Lorem ipsum dolor sit amet, consectetuer adipiscing elit"
+      },
+      {
+        "slide": 11,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 409,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Add Your Title Here | Chart | Title of your presentation. | 0 % | 60 % | 40 % | 20 % | 80 "
+      },
+      {
+        "slide": 12,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 177,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Very Interesting Facts! | End of section | Title of your presentation. | This is where you"
+      },
+      {
+        "slide": 13,
+        "pics": 3,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 245,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This is Our Team | Erika V. | John S. | Marie M. | Lorem ipsum dolor sit amet, consectetue"
+      },
+      {
+        "slide": 14,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 468,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Something about this. | Something about that. | Something about this. | Add your Title Her"
+      },
+      {
+        "slide": 15,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 422,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "This Is A Timeline | 1999 | Lorem ipsum dolor sit amet, consectetuer adipiscing elit. | 20"
+      },
+      {
+        "slide": 16,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 163,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting A Website Or An App? | If you are presenting a website, an internet product or "
+      },
+      {
+        "slide": 17,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 3,
+        "custom_bezier_shapes": 22,
+        "chars": 167,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Presenting A Website Or An App? | If you are presenting a website, an internet product or "
+      },
+      {
+        "slide": 18,
+        "pics": 1,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 5,
+        "chars": 110,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "T | Thank You! | Do you have any questions? | hello@mail.com | 555-111-222 | mydomain.com "
+      },
+      {
+        "slide": 19,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 171,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "C | Credits. | Presentation Template:  | SlidesMania | Sample Images:  | Unsplash | Fonts "
+      },
+      {
+        "slide": 20,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 52,
+        "custom_bezier_shapes": 243,
+        "chars": 14,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": "Editable Icons"
+      },
+      {
+        "slide": 21,
+        "pics": 0,
+        "masked_pics": 0,
+        "groups": 0,
+        "custom_bezier_shapes": 0,
+        "chars": 0,
+        "has_morph": false,
+        "has_anim": false,
+        "sample_text": ""
+      }
+    ]
+  }
+]

@@ -33,7 +33,14 @@ _export_com.ps1
 05_showcase_decks/**/svg_assets/
 05_showcase_decks/**/assets/
 05_showcase_decks/**/_audit_out/
+05_showcase_decks/**/audit_out/
+05_showcase_decks/**/_human_*_skeleton.pptx
+05_showcase_decks/**/汤姆索亚历险记_*.pptx
 05_showcase_decks/**/*.mp4
+
+# External raw human template binaries & large 4K lookbooks (keep MANIFEST, DNA_REPORT & DECONSTRUCTION docs)
+06_human_template_bank/raw_pptx/*.pptx
+06_human_template_bank/lookbooks/*.jpg
 
 # Local pointers, Office temporary lock files & OS junk
 .workspace_path

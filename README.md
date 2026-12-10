@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 高审美与小学教育双轨原生 PPT 创作插件、快速逆向复现引擎与 108 站资源金库 (v6.2)
+# `elem-edu-pptx` — 高审美与小学教育双轨原生 PPT 创作插件、人类顶级母版基因手术台与 108 站资源金库 (v7.0)
 
 > **标准 Antigravity 插件 (`plugin.json` + 智能提示词注入 `hooks.json` + 常驻美学规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 双核心技能) · 100% 原生可编辑 `.pptx`**
-> **主支线分明 × 双赛道分治**：默认走**「极简素底主线」**（纯白 `#FFFFFF` / 微冷灰 `#F8FAFC` + 单一克制主色 + 强字号级差 + `0.5pt` 细丝与逻辑图解），按需选配 **Android Material You 莫奈动态色阶 / 印象派外光 / 宋画矿物色支线**；全面贯通**「轨道 A：小学全科课堂与班会互动课件」**与**「轨道 B：五年制小学教育（大三～大五）高校专业汇报、见习实证调研、匿名说课竞赛与课题开题答辩 PPT」**，内置 **`blueprint_extractor.py` 0.2s 优秀参考页视觉逆向快速复现引擎**！
+> **反预制菜世界观定制 × 主支线分明 × 双赛道分治**：内置 **`06_human_template_bank/` 7 套风格迥异人类设计师原生 `.pptx` 成品基因拆解库与 `pptx_dna_harvester.py` 手术引擎** + **`blueprint_extractor.py` 0.2s 视觉逆向快速复现引擎**；常规教研学术守**「极简素底主线」**，人文与主题课堂展出版物/画报级独特审美锋芒；锁定**少字好中文**与**同源硬件级连续 `Morph` 电影镜头语言**！
 
 ---
 
@@ -72,9 +72,11 @@ elem-edu-pptx/
 ├── 03_asset_vault/                        # 108 站零死链全品类资源图谱 RESOURCE_ATLAS.md + 本地底材/格线/按需开源字体缓存
 ├── 04_style_archetypes/                   # 十大流派 60 页全 CLEAN 真机基准（BENCHMARK_CATALOG.md + Archetype_A..J）
 ├── 05_showcase_decks/                     # 【双赛道实战代表作】
+│   ├── Tom_Sawyer_Human_DNA_10P/          # ⭐ [v7.0 人类原生母版基因手术旗舰] 五年制小教大三《儿童文学》<汤姆·索亚历险记> 10P (融合复古新闻画报+胡桃木拍立得手账+1140线暗场岩洞三幕与双硬件Morph, 10/10 CLEAN)
 │   ├── Uni_Pedagogy_Minimal_Repro_4P/     # ⭐ [轨道 B 极简主线 & 快速复现标杆] 小教大三见习三线表/问卷圆环/匿名说课泳道/开题路线图 (4/4 CLEAN)
 │   ├── Labor_Class_Meeting_12P/           # ⭐ [轨道 A 小学班会 & 高颜值字体标杆] 四年级《双手种出的光》12 页全栈互动班会 (12/12 CLEAN)
 │   └── Monet_Light_And_Writing_12P/       # [早期审美演进反面对照样本] 保留供第七卷病理切片对照参考
+├── 06_human_template_bank/                # 【人类顶尖设计师原生 PPTX 基因拆解库】7 大迥异流派 MANIFEST / DNA_REPORT / 五大 OOXML 手术排雷铁律
 ├── setup.ps1 / setup.sh                   # 跨平台一键初始化与插件自动安装脚本
 ├── USER_HABITS_AND_SANDBOX.md             # 创作者个人哲学与战前沙盘独立侧挂本
 └── WORKSPACE_STATE.md                     # AI 代理 5 秒无缝接棒总账本
