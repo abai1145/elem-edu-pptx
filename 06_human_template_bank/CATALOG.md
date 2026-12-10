@@ -27,13 +27,27 @@
 | `uni_swiss_academic` | 瑞士国际主义极简学术 / 高校答辩与说课网格风 | 大学专业课汇报、毕业与大创开题答辩、竞赛匿名说课、教育见习调研 | 22P | 53 | 1026KB | `cover_hero`(S01)；`visual_story_split`(S02,S03,S04)；`illustrated_card`(S05,S06,S09)；`multi_visual_gallery`(S12,S13,S18) |
 | `vintage_newspaper` | 1870s 复古新闻画报 / 经典文学专刊风 | 外国文学与名著研读、历史新闻专题、人物传记画报、人文读书会 | 19P | 29 | 462KB | `cover_hero`(S01)；`illustrated_card`(S02,S03,S10)；`editorial_content`(S04,S16,S17)；`visual_story_split`(S05,S06,S09) |
 
-## 二、一键克隆组装与 OOXML 换血标准范式 (`human_deck_surgeon.py`)
+## 二、人类原装动态与课堂游戏交互轮子包 (`motion_wheels/*.pptx` · 4.43 MB 全内置)
+
+| 动态轮子 ID (`wheel_id`) | 原装 OOXML 动效/交互基因 | 最佳适用情境 | 页数 | 体积 | 黄金抽页速查 |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| `wheel_morph_carousel_agenda` | 7 页原装 `<p159:morph option="byObject"/>` 行星式丝滑轮播 + 2 页 `<p:timing>` | 章节目录轮播推进、四段式故事发展导航、人物群像轮换 | 8P | 530KB | `S01`(开场) → `S02~S05`(连续轮播聚焦议程) |
+| `wheel_timing_parallax_motion` | 4 页原装 `<p:animMotion>` 路径视差与 `<p:animScale>` 分层入场 | 高冲击力动态开场、多层空间错位漫游过渡页 | 4P | 1687KB | `S01~S04`(任意单抽或连抽均自带原装时间轴动画) |
+| `wheel_timing_earth_day_interactive` | 5 页原装 `<p:animRot>` 旋转动画 + 页面跳转互动卡片 | 小学科学/自然环保/班会互动探索课件 | 21P | 1723KB | `S01`(动态旋转封面)；`S03,S05`(动态图文互动页) |
+| `wheel_interactive_spinner` | **原装点击触发旋转抽题大转盘**（`interactiveSeq=3` + `<p:animRot>` 触发器） | 小学全科课堂随机点名、趣味抽题闯关、班会游戏互动 | 48P | 350KB | `S04`(6扇区点击旋转大转盘)；`S12`(12扇区转盘)；`S26`(24扇区转盘) |
+| `wheel_interactive_flashcards` | **30 组正反双向翻牌识字/问答卡**（120 处原装 `hlinkClick` 对应跳转） | 小学语文生字词闪卡、英语单词记忆、专业课概念自测 | 62P | 250KB | `S03+S04`(第1组正反卡，可配合 JSON `links` 绑定任意跳转页) |
+
+## 三、省 90% 上下文的零代码 JSON 总装范式 (`deck_composer.py` 首选) 与手术克隆 (`human_deck_surgeon.py`)
 
 ```bash
-# 1. 查看任意胶囊（或跨流派混编骨架）每一页的精确文本槽位与照片槽位坐标：
-python skills/elem-edu-pptx/scripts/human_deck_surgeon.py inspect 06_human_template_bank/capsules/vintage_newspaper.pptx
+# [首选·省90%上下文] 1. 一行查看任意静态胶囊或动态轮子的 15 行超薄槽位与最大字数预算：
+python skills/elem-edu-pptx/scripts/deck_composer.py schema vintage_newspaper --slides 1,2,15
+python skills/elem-edu-pptx/scripts/deck_composer.py schema wheel_interactive_spinner --slides 4
 
-# 2. 从 1~3 套人类净版胶囊无损克隆指定页码组装为 13.333x7.5 新课题骨架（自动隔离跨母版背景与主题色）：
+# [首选·省90%上下文] 2. 编写 ~40 行 blueprint.json（支持混编 capsules + motion_wheels + 内联 awe_move + 免Key拉图 URI），1.4s 无 COM 出片：
+python skills/elem-edu-pptx/scripts/deck_composer.py build blueprint.json
+
+# [深度几何定制备用] 从 1~3 套人类净版胶囊无损克隆指定页码组装为 13.333x7.5 骨架再用 Python 精修：
 python skills/elem-edu-pptx/scripts/human_deck_surgeon.py clone --out _skeleton.pptx \
-    vintage_newspaper:1,2,15,7,14,18 collage_magazine:12,9 cinema_dark_hendrix:8,11
+    vintage_newspaper:1,2,15 collage_magazine:12,9 cinema_dark_hendrix:8,11
 ```

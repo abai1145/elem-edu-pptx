@@ -46,6 +46,9 @@
   1. 多源精选 + 3 路 4K 挑刺官铁面过筛，淘汰 6 套平庸/劣质模板，锻造 **19 套 S/A 级净版人类母版胶囊（`06_human_template_bank/capsules/*.pptx`，共 445 页、9,200+ 条贝塞尔矢量）** 并随全局插件内置分发；
   2. 构建三大支柱高密度微卡（`PILLAR1_IMAGE_STAGING.md`、`PILLAR2_AWE_MOTION.md`、`PILLAR3_COPY_TYPOGRAPHY.md`，每张 `<4 KB`）与 `visual_and_motion_arsenal.py`（一键生成巨字透明核锁定穿行、五切片连续像素消缝归拢、4000px 无限画布漫游、三层视差、32-bit 余弦聚光灯游走与古典拱门/团扇画窗），并交付 24fps 真机验证标杆 `05_showcase_decks/Awe_Visual_And_Motion_Reel_6P/`（`6/6 CLEAN`）；
   3. 升级 `hooks/inject_ppt_craft.py` 为意图感知渐进式按需浮现路由器（哪里需要，哪枚 ~110 字微片才浮现一次）。
-- [ ] **M4（后续持续积累方向）**：
-  1. 在实战课题中继续吸纳新发现的顶尖动态交互 `.pptx` 胶囊（经 `distill_clean_capsules.py` 排雷 + 4K 挑刺达到 A/S 级方可入库）；
-  2. 按用户真实大学课程展示与小学试讲反馈，持续迭代 `USER_HABITS_AND_SANDBOX.md` 个人审美偏好。
+- [x] **M4（v8.5 已达成并上云 —— 找现成轮子 & 制作过程省 90% 上下文总装线）**：
+  1. **工业级跨平台零 COM 组装轮子 (`pptx-automizer`) + 40 行 JSON 零代码总装器 (`deck_composer.py`)**：师法 `icip-cas/PPTAgent` 与 `Presenton`，以 `deck_composer.py schema`（15 行超薄槽位）+ `deck_composer.py build <blueprint.json>` 取代每次手写 1,100 行 Python 脚本，单次制作上下文开支直降 **85%–92%**，`1.4s` 完成跨母版合体并通过官方 `office/validate.py` OOXML XSD 全量校验；
+  2. **5 套人类原装动态与课堂交互 `.pptx` 轮子 (`motion_wheels/*.pptx`, 4.43 MB)**：全库 24 套 `.pptx` 100% 归一化为 `13.333"×7.500"`，原损保留 `<p159:morph>` 行星轮播、`<p:animMotion>` 路径视差与 `interactiveSeq` 点击旋转抽题大转盘触发器；
+  3. **7 大免 Key 高清图与 32-bit 透明彩色绘本贴纸轮子 (`image_wheel_fetcher.py`)**：一键解析 `cleveland:`（3400px CC0 名画）、`openverse:` / `openverse_png:`（亿级摄影与透明物像）、`iconify:`（20万+ `fluent-emoji-flat`/`noto` 彩色免抠贴纸）、`artic:`。
+- [ ] **M5（后续实战演进）**：
+  1. 按用户大学专业课与小学试讲真实课题，用 `deck_composer.py` 极速低耗出片并持续打磨 `USER_HABITS_AND_SANDBOX.md` 个人品味偏好；大批量模板狩猎或长视频拆解可随时分发给“隔壁对话”异步并行入库。

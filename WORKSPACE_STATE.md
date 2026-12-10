@@ -1,13 +1,13 @@
-# 小学教育与高审美双轨 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v8.0 十九大人类净版胶囊、震撼镜头库与渐进浮现定版)
+# 小学教育与高审美双轨 PPT 持久战工作区总账 (`WORKSPACE_STATE.md` · v8.5 现成轮子总装、40行JSON省流引擎与渐进浮现定版)
 
-> **置顶防失忆必读**：每逢上下文压缩或新对话接棒，先读 [`MASTER_ROADMAP.md`](./MASTER_ROADMAP.md) + `skills/elem-edu-pptx/SKILL.md`（仅 35 行高密度决策树），按需渐进加载 `PILLAR1_IMAGE_STAGING.md` / `PILLAR2_AWE_MOTION.md` / `PILLAR3_COPY_TYPOGRAPHY.md` 与 [`06_human_template_bank/CATALOG.md`](./06_human_template_bank/CATALOG.md)！
+> **置顶防失忆必读**：每逢上下文压缩或新对话接棒，先读 [`MASTER_ROADMAP.md`](./MASTER_ROADMAP.md) + `skills/elem-edu-pptx/SKILL.md`（仅 28 行高密度决策树），默认优先用 **`deck_composer.py`（15 行 `schema` → 40 行 JSON Blueprint → 1.4s 零 COM 出片，节省 90% 上下文）**，按需渐进加载 `PILLAR1/2/3` 微卡与 [`06_human_template_bank/CATALOG.md`](./06_human_template_bank/CATALOG.md)！
 
 > **工作区定位**：跨平台公开云端插件仓库 `https://github.com/abai1145/elem-edu-pptx` 与本地持久战基地。
 > **核心战略（主支线分明 × 双赛道分治）**：
 > - **默认主线（90% 场景）**：**极简素净底**（纯白 `#FFFFFF` 或微冷暖素灰 `#F8FAFC` / `#FAF9F6` + 单一克制主色占屏 `3%–8%` + 强字号级差 + `0.5pt` 细丝与逻辑图解）；**莫奈动态色阶（`extractAndroidMonetPalette`）、印象派外光弥散、宋画矿物色均为按需选配的特色支线**。
 > - **轨道 A（小学全科课堂与班会线）**：`≥ 20pt`、`≤ 55 字`、一页一景（单图复用 `≤ 2` 次）、撕纸刮刮卡/闪卡/闯关微交互。
 > - **轨道 B（五年制小教高校专业课汇报 / 教育见习调研 / 匿名说课竞赛 / 大创与毕业开题答辩线）**：`≥ 14pt`、极简素底学术编辑部主线、结论型标题 + 6 大原生教育学术矢量逻辑图 + 零竖线三线表/降噪图表。
-> **联动全局插件**：`~/.gemini/config/plugins/elem-edu-pptx` (`v6.2.0`，含 `plugin.json`、`rules/AGENTS.md`、`hooks.json` 智能提示词注入、`agents/ppt-taste-critic.md` 毒舌审图官及双技能包，全仓 `0` 个人用户名硬编码）。
+> **联动全局插件**：`~/.gemini/config/plugins/elem-edu-pptx` (`v8.5.0`，内置 19 套静态胶囊 `capsules/` + 5 套原装动态交互轮子 `motion_wheels/` + `deck_composer.py` + `image_wheel_fetcher.py` + `hooks.json` 渐进提示词注入 + `agents/ppt-taste-critic.md`，全仓 `0` 个人用户名硬编码）。
 > **5 秒接棒铁律**：新对话接手只需先读本文件 + `skills/elem-edu-pptx/SKILL.md`，按赛道挑 `references/` 下 1–2 张轻量速查卡即可开工；**严禁在主对话直接读取大批历史散图**（看视频与真机审图一律派独立轻快子代理仅读合成的单张 4K 拼图 `atlas_4k.jpg` / `contact_sheet.jpg` / `motion_filmstrip.jpg`）。
 
 ---

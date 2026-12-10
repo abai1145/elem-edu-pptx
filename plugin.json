@@ -1,8 +1,8 @@
 {
   "name": "elem-edu-pptx",
   "displayName": "Elem-Edu & Studio PPTX Craft",
-  "version": "8.0.0",
-  "description": "高审美与小学教育原生 PPT 创作插件 v8.0：内置 19 套多源优胜净版人类母版胶囊（capsules/*.pptx）与跨画布换血手术引擎（human_deck_surgeon.py）、8 大非方框高阶图片表现与 5 大 60fps 震撼级连续 Morph 镜头代码库（visual_and_motion_arsenal.py）、意图触发式渐进按需浮现提示词钩子及 4K 单图毒舌挑刺质检。",
+  "version": "8.5.0",
+  "description": "高审美与小学教育原生 PPT 创作插件 v8.5：内置 19 套净版人类母版胶囊（capsules）+ 5 套人类原装动态/转盘翻牌交互轮子（motion_wheels）+ 7 大免 Key 亿级高清图与免抠贴纸轮子（image_wheel_fetcher.py）+ pptx-automizer 驱动的 40 行 JSON 零代码省上下文总装台（deck_composer.py）+ 意图触发渐进浮现钩子及 4K 单图毒舌质检。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "从内置的 19 套人类净版母版胶囊按课题世界观选型，做一份视觉与连续 Morph 运镜俱佳的大学专业课展示 PPT",

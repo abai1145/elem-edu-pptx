@@ -20,17 +20,17 @@ PROGRESSIVE_SLICES: list[tuple[str, re.Pattern | None, str]] = [
     (
         "CORE",
         None,  # Surfaces on first PPT-related turn
-        "[elem-edu-pptx v8.0 · 核心路由微核 (三大优先级：1.图片空间表现 > 2.震撼连续Morph动画 > 3.凝练好中文)]\n"
-        "• 【拒绝空白页手搓预制菜】：严禁套用“暖米底+红印章+撕纸三墓碑卡+左图右01/02/03”死模子！先查插件 `CATALOG.md` 从 18+ 套净版人类 `.pptx` 胶囊选型，用 `scripts/human_deck_surgeon.py` 克隆换血。\n"
-        "• 【按需渐进精读（勿一次全读）】：做图前读 `references/PILLAR1_IMAGE_STAGING.md`（非方框高阶表现）；做动效前读 `references/PILLAR2_AWE_MOTION.md`；写字排版前读 `references/PILLAR3_COPY_TYPOGRAPHY.md`。\n"
-        "• 【单图隔离终审】：出厂必跑 `validate.py` + `render_and_audit.py --check-motion`，派 `ppt-taste-critic` 仅读单张 4K 拼图。"
+        "[elem-edu-pptx v8.5 · 省流核心路由微核 (优先级：1.图片空间表现 > 2.震撼连续Morph/原装动态轮子 > 3.凝练好中文)]\n"
+        "• 【零造轮子·省90%上下文】：严禁手写千行代码硬搓“暖米底+红印章+三墓碑卡”！默认走 `scripts/deck_composer.py`：`list/schema <id>` 查 15 行槽位 → 写 ~40 行 JSON Blueprint（可混编 19 套静态胶囊 `capsules/`、5 套原装动态/转盘轮子 `motion_wheels/`、内联 `awe_move` 穿行镜头，图片直接填 `cleveland:`/`openverse:`/`iconify:`/`artic:` 免 Key URI）→ `build` 1.4s 零 COM 出片。\n"
+        "• 【按需渐进精读（勿一次全读）】：选型查 `CATALOG.md`；图片表现读 `references/PILLAR1_IMAGE_STAGING.md`；动效读 `references/PILLAR2_AWE_MOTION.md`；文案读 `references/PILLAR3_COPY_TYPOGRAPHY.md`。\n"
+        "• 【单图隔离终审】：必跑 `validate.py` + `render_and_audit.py --check-motion`，派 `ppt-taste-critic` 仅读单张 4K 拼图。"
     ),
     (
         "AWE_MOTION",
-        re.compile(r"(动画|动效|震撼|炫|丝滑|变形|morph|视差|推镜|漫游|切片|穿行|转场|流畅|镜头|动态)", re.IGNORECASE),
-        "[按需浮现 · 震撼级 60fps 动画微胶囊]\n"
-        "• 封杀廉价杂耍乱炖（禁混用拉幕/百叶窗/卷页 + 禁拆 12 个碎件打地鼠），全力释放空间几何连续 `Morph (1000-1250ms)` 震撼美感！\n"
-        "• 直接调用 `scripts/visual_and_motion_arsenal.py` 五大一行代码镜头：`stage_portal_dive_pair`（巨字画窗 14x 穿行）、`stage_venetian_5slice_convergence`（五切片错位丝滑合拢）、`stage_infinite_canvas_roam`（4000px 无限画布摇臂漫游）、`stage_parallax_3layer_depth`（1:2.2:4.0 裸眼 3D 视差）、`stage_spotlight_lens_glide`（暗场聚光灯游走）；跨页图片务必共享同一 `ImagePart`（`shared_key`）并清零 `flipH` 与 `360°` 伪旋转！"
+        re.compile(r"(动画|动效|震撼|炫|丝滑|变形|morph|视差|推镜|漫游|切片|穿行|转场|流畅|镜头|动态|转盘|翻牌|游戏)", re.IGNORECASE),
+        "[按需浮现 · 震撼级 60fps 镜头与原装动态轮子微胶囊]\n"
+        "• 封杀廉价杂耍乱炖（禁混用拉幕/百叶窗/卷页 + 禁拆碎件打地鼠），直接复用现成动态轮子与 60fps 空间连续 `Morph (1000-1250ms)`：\n"
+        "• ① `deck_composer.py` JSON 内联 `awe_move`（`portal_dive` 巨字透明核穿行、`venetian_5slice` 五切片消缝归拢、`spotlight_glide` 余弦聚光灯游走、`infinite_roam` 4000px 漫游）；② 直接抽 `motion_wheels/` 人类原装轮子（`wheel_morph_carousel_agenda` 原装轮播、`wheel_timing_parallax_motion` 路径视差、`wheel_interactive_spinner` 点击旋转抽题大转盘、`wheel_interactive_flashcards` 双向翻牌）。"
     ),
     (
         "ELEM_CLASS",

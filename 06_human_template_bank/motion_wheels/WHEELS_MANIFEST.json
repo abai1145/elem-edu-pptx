@@ -1,0 +1,419 @@
+{
+  "schema_version": "1.0",
+  "description": "Verified open-source PowerPoint motion, transition & interactive wheel bank containing native OOXML <p159:morph>, <p:timing>, <p:interactiveSeq> triggers, and bidirectional hlinkClick jump sequences (5 wheels total).",
+  "wheels": [
+    {
+      "filename": "wheel_morph_carousel_agenda.pptx",
+      "relative_path": "06_human_template_bank/motion_wheels/wheel_morph_carousel_agenda.pptx",
+      "source_name": "HypertextAssassin0273/Unique_PowerPoint_Presentations (Animated Carousel Agenda.pptx)",
+      "source_url": "https://raw.githubusercontent.com/HypertextAssassin0273/Unique_PowerPoint_Presentations/master/Animated%20Carousel%20Agenda.pptx",
+      "category": "morph_carousel_and_timing",
+      "file_size_bytes": 542414,
+      "total_slides": 8,
+      "verified_summary": {
+        "morph": 7,
+        "transition": 14,
+        "timing_slides": 2,
+        "animEffect": 12,
+        "animMotion": 0,
+        "animScale": 0,
+        "animRot": 0,
+        "anim": 0,
+        "set": 12
+      },
+      "recommended_scenarios": [
+        "单元导览与多议题切换页（左/中主视觉+右/下议程卡片轮播）",
+        "课文多段落/多人物/多实验步骤的Morph平滑推进展示",
+        "高对比卡片入场渐显（animEffect）+ 跨页空间缩放变焦"
+      ],
+      "animated_slides": [
+        {
+          "slide_index": 1,
+          "slide_xml": "ppt/slides/slide1.xml",
+          "title_preview": "AGENDA | TOPIC I | Short description of Topic I",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "animEffect": 7,
+            "set": 7
+          }
+        },
+        {
+          "slide_index": 2,
+          "slide_xml": "ppt/slides/slide2.xml",
+          "title_preview": "AGENDA | TOPIC I | Short description of Topic I | TOPIC II | Short description of Topic II",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 3,
+          "slide_xml": "ppt/slides/slide3.xml",
+          "title_preview": "AGENDA | TOPIC I | Short description of Topic I | TOPIC II | Short description of Topic II",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 4,
+          "slide_xml": "ppt/slides/slide4.xml",
+          "title_preview": "AGENDA | TOPIC II | Short description of Topic II | TOPIC III | Short description of Topic III",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 5,
+          "slide_xml": "ppt/slides/slide5.xml",
+          "title_preview": "AGENDA | TOPIC III | Short description of Topic III | TOPIC IV | Short description of Topic IV",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 6,
+          "slide_xml": "ppt/slides/slide6.xml",
+          "title_preview": "AGENDA | TOPIC IV | Short description of Topic IV | TOPIC V | Short description of Topic V",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 7,
+          "slide_xml": "ppt/slides/slide7.xml",
+          "title_preview": "AGENDA | TOPIC V | Short description of Topic V | TOPIC VI | Short description of Topic VI",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": false,
+          "timing_tags": {}
+        },
+        {
+          "slide_index": 8,
+          "slide_xml": "ppt/slides/slide8.xml",
+          "title_preview": "AGENDA | TOPIC VI | Short description of Topic VI",
+          "has_morph": true,
+          "morph_nodes": 1,
+          "transition_nodes": 2,
+          "transition_types": [
+            "morph",
+            "fade"
+          ],
+          "has_timing": true,
+          "timing_tags": {
+            "animEffect": 5,
+            "set": 5
+          }
+        }
+      ]
+    },
+    {
+      "filename": "wheel_timing_parallax_motion.pptx",
+      "relative_path": "06_human_template_bank/motion_wheels/wheel_timing_parallax_motion.pptx",
+      "source_name": "HypertextAssassin0273/Unique_PowerPoint_Presentations (Multiple Slides Parallax Effect.pptx)",
+      "source_url": "https://raw.githubusercontent.com/HypertextAssassin0273/Unique_PowerPoint_Presentations/master/Multiple%20Slides%20Parallax%20Effect.pptx",
+      "category": "timing_motion_path_parallax",
+      "file_size_bytes": 1727383,
+      "total_slides": 4,
+      "verified_summary": {
+        "morph": 0,
+        "transition": 8,
+        "timing_slides": 4,
+        "animEffect": 0,
+        "animMotion": 8,
+        "animScale": 0,
+        "animRot": 0,
+        "anim": 0,
+        "set": 0
+      },
+      "recommended_scenarios": [
+        "双层/多层前景背景错位移动的视差故事场景（animMotion路径动画）",
+        "地理景观/历史长卷/科学过程（如水循环、太阳系运动）逐页推拉切换",
+        "带原生Path路径坐标与时间轴缓动参数的动效参考母版"
+      ],
+      "animated_slides": [
+        {
+          "slide_index": 1,
+          "slide_xml": "ppt/slides/slide1.xml",
+          "title_preview": "PARALLAX | EFFECT FOR THE | MULTIPLE SLIDES",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 2,
+          "transition_types": [
+            "fade"
+          ],
+          "has_timing": true,
+          "timing_tags": {
+            "animMotion": 2
+          }
+        },
+        {
+          "slide_index": 2,
+          "slide_xml": "ppt/slides/slide2.xml",
+          "title_preview": "PARALLAX | EFFECT FOR THE | MULTIPLE SLIDES",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 2,
+          "transition_types": [
+            "fade"
+          ],
+          "has_timing": true,
+          "timing_tags": {
+            "animMotion": 2
+          }
+        },
+        {
+          "slide_index": 3,
+          "slide_xml": "ppt/slides/slide3.xml",
+          "title_preview": "I LOVE | DOGS",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 2,
+          "transition_types": [
+            "fade"
+          ],
+          "has_timing": true,
+          "timing_tags": {
+            "animMotion": 2
+          }
+        },
+        {
+          "slide_index": 4,
+          "slide_xml": "ppt/slides/slide4.xml",
+          "title_preview": "I LOVE | DOGS",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 2,
+          "transition_types": [
+            "fade"
+          ],
+          "has_timing": true,
+          "timing_tags": {
+            "animMotion": 2
+          }
+        }
+      ]
+    },
+    {
+      "filename": "wheel_timing_earth_day_interactive.pptx",
+      "relative_path": "06_human_template_bank/motion_wheels/wheel_timing_earth_day_interactive.pptx",
+      "source_name": "SlidesMania (Earth Day Free Presentation Template)",
+      "source_url": "https://docs.google.com/presentation/d/1i_U3l3sy9NWue2T4onPYzRAuz0uWpMRGWDllbXybZxc/export/pptx",
+      "category": "slidesmania_timing_rotation_and_edu",
+      "file_size_bytes": 1764602,
+      "total_slides": 21,
+      "verified_summary": {
+        "morph": 0,
+        "transition": 0,
+        "timing_slides": 5,
+        "animEffect": 0,
+        "animMotion": 0,
+        "animScale": 0,
+        "animRot": 3,
+        "anim": 12,
+        "set": 9
+      },
+      "recommended_scenarios": [
+        "小学科学/环保/自然探索/四季循环主题课堂课件",
+        "旋转天体/齿轮/循环图谱（复用animRot连续旋转与属性插值anim参数）",
+        "低龄友好插画风多页互动教学模板直接改词换血"
+      ],
+      "animated_slides": [
+        {
+          "slide_index": 1,
+          "slide_xml": "ppt/slides/slide1.xml",
+          "title_preview": "EARTH DAY | INVEST IN OUR PLANET",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "animRot": 1,
+            "anim": 5,
+            "set": 5
+          }
+        },
+        {
+          "slide_index": 2,
+          "slide_xml": "ppt/slides/slide2.xml",
+          "title_preview": "Hello! I’m... | Here is where you introduce yourself. | You can add your name, title and a little background. Right clic",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "anim": 1,
+            "set": 1
+          }
+        },
+        {
+          "slide_index": 4,
+          "slide_xml": "ppt/slides/slide4.xml",
+          "title_preview": "Or you can use this layout to present your ideas. | We will talk about this first. | We will talk about this second. | A",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "animRot": 1
+          }
+        },
+        {
+          "slide_index": 6,
+          "slide_xml": "ppt/slides/slide6.xml",
+          "title_preview": "Did you know? | Did you know that elephants can sense storms? | Elephants may be able to detect a thunderstorm from hund",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "anim": 6,
+            "set": 3
+          }
+        },
+        {
+          "slide_index": 9,
+          "slide_xml": "ppt/slides/slide9.xml",
+          "title_preview": "Did you know? | Did you know that a cat uses its whiskers as feelers to determine if a space is too small to squeeze thr",
+          "has_morph": false,
+          "morph_nodes": 0,
+          "transition_nodes": 0,
+          "transition_types": [],
+          "has_timing": true,
+          "timing_tags": {
+            "animRot": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "wheel_interactive_spinner",
+      "filename": "wheel_interactive_spinner.pptx",
+      "relative_path": "06_human_template_bank/motion_wheels/wheel_interactive_spinner.pptx",
+      "source_name": "SlidesMania (Spin the wheel! Free spinner template for PowerPoint exclusively.)",
+      "source_url": "https://drive.google.com/uc?export=download&id=1IMr0EERecXllMogvCT93K4NkvMWa7vBx",
+      "source_platform": "SlidesMania",
+      "source_title": "Spin the wheel! Free spinner template for PowerPoint exclusively.",
+      "source_page": "https://slidesmania.com/spin-the-wheel-free-powerpoint-template/",
+      "download_format": "native_pptx",
+      "category": "interactive_trigger_and_hlink_jump",
+      "file_size_bytes": 357888,
+      "total_slides": 48,
+      "xml_verified_metrics": {
+        "interactiveSeq_count": 3,
+        "interactive_slides": [
+          {
+            "slide": 4,
+            "variant": "6-slice wheel",
+            "interactiveSeq": 1,
+            "animRot": 2,
+            "clickEffect": 4
+          },
+          {
+            "slide": 11,
+            "variant": "12-slice wheel",
+            "interactiveSeq": 1,
+            "animRot": 2,
+            "clickEffect": 4
+          },
+          {
+            "slide": 24,
+            "variant": "24-slice wheel",
+            "interactiveSeq": 1,
+            "animRot": 2,
+            "clickEffect": 4
+          }
+        ],
+        "clickEffect_or_onClick_count": 12,
+        "animRot_count": 6,
+        "hlinkClick_count": 169,
+        "hlinksldjump_count": 169,
+        "rel_slide_targets_count": 127,
+        "bidirectional_slide_pairs": 45
+      },
+      "interaction_mechanics": [
+        "原生 <p:interactiveSeq> 点击触发器绑定指针/按钮：点击开始旋转（animRot），再次点击定格指针",
+        "提供 6 / 12 / 24 三种分片转盘架构（Slide 4 / 11 / 24）",
+        "扇区自带 ppaction://hlinksldjump 超链接，点击选中扇区直跳对应任务/题目页，并可双向跳回转盘主控页（45组双向跳转）"
+      ],
+      "recommended_scenarios": [
+        "课堂随机点名与小组抽签（24扇区全班学生/组别点名）",
+        "古诗背诵/生字词听写/口算大转盘随机抽题（6或12扇区）",
+        "课堂积分奖励与惩罚/幸运加分转盘互动"
+      ]
+    },
+    {
+      "id": "wheel_interactive_flashcards",
+      "filename": "wheel_interactive_flashcards.pptx",
+      "relative_path": "06_human_template_bank/motion_wheels/wheel_interactive_flashcards.pptx",
+      "source_name": "SlidesMania (Flashcards template for Google Slides, Canva and PowerPoint.)",
+      "source_url": "https://docs.google.com/presentation/d/1WEl4sBPxKrG7_sGS43q9er-Uq_1_1QnA_M0DslcMpNM/export/pptx",
+      "source_platform": "SlidesMania",
+      "source_title": "Flashcards template for Google Slides, Canva and PowerPoint.",
+      "source_page": "https://slidesmania.com/free-flashcards-template-for-google-slides-and-powerpoint/",
+      "download_format": "google_slides_export_pptx",
+      "category": "interactive_trigger_and_hlink_jump",
+      "file_size_bytes": 255637,
+      "total_slides": 62,
+      "xml_verified_metrics": {
+        "interactiveSeq_count": 0,
+        "clickEffect_or_onClick_count": 0,
+        "animRot_count": 0,
+        "hlinkClick_count": 120,
+        "hlinksldjump_count": 120,
+        "rel_slide_targets_count": 120,
+        "bidirectional_slide_pairs": 30
+      },
+      "interaction_mechanics": [
+        "30组完整双向翻牌跳板（共62页），通过 ppaction://hlinksldjump 实现正面题目卡与背面答案卡点击互翻",
+        "内置编号与翻面指示器支持顺序闯关或随机跳号抽查（120处内部幻灯片超链接跳转）"
+      ],
+      "recommended_scenarios": [
+        "小学英语单词卡/自然拼读看词说义、看图拼词翻牌核对",
+        "小学语文生字注音、组词、古诗上下句接龙翻牌揭晓",
+        "小学数学口算速算、应用题解题思路即时翻面验证"
+      ]
+    }
+  ]
+}

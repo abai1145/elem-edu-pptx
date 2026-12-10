@@ -1,7 +1,7 @@
-# `elem-edu-pptx` — 19 大人类净版母版胶囊军火库、60fps 震撼连续 `Morph` 镜头引擎与渐进式浮现插件 (v8.0)
+# `elem-edu-pptx` — 零造轮子总装台：19 套静态胶囊 + 5 套原装动态交互轮子 + 7 大免 Key 图源 + 40 行 JSON 省流引擎 (v8.5)
 
-> **标准 Antigravity 插件 (`plugin.json` + 意图感知渐进式浮现 `hooks.json` + 常驻规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 内置 19 套净版母版胶囊 `capsules/*.pptx`) · 100% 原生可编辑 `.pptx`**
-> **三大灵魂支柱优先级**：**① 图片内容与 8 大非方框空间表现形式** ＞ **② 震撼级 60fps 硬件连续 `Morph` 镜头表现形式** ＞ **③ 凝练好中文与画面留白共生**；内置 **意图触发式渐进按需浮现（Progressive Disclosure）提示词引擎**——哪里需要，对应的高密度微胶囊才在当前轮精准浮现，永不把几万字规则一股脑倾倒给新生 AI！
+> **标准 Antigravity 插件 (`plugin.json` + 意图感知渐进浮现 `hooks.json` + 常驻规则 `rules/AGENTS.md` + 毒舌审图官 `agents/ppt-taste-critic.md` + 内置 19 套静态胶囊 `capsules/*.pptx` & 5 套原装动态/转盘轮子 `motion_wheels/*.pptx`) · 100% 原生可编辑 `.pptx`**
+> **核心定位（超薄渐进式提示词路由器 × 现成顶级开源/人类轮子总装调度台）**：借力 `pptx-automizer`、`PPTAgent` 样式继承思想、克利夫兰艺术馆/Openverse/Iconify 免 Key 图源与人类原装动态 `.pptx` 轮子，用 **`deck_composer.py`（查 15 行 `schema` → 写 40 行 JSON Blueprint → 1.4s 零 COM 出片）** 将单次制作 PPT 的 AI 上下文开支暴降 **85%–92%**！
 
 ---
 
@@ -39,7 +39,7 @@ cd elem-edu-pptx
 bash ./setup.sh
 ```
 
-运行后自动安装依赖、构建本地高清底材与标准教学格线金库，并将整套 **`elem-edu-pptx` v6.2 标准插件**安装激活至 `~/.gemini/config/plugins/elem-edu-pptx`（同时兼容同步 `.agents/skills` 与 `.claude/skills`）。
+运行后自动安装依赖、构建本地高清底材与标准教学格线金库，并将整套 **`elem-edu-pptx` v8.5 标准插件**（含 19 套静态胶囊 + 5 套原装动态/转盘轮子）安装激活至 `~/.gemini/config/plugins/elem-edu-pptx`（同时兼容同步 `.agents/skills` 与 `.claude/skills`）。
 
 ---
 

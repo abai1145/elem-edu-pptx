@@ -36,10 +36,14 @@ foreach ($Item in @("plugin.json", "README.md", "hooks.json", "assets", "hooks",
   }
 }
 
-# Bundle distilled Human-DNA PPTX Capsules & Catalog directly inside the installed plugin for any-directory instant cloning!
+# Bundle distilled Human-DNA PPTX Capsules, Native Motion Wheels & Catalog directly inside the installed plugin!
 $CapSrc = Join-Path $RepoRoot "06_human_template_bank\capsules"
 if (Test-Path $CapSrc) {
   Copy-Item -Path $CapSrc -Destination (Join-Path $PluginDst "capsules") -Recurse -Force
+}
+$WheelSrc = Join-Path $RepoRoot "06_human_template_bank\motion_wheels"
+if (Test-Path $WheelSrc) {
+  Copy-Item -Path $WheelSrc -Destination (Join-Path $PluginDst "motion_wheels") -Recurse -Force
 }
 foreach ($BankDoc in @("CATALOG.md", "CAPSULE_INDEX.json", "HUMAN_DESIGN_DECONSTRUCTION.md")) {
   $DocSrc = Join-Path $RepoRoot "06_human_template_bank\$BankDoc"
@@ -79,4 +83,4 @@ foreach ($Root in $OtherRoots) {
   }
 }
 
-Write-Host "`nAll set! Plugin 'elem-edu-pptx' v8.0 (Human-DNA Capsule Arsenal + Smart Surgeon + 108-Source Vault) is active." -ForegroundColor Yellow
+Write-Host "`nAll set! Plugin 'elem-edu-pptx' v8.5 (Zero-Code JSON Deck Composer + 19 Capsules + 5 Native Motion Wheels + 7 Free Image APIs) is active." -ForegroundColor Yellow

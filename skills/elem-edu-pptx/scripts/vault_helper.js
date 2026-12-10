@@ -1305,6 +1305,40 @@ async function renderArtDisplayType(text, outPngPath, {
   };
 }
 
+/**
+ * [NEW v6.5 Image Wheel Bridge] Zero-key unified URI fetcher (`openverse:`, `openverse_png:`,
+ * `cleveland:`, `iconify:`, `artic:`) backed by Single Source of Truth `image_wheel_fetcher.py`.
+ */
+function fetchByWheelSpec(spec, outPath = null, { timeout = 8, noCache = false } = {}) {
+  const { execFile } = require("child_process");
+  const scriptPath = path.join(__dirname, "image_wheel_fetcher.py");
+  const args = [scriptPath, spec];
+  if (outPath) args.push(outPath);
+  if (timeout && timeout !== 8) args.push("--timeout", String(timeout));
+  if (noCache) args.push("--no-cache");
+  const pyCmd = process.env.PYTHON_BIN || "python";
+  return new Promise((resolve, reject) => {
+    execFile(pyCmd, args, { encoding: "utf8", timeout: Math.max(15000, timeout * 2500) }, (err, stdout, stderr) => {
+      if (err) {
+        return reject(new Error(`image_wheel_fetcher failed for '${spec}': ${stderr || err.message}`));
+      }
+      resolve(stdout.trim().split(/\r?\n/).pop().trim());
+    });
+  });
+}
+
+async function fetchOpenversePhoto(query, outPath = null) {
+  return fetchByWheelSpec(`openverse:${query}`, outPath);
+}
+
+async function fetchOpenversePng(query, outPath = null) {
+  return fetchByWheelSpec(`openverse_png:${query}`, outPath);
+}
+
+async function fetchColorSticker(query, outPath = null) {
+  return fetchByWheelSpec(`iconify:${query}`, outPath);
+}
+
 module.exports = {
   VAULT_DIR,
   renderSvgToPng,
@@ -1321,6 +1355,10 @@ module.exports = {
   fetchArticArtwork,
   fetchClevelandArtwork,
   fetchNasaImage,
+  fetchByWheelSpec,
+  fetchOpenversePhoto,
+  fetchOpenversePng,
+  fetchColorSticker,
   meltImageEdges,
   buildTornPaperCard,
   buildRadialGauge,

@@ -467,18 +467,35 @@ class HumanDeckSurgeon:
     ) -> bytes:
         tw, th = max(320, int(round(w_in * dpi))), max(320, int(round(h_in * dpi)))
         raw = Image.open(src_path)
+        has_real_alpha = False
         if raw.mode in ("RGBA", "LA") or (raw.mode == "P" and "transparency" in raw.info):
             rgba = raw.convert("RGBA")
-            bg = Image.new("RGBA", rgba.size, (*paper_bg, 255))
-            im = Image.alpha_composite(bg, rgba).convert("RGB")
+            extrema_a = rgba.getchannel("A").getextrema()
+            if extrema_a and extrema_a[0] < 245 and mode in ("natural", "contain", "sticker_png"):
+                has_real_alpha = True
+                im = rgba
+            else:
+                bg = Image.new("RGBA", rgba.size, (*paper_bg, 255))
+                im = Image.alpha_composite(bg, rgba).convert("RGB")
         else:
             im = raw.convert("RGB")
 
         if top_trim_pct > 0:
             im = im.crop((0, int(im.height * top_trim_pct), im.width, im.height))
 
-        if pad_ratio > 0:
-            iw, ih = int(tw * (1.0 - 2 * pad_ratio)), int(th * (1.0 - 2 * pad_ratio))
+        if has_real_alpha:
+            pad = pad_ratio if pad_ratio > 0 else (0.04 if mode in ("contain", "sticker_png") else 0.0)
+            iw, ih = max(16, int(tw * (1.0 - 2 * pad))), max(16, int(th * (1.0 - 2 * pad)))
+            sub = ImageOps.contain(im, (iw, ih), Image.Resampling.LANCZOS)
+            canvas = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+            canvas.paste(sub, ((tw - sub.width) // 2, (th - sub.height) // 2), sub)
+            buf = io.BytesIO()
+            canvas.save(buf, format="PNG", optimize=True)
+            return buf.getvalue()
+
+        if pad_ratio > 0 or mode == "contain":
+            eff_pad = pad_ratio if pad_ratio > 0 else 0.04
+            iw, ih = int(tw * (1.0 - 2 * eff_pad)), int(th * (1.0 - 2 * eff_pad))
             sub = ImageOps.contain(im, (iw, ih), Image.Resampling.LANCZOS)
             canvas = Image.new("RGB", (tw, th), paper_bg)
             canvas.paste(sub, ((tw - sub.width) // 2, (th - sub.height) // 2))
@@ -597,11 +614,67 @@ class HumanDeckSurgeon:
             Image.new("RGBA", (2, 2), (0, 0, 0, 0)).save(tiny, format="PNG")
             tiny_b = tiny.getvalue()
 
+            rel_valid_ids: dict[str, set[str]] = {}
+            for xml_n, rel_n in pairs:
+                if rel_n in zin.namelist():
+                    rel_valid_ids[xml_n] = {
+                        rel.attrib.get("Id", "") for rel in ET.fromstring(zin.read(rel_n))
+                    }
+                else:
+                    rel_valid_ids[xml_n] = set()
+
+            r_id_attr = qn("r:id")
+            hlink_tags = (qn("a:hlinkClick"), qn("a:hlinkHover"))
+            media_mimes = {
+                "jpg": "image/jpeg",
+                "jpeg": "image/jpeg",
+                "png": "image/png",
+                "gif": "image/gif",
+                "svg": "image/svg+xml",
+                "webp": "image/webp",
+            }
+            present_exts = {
+                n.rsplit(".", 1)[-1].lower()
+                for n in zin.namelist()
+                if n.startswith("ppt/media/") and "." in n
+            }
+
             with zipfile.ZipFile(tmp_p, "w", zipfile.ZIP_DEFLATED) as zout:
                 for item in zin.infolist():
                     data = zin.read(item.filename)
-                    if item.filename.startswith("ppt/media/") and item.filename not in active_media and len(data) > 4096:
+                    if item.filename == "[Content_Types].xml":
+                        ct_root = LET.fromstring(data)
+                        ct_ns = ct_root.nsmap.get(None, "http://schemas.openxmlformats.org/package/2006/content-types")
+                        declared = {
+                            el.get("Extension", "").lower()
+                            for el in ct_root.findall(f"{{{ct_ns}}}Default")
+                        }
+                        ct_changed = False
+                        for ext in sorted(present_exts):
+                            if ext in media_mimes and ext not in declared:
+                                d_el = LET.Element(f"{{{ct_ns}}}Default")
+                                d_el.set("Extension", ext)
+                                d_el.set("ContentType", media_mimes[ext])
+                                ct_root.insert(0, d_el)
+                                ct_changed = True
+                        if ct_changed:
+                            data = LET.tostring(ct_root, xml_declaration=True, encoding="UTF-8", standalone=True)
+                    elif item.filename.startswith("ppt/media/") and item.filename not in active_media and len(data) > 4096:
                         data = tiny_b
+                    elif item.filename in rel_valid_ids and (b"hlinkClick" in data or b"hlinkHover" in data):
+                        valid_ids = rel_valid_ids[item.filename]
+                        root = LET.fromstring(data)
+                        changed = False
+                        for ht in hlink_tags:
+                            for hl in list(root.findall(".//" + ht)):
+                                rid = hl.get(r_id_attr)
+                                if rid and rid not in valid_ids:
+                                    parent = hl.getparent()
+                                    if parent is not None:
+                                        parent.remove(hl)
+                                        changed = True
+                        if changed:
+                            data = LET.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
                     zout.writestr(item, data)
         tmp_p.replace(pptx_path)
 

@@ -28,6 +28,9 @@ done
 if [ -d "$REPO_ROOT/06_human_template_bank/capsules" ]; then
   cp -R "$REPO_ROOT/06_human_template_bank/capsules" "$PLUGIN_DST/capsules"
 fi
+if [ -d "$REPO_ROOT/06_human_template_bank/motion_wheels" ]; then
+  cp -R "$REPO_ROOT/06_human_template_bank/motion_wheels" "$PLUGIN_DST/motion_wheels"
+fi
 for DOC in CATALOG.md CAPSULE_INDEX.json HUMAN_DESIGN_DECONSTRUCTION.md; do
   if [ -f "$REPO_ROOT/06_human_template_bank/$DOC" ]; then
     cp "$REPO_ROOT/06_human_template_bank/$DOC" "$PLUGIN_DST/$DOC"
@@ -59,4 +62,4 @@ for ROOT in "${TARGETS[@]}"; do
 done
 
 echo ""
-echo "All set! Plugin elem-edu-pptx v8.0 (Human-DNA Capsule Arsenal + Smart Surgeon + 108-Source Vault) is active."
+echo "All set! Plugin elem-edu-pptx v8.5 (Zero-Code JSON Deck Composer + 19 Capsules + 5 Native Motion Wheels + 7 Free Image APIs) is active."
