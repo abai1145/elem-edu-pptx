@@ -20,7 +20,7 @@
     },
     {
       "awe_move": "spatial_callout",
-      "image": "assets/butterfly_clear.png",
+      "image": "iconify:butterfly",
       "mask_style": "rounded_rect",
       "bg_hex": "#F7F5EF",
       "accent_hex": "#214236",
@@ -50,7 +50,7 @@
     },
     {
       "awe_move": "monochrome_splash",
-      "image": "assets/grass_close.jpg",
+      "image": "openverse:green grass field macro",
       "kicker_a": "荒石园里的漫长守候",
       "title": "他在烈日下的荒草地里\n静静趴了四十年",
       "accent_word": "四十年",
@@ -65,7 +65,7 @@
       "from": "uni_art_museum:2",
       "photos": {
         "2": {
-          "src": "assets/dragonfly_art.jpg",
+          "src": "cleveland:insects",
           "mode": "vintage_warm"
         }
       },
@@ -102,7 +102,7 @@
     },
     {
       "awe_move": "magnifier_reveal",
-      "image": "assets/honeycomb_hex.jpg",
+      "image": "openverse:honeycomb",
       "bg_hex": "#F5F2EA",
       "accent_hex": "#B86B1B",
       "focus_xy": [0.44, 0.48],
