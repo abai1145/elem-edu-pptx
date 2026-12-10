@@ -36,5 +36,6 @@
    (1) 引入跨平台无 COM 组装引擎（`pptx-automizer`）与 40 行 JSON 配置化组装器（`deck_composer.py`），借鉴 `icip-cas/PPTAgent` 与 `Presenton` 样式继承思路，以 `deck_composer.py schema`（约 15 行精简槽位）加 `deck_composer.py build <blueprint.json>` 替代手写上千行 Python 代码，单次制作上下文开销降低 85% 至 92%，约 `1.4s` 完成跨母版合成并通过 `office/validate.py` OOXML XSD 校验；
    (2) 内置 5 套原装动态与课堂交互 `.pptx` 模板（`motion_wheels/*.pptx`，共 4.43 MB），全库 24 套 `.pptx` 统一规格为 `13.333" x 7.500"`，完整保留 `<p159:morph>` 轮播议程、`<p:animMotion>` 路径视差与 `interactiveSeq` 点击旋转抽题转盘触发器；
    (3) 构建 7 类免密钥高清图与 32-bit 透明彩色绘本贴纸拉取工具（`image_wheel_fetcher.py`），支持一键解析 `cleveland:`、`openverse:`、`openverse_png:`、`iconify:` 与 `artic:`。
-5. **M5（持续演进中）**：
-   结合大学专业课与小学试讲实际课题，使用 `deck_composer.py` 低开销生成演示文稿，持续完善极简几何写意技法、教学视频案例参考与 `USER_HABITS_AND_SANDBOX.md` 个人偏好记录；批量模板筛选或长视频学习任务可通过独立子会话异步并行整理入库。
+5. **M5（v9.0 至 v9.2 已完成：无框透气排版、反盒子堆砌审计与高精度知识机理动画闭环）**：
+   (1) 在 `render_and_audit.py` 中建立 `COVER_BOX_CLUTTER`、`BOX_FARM_CLUTTER` 与 `Object-Animated Slides` 覆盖率硬指标，在 `ppt_motion_kit.py` 中新增 `repeat="indefinite"` 无限循环与 `circle_orbit` 闭合圆周轨道动画；
+   (2) 确立“全局上限重审”机制：删去冗余小框后重新分配阅读距离（小学课堂主要正文提高至 20 至 24pt），在同一色彩体系内穿插深色沉浸重点页与全幅动态科普剖面页以打破单一机械版式，严控物种形态与数学比例精度（如蝉若虫、破土、蜕壳、成虫四阶段与 2.4% 精确比例尺、等面积几何周长对比表、局部放大镜 120 度隔墙动态描线引导），杜绝局部打补丁思维。
