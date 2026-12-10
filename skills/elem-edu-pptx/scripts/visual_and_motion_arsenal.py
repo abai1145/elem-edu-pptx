@@ -99,16 +99,25 @@ def render_masked_artwork_png(
     centering: tuple[float, float] = (0.5, 0.5),
     add_shadow: bool = True,
     border_hex: str | None = None,
+    rgba_bg_hex: str = "#FDFBF7",
 ) -> bytes:
     """
     Render an image inside an editorial non-rectangular mask (`arch`, `circle_fan`, `pebble`, `chamfer`)
     with 2x supersampled anti-aliasing and optional soft gallery drop shadow.
+    RGBA/transparent PNG sources are composited over `rgba_bg_hex` first to avoid dark fringes.
     """
     tw, th = max(240, int(round(w_in * dpi))), max(240, int(round(h_in * dpi)))
     ss = 2  # 2x supersampling for razor-sharp curved edges
     sw, sh = tw * ss, th * ss
 
-    im = Image.open(src_path).convert("RGB")
+    raw_im = Image.open(src_path)
+    if raw_im.mode in ("RGBA", "LA") or (raw_im.mode == "P" and "transparency" in raw_im.info):
+        rgba_src = raw_im.convert("RGBA")
+        bg_rgb = _hex_to_rgb_tuple(rgba_bg_hex)
+        bg_plate = Image.new("RGBA", rgba_src.size, (*bg_rgb, 255))
+        im = Image.alpha_composite(bg_plate, rgba_src).convert("RGB")
+    else:
+        im = raw_im.convert("RGB")
     im = ImageOps.fit(im, (tw, th), method=Image.Resampling.LANCZOS, centering=centering)
 
     mask_hi = Image.new("L", (sw, sh), 0)
@@ -121,10 +130,15 @@ def render_masked_artwork_png(
         r = bw // 2
         md.pieslice([x0, y0, x0 + 2 * r, y0 + 2 * r], 180, 360, fill=255)
         md.rectangle([x0, y0 + r, x1, y1], fill=255)
-    elif mask_style == "circle_fan":
+    elif mask_style in ("circle_fan", "circle"):
         d = min(bw, bh)
         cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
         md.ellipse([cx - d // 2, cy - d // 2, cx + d // 2, cy + d // 2], fill=255)
+    elif mask_style == "rounded_rect":
+        rad = max(8, int(min(bw, bh) * 0.08))
+        md.rounded_rectangle([x0, y0, x1, y1], radius=rad, fill=255)
+    elif mask_style in ("natural", "none", "rect"):
+        md.rectangle([x0, y0, x1, y1], fill=255)
     elif mask_style == "chamfer":
         c = int(min(bw, bh) * 0.14)
         pts = [(x0 + c, y0), (x1 - c, y0), (x1, y0 + c), (x1, y1 - c), (x1 - c, y1), (x0 + c, y1), (x0, y1 - c), (x0, y0 + c)]
@@ -585,14 +599,21 @@ def _add_clean_cjk_textbox(
     box_in: tuple[float, float, float, float],
     paragraphs_spec: list[tuple[str, float, tuple[int, int, int], bool, str, float]],
     align_right: bool = False,
+    align_center: bool = False,
+    valign_middle: bool = False,
+    shape_name: str = "",
 ):
     from pptx.dml.color import RGBColor
-    from pptx.enum.text import PP_ALIGN
+    from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
     from pptx.util import Pt
 
     tb = slide.shapes.add_textbox(Inches(box_in[0]), Inches(box_in[1]), Inches(box_in[2]), Inches(box_in[3]))
+    if shape_name:
+        tb.name = shape_name
     tf = tb.text_frame
     tf.word_wrap = True
+    if valign_middle:
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     bodyPr = tf._txBody.find(qn("a:bodyPr"))
     if bodyPr is not None:
@@ -604,7 +625,12 @@ def _add_clean_cjk_textbox(
 
     for idx, (txt, pt_sz, rgb, is_bold, cjk_face, spc_before_pt) in enumerate(paragraphs_spec):
         p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        p.alignment = PP_ALIGN.RIGHT if align_right else PP_ALIGN.LEFT
+        if align_center:
+            p.alignment = PP_ALIGN.CENTER
+        elif align_right:
+            p.alignment = PP_ALIGN.RIGHT
+        else:
+            p.alignment = PP_ALIGN.LEFT
         if spc_before_pt > 0:
             p.space_before = Pt(spc_before_pt)
         p.line_spacing = 1.32
@@ -669,12 +695,13 @@ def stage_pentagon_invert_pair(
     if kicker_a:
         _add_clean_cjk_textbox(
             slide_a,
-            (0.95, 1.02, 2.20, 0.55),
+            (0.95, 1.00, 4.50, 0.55),
             [(kicker_a, 20.0, bg_rgb, True, "Microsoft YaHei", 0.0)],
+            shape_name=f"!!{morph_prefix}_Badge",
         )
 
     pent_pts_a = _pentagon_world_vertices(box_a, norm_pent, rot_deg=0.0)
-    title_box_a = (2.45, 1.92, 9.95, 1.50)
+    title_box_a = (2.05, 1.76, 10.35, 1.42)
     title_png_a = _render_boolean_invert_title_png(
         title,
         title_box_in=title_box_a,
@@ -686,60 +713,79 @@ def stage_pentagon_invert_pair(
     )
     _bind_raw_media_shape(slide_a, title_png_a, *title_box_a, f"{morph_prefix}_InvertTitleA")
 
-    rule_a = slide_a.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.38), Inches(3.72), Inches(0.88), Inches(0.07))
+    rule_a = slide_a.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.35), Inches(3.70), Inches(0.88), Inches(0.07))
     rule_a.name = f"!!{morph_prefix}_Rule"
     rule_a.fill.solid()
     rule_a.fill.fore_color.rgb = RGBColor(*acc_rgb)
     rule_a.line.fill.background()
 
-    text_specs_a: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
     if subtitle:
-        text_specs_a.append((subtitle, 22.0, acc_rgb, True, "STZhongsong", 0.0))
+        _add_clean_cjk_textbox(
+            slide_a,
+            (6.35, 3.96, 6.50, 0.48),
+            [(subtitle, 22.0, acc_rgb, True, "STZhongsong", 0.0)],
+            shape_name=f"!!{morph_prefix}_Title",
+        )
     if body_a:
+        body_specs_a: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
         for b_idx, line in enumerate(body_a.split("\n")):
             if line.strip():
-                spc = 10.0 if (b_idx == 0 and subtitle) else (6.0 if b_idx > 0 else 0.0)
-                text_specs_a.append((line.strip(), 16.5, body_rgb, False, "Microsoft YaHei", spc))
-    if text_specs_a:
-        _add_clean_cjk_textbox(slide_a, (6.38, 4.00, 6.05, 2.55), text_specs_a)
+                spc = 6.0 if b_idx > 0 else 0.0
+                body_specs_a.append((line.strip(), 16.5, body_rgb, False, "Microsoft YaHei", spc))
+        if body_specs_a:
+            body_y_a = 4.52 if subtitle else 3.96
+            _add_clean_cjk_textbox(
+                slide_a,
+                (6.35, body_y_a, 6.50, 2.25),
+                body_specs_a,
+                shape_name=f"!!{morph_prefix}_Body",
+            )
 
     # 2. Slide B geometry: same pentagon glides right and rotates 10 degrees to open left content canvas
-    box_b = (7.52, 0.66, 5.15, 6.18)
-    outline_box_b = (7.24, 0.84, 5.15, 6.18)
+    box_b = (7.75, 0.66, 5.05, 6.18)
+    outline_box_b = (7.52, 0.84, 5.05, 6.18)
     _add_vector_pentagon(slide_b, outline_box_b, norm_pent, f"!!{morph_prefix}_Outline", None, outline_rgb, 1.25, 18.0)
     _add_vector_pentagon(slide_b, box_b, norm_pent, f"!!{morph_prefix}_Pentagon", acc_rgb, None, 0.0, 10.0)
 
-    pent_pts_b = _pentagon_world_vertices(box_b, norm_pent, rot_deg=10.0)
-    tag_text_b = badge_b or "02"
-    badge_box_b = (6.35, 1.85, 3.30, 1.65)
-    badge_png_b = _render_boolean_invert_title_png(
-        tag_text_b,
-        title_box_in=badge_box_b,
-        pent_world_pts_in=pent_pts_b,
-        inside_rgb=bg_rgb,
-        outside_rgb=acc_rgb,
-        font_pt=72.0,
-        align="center",
+    tag_text_b = (badge_b or "02").strip()
+    badge_pt_b = 48.0 if len(tag_text_b) <= 3 else 34.0
+    _add_clean_cjk_textbox(
+        slide_b,
+        (8.18, 3.12, 3.85, 1.25),
+        [(tag_text_b, badge_pt_b, bg_rgb, True, "STZhongsong", 0.0)],
+        align_center=True,
+        valign_middle=True,
+        shape_name=f"!!{morph_prefix}_Badge",
     )
-    _bind_raw_media_shape(slide_b, badge_png_b, *badge_box_b, f"{morph_prefix}_InvertBadgeB")
 
-    rule_b = slide_b.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(1.62), Inches(1.15), Inches(0.08))
+    rule_b = slide_b.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.90), Inches(1.62), Inches(1.15), Inches(0.08))
     rule_b.name = f"!!{morph_prefix}_Rule"
     rule_b.fill.solid()
     rule_b.fill.fore_color.rgb = RGBColor(*acc_rgb)
     rule_b.line.fill.background()
 
-    r_title = reveal_title or subtitle or title
-    text_specs_b: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = [
-        (r_title, 30.0, acc_rgb, True, "STZhongsong", 0.0)
-    ]
+    r_title = (reveal_title or subtitle or title).strip()
+    title_two_lines_b = len(r_title) > 12
+    _add_clean_cjk_textbox(
+        slide_b,
+        (0.90, 1.94, 5.15, 1.05 if title_two_lines_b else 0.62),
+        [(r_title, 30.0, acc_rgb, True, "STZhongsong", 0.0)],
+        shape_name=f"!!{morph_prefix}_Title",
+    )
     r_body = reveal_body or body_a
     if r_body:
+        body_specs_b: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
         for b_idx, line in enumerate(r_body.split("\n")):
             if line.strip():
-                spc = 14.0 if b_idx == 0 else 8.0
-                text_specs_b.append((line.strip(), 17.5, body_rgb, False, "Microsoft YaHei", spc))
-    _add_clean_cjk_textbox(slide_b, (0.95, 1.96, 5.65, 4.50), text_specs_b)
+                spc = 8.0 if b_idx > 0 else 0.0
+                body_specs_b.append((line.strip(), 17.5, body_rgb, False, "Microsoft YaHei", spc))
+        if body_specs_b:
+            _add_clean_cjk_textbox(
+                slide_b,
+                (0.90, 3.16 if title_two_lines_b else 2.72, 5.15, 3.80),
+                body_specs_b,
+                shape_name=f"!!{morph_prefix}_Body",
+            )
 
 
 def render_window_light_overlay_png(
@@ -879,17 +925,20 @@ def _add_splash_headline(
     title: str,
     accent_word: str,
     accent_rgb: tuple[int, int, int],
-    base_rgb: tuple[int, int, int] = (244, 241, 235),
-    muted_rgb: tuple[int, int, int] = (204, 210, 218),
+    base_rgb: tuple[int, int, int] = (246, 244, 238),
+    muted_rgb: tuple[int, int, int] = (246, 244, 238),
     font_pt_main: float = 40.0,
     font_pt_accent: float = 48.0,
     bold_main: bool = False,
+    shape_name: str = "",
 ):
     from pptx.dml.color import RGBColor
     from pptx.enum.text import PP_ALIGN
     from pptx.util import Pt
 
     tb = slide.shapes.add_textbox(Inches(box_in[0]), Inches(box_in[1]), Inches(box_in[2]), Inches(box_in[3]))
+    if shape_name:
+        tb.name = shape_name
     tf = tb.text_frame
     tf.word_wrap = True
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -923,23 +972,66 @@ def _add_splash_headline(
         if pPr.find(qn("a:buNone")) is None:
             LET.SubElement(pPr, qn("a:buNone"))
 
-    p0 = tf.paragraphs[0]
-    _prep_para(p0)
+    box_w = float(box_in[2])
     clean_acc = accent_word.strip()
     if clean_acc and clean_acc in title:
-        before, _, after = title.partition(clean_acc)
-        if before:
-            _add_run(p0, before, font_pt_main, muted_rgb, bold_main)
-        _add_run(p0, clean_acc, font_pt_accent, accent_rgb, True)
-        if after:
-            _add_run(p0, after, font_pt_main, muted_rgb, bold_main)
+        raw_lines = [ln for ln in title.split("\n") if ln]
+        para_idx = 0
+        for line in raw_lines:
+            if clean_acc in line:
+                before_l, _, after_l = line.partition(clean_acc)
+                est_before_w = len(before_l) * (font_pt_main / 72.0) * 1.05
+                est_acc_w = len(clean_acc) * (font_pt_accent / 72.0) * 1.08
+                est_after_w = len(after_l) * (font_pt_main / 72.0) * 1.05
+                # Smart break before accent_word so it is never split across lines
+                if before_l and (est_before_w + est_acc_w > box_w * 0.90):
+                    p_pre = tf.paragraphs[0] if para_idx == 0 else tf.add_paragraph()
+                    _prep_para(p_pre, spc_before=4.0 if para_idx > 0 else 0.0)
+                    _add_run(p_pre, before_l, font_pt_main, muted_rgb, bold_main)
+                    para_idx += 1
+                    p_cur = tf.add_paragraph()
+                    _prep_para(p_cur, spc_before=4.0)
+                    _add_run(p_cur, clean_acc, font_pt_accent, accent_rgb, True)
+                    if after_l:
+                        if est_acc_w + est_after_w > box_w * 0.94:
+                            para_idx += 1
+                            p_post = tf.add_paragraph()
+                            _prep_para(p_post, spc_before=4.0)
+                            _add_run(p_post, after_l, font_pt_main, muted_rgb, bold_main)
+                        else:
+                            _add_run(p_cur, after_l, font_pt_main, muted_rgb, bold_main)
+                    para_idx += 1
+                else:
+                    p_cur = tf.paragraphs[0] if para_idx == 0 else tf.add_paragraph()
+                    _prep_para(p_cur, spc_before=4.0 if para_idx > 0 else 0.0)
+                    if before_l:
+                        _add_run(p_cur, before_l, font_pt_main, muted_rgb, bold_main)
+                    _add_run(p_cur, clean_acc, font_pt_accent, accent_rgb, True)
+                    if after_l:
+                        if est_before_w + est_acc_w + est_after_w > box_w * 0.94:
+                            para_idx += 1
+                            p_post = tf.add_paragraph()
+                            _prep_para(p_post, spc_before=4.0)
+                            _add_run(p_post, after_l, font_pt_main, muted_rgb, bold_main)
+                        else:
+                            _add_run(p_cur, after_l, font_pt_main, muted_rgb, bold_main)
+                    para_idx += 1
+            else:
+                p_cur = tf.paragraphs[0] if para_idx == 0 else tf.add_paragraph()
+                _prep_para(p_cur, spc_before=4.0 if para_idx > 0 else 0.0)
+                _add_run(p_cur, line, font_pt_main, muted_rgb, bold_main)
+                para_idx += 1
     elif clean_acc:
+        p0 = tf.paragraphs[0]
+        _prep_para(p0)
         _add_run(p0, clean_acc, font_pt_accent + 4.0, accent_rgb, True)
         if title.strip():
             p1 = tf.add_paragraph()
             _prep_para(p1, spc_before=8.0)
             _add_run(p1, title, max(24.0, font_pt_main - 8.0), muted_rgb, bold_main)
     else:
+        p0 = tf.paragraphs[0]
+        _prep_para(p0)
         _add_run(p0, title, font_pt_accent, base_rgb, True)
     return tb
 
@@ -984,24 +1076,20 @@ def stage_monochrome_splash_pair(
     veil_w_in = 18.0
     veil_bytes = _build_single_side_dark_veil_png(vw_in=veil_w_in, vh_in=SLIDE_H_IN, dpi=80)
 
-    hollow_label = (accent_word.strip() or title.strip()[:4] or "FOCUS")
-    hollow_bytes = _render_hollow_outline_png(hollow_label, 6.20, 2.35, alpha_opacity=0.28, font_pt=128.0)
-
     acc_rgb = _hex_to_rgb_tuple(accent_hex)
     bg_rgb = _hex_to_rgb_tuple(bg_hex)
-    soft_text_rgb = (218, 222, 228)
-    kicker_rgb = (164, 172, 182)
+    soft_text_rgb = (236, 234, 228)
+    kicker_rgb = (212, 216, 220)
 
-    # Slide A: Full-bleed monochrome cover + left-anchored veil + hollow watermark + accented title
+    # Slide A: Full-bleed monochrome cover + left-anchored veil + accented title
     _bind_raw_media_shape(slide_a, mono_bytes, 0.0, 0.0, SLIDE_W_IN, SLIDE_H_IN, f"!!{morph_prefix}_Photo")
     _bind_raw_media_shape(slide_a, veil_bytes, -4.0, 0.0, veil_w_in, SLIDE_H_IN, f"!!{morph_prefix}_Veil")
-    _bind_raw_media_shape(slide_a, hollow_bytes, 0.72, 1.15, 6.20, 2.35, f"!!{morph_prefix}_Hollow")
 
     if kicker_a:
         _add_clean_cjk_textbox(
             slide_a,
             (0.85, 1.55, 5.50, 0.45),
-            [(kicker_a, 15.5, kicker_rgb, False, "Microsoft YaHei", 0.0)],
+            [(kicker_a, 16.0, kicker_rgb, False, "Microsoft YaHei", 0.0)],
         )
 
     t_len = len(title.strip())
@@ -1016,6 +1104,7 @@ def stage_monochrome_splash_pair(
         font_pt_main=pt_main,
         font_pt_accent=pt_acc,
         bold_main=False,
+        shape_name=f"!!{morph_prefix}_Headline",
     )
 
     rule_a = slide_a.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(4.56), Inches(1.05), Inches(0.055))
@@ -1030,7 +1119,6 @@ def stage_monochrome_splash_pair(
     xb, yb = -0.38, (SLIDE_H_IN - hb) * 0.45
     _bind_raw_media_shape(slide_b, mono_bytes, xb, yb, wb, hb, f"!!{morph_prefix}_Photo")
     _bind_raw_media_shape(slide_b, veil_bytes, -1.5, 0.0, veil_w_in, SLIDE_H_IN, f"!!{morph_prefix}_Veil")
-    _bind_raw_media_shape(slide_b, hollow_bytes, 8.05, 0.72, 4.45, 1.68, f"!!{morph_prefix}_Hollow")
 
     rule_b = slide_b.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.85), Inches(1.38), Inches(1.25), Inches(0.055))
     rule_b.name = f"!!{morph_prefix}_Rule"
@@ -1041,13 +1129,14 @@ def stage_monochrome_splash_pair(
     hdr_b = title_b.strip() or title.strip()
     _add_splash_headline(
         slide_b,
-        (0.85, 1.64, 6.30, 1.15),
+        (0.85, 1.64, 6.30, 1.25),
         title=hdr_b,
         accent_word=accent_word,
         accent_rgb=acc_rgb,
         font_pt_main=28.0,
         font_pt_accent=32.0,
         bold_main=True,
+        shape_name=f"!!{morph_prefix}_Headline",
     )
 
     body_text = body_b.strip()
@@ -1059,9 +1148,546 @@ def stage_monochrome_splash_pair(
                 spc = 10.0 if idx_line > 0 else 0.0
                 b_specs.append((clean_l, 17.5, soft_text_rgb, False, "Microsoft YaHei", spc))
         if b_specs:
-            _add_clean_cjk_textbox(slide_b, (0.85, 2.86, 6.15, 3.80), b_specs)
+            _add_clean_cjk_textbox(slide_b, (0.85, 2.98, 6.15, 3.70), b_specs)
     else:
         # Keep Slide B visually balanced with background tone reference if body_b is omitted
         _ = bg_rgb
+
+
+def _set_slide_bg_hex(slide, bg_hex: str):
+    from pptx.dml.color import RGBColor
+
+    rgb = _hex_to_rgb_tuple(bg_hex)
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = RGBColor(*rgb)
+
+
+def _mix_rgb(c1: tuple[int, int, int], c2: tuple[int, int, int], t: float) -> tuple[int, int, int]:
+    t = max(0.0, min(1.0, float(t)))
+    return (
+        int(round(c1[0] * (1.0 - t) + c2[0] * t)),
+        int(round(c1[1] * (1.0 - t) + c2[1] * t)),
+        int(round(c1[2] * (1.0 - t) + c2[2] * t)),
+    )
+
+
+def _add_thin_connector_line(
+    slide,
+    x1_in: float,
+    y1_in: float,
+    x2_in: float,
+    y2_in: float,
+    rgb: tuple[int, int, int],
+    width_pt: float = 0.75,
+    shape_name: str = "",
+):
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_CONNECTOR
+    from pptx.util import Pt
+
+    conn = slide.shapes.add_connector(
+        MSO_CONNECTOR.STRAIGHT,
+        Inches(x1_in),
+        Inches(y1_in),
+        Inches(x2_in),
+        Inches(y2_in),
+    )
+    if shape_name:
+        conn.name = shape_name
+    conn.line.color.rgb = RGBColor(*rgb)
+    conn.line.width = Pt(width_pt)
+    return conn
+
+
+def stage_spatial_callout_slide(
+    slide,
+    image_path: Path | str,
+    title: str,
+    subtitle: str = "",
+    callouts: list[dict] | None = None,
+    bg_hex: str = "#F7F5EF",
+    accent_hex: str = "#234B3C",
+    mask_style: str = "arch",
+):
+    """
+    Single-slide spatial contiguity callout layout (Mayer's Spatial Contiguity Principle).
+    Places a crisp masked centerpiece image in the middle and connects 2 to 4 nearby details
+    via 0.75pt straight callout lines to borderless outer annotations with zero card clutter.
+    """
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Pt
+
+    _set_slide_bg_hex(slide, bg_hex)
+    bg_rgb = _hex_to_rgb_tuple(bg_hex)
+    acc_rgb = _hex_to_rgb_tuple(accent_hex)
+    bg_lum = 0.299 * bg_rgb[0] + 0.587 * bg_rgb[1] + 0.114 * bg_rgb[2]
+    is_dark = bg_lum < 128.0
+    title_rgb = (242, 240, 234) if is_dark else (28, 34, 31)
+    sub_rgb = (182, 188, 184) if is_dark else (82, 92, 88)
+    desc_rgb = (206, 210, 206) if is_dark else (62, 70, 67)
+    line_rgb = _mix_rgb(acc_rgb, title_rgb, 0.35)
+
+    # 1. Clean top-left title & brief subtitle
+    hdr_specs: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = [
+        (title.strip(), 26.0, title_rgb, True, "STZhongsong", 0.0)
+    ]
+    if subtitle.strip():
+        hdr_specs.append((subtitle.strip(), 15.5, sub_rgb, False, "Microsoft YaHei", 4.0))
+    _add_clean_cjk_textbox(slide, (0.65, 0.42, 12.00, 0.92), hdr_specs)
+
+    # 2. Centered hero artwork with editorial mask & soft gallery shadow
+    img_x, img_y, img_w, img_h = 4.05, 1.45, 5.23, 5.35
+    art_bytes = render_masked_artwork_png(
+        image_path,
+        img_w,
+        img_h,
+        mask_style=mask_style,
+        dpi=220,
+        add_shadow=True,
+        rgba_bg_hex="#FDFBF7",
+    )
+    art_pic = slide.shapes.add_picture(
+        io.BytesIO(art_bytes),
+        Inches(img_x),
+        Inches(img_y),
+        Inches(img_w),
+        Inches(img_h),
+    )
+    art_pic.name = "SpatialCalloutArtwork"
+
+    # 3. Group callouts by side and resolve vertical spacing so annotations never overlap or clip
+    items = list(callouts or [])[:4]
+    grouped: dict[str, list[dict]] = {"left": [], "right": []}
+    for item in items:
+        anc = item.get("anchor", [0.5, 0.5])
+        nx = max(0.06, min(0.94, float(anc[0])))
+        ny = max(0.06, min(0.94, float(anc[1])))
+        side = str(item.get("side", "")).lower().strip()
+        if side not in ("left", "right"):
+            side = "left" if nx < 0.5 else "right"
+        grouped[side].append(
+            {
+                "ax": img_x + nx * img_w,
+                "ay": img_y + ny * img_h,
+                "label": str(item.get("label", "")).strip(),
+                "desc": str(item.get("desc", "")).strip(),
+            }
+        )
+
+    min_gap_in = 1.40
+    min_ty_in = 1.68
+    max_ty_in = 5.90
+
+    for side, side_items in grouped.items():
+        if not side_items:
+            continue
+        side_items.sort(key=lambda d: d["ay"])
+        targets_y: list[float] = []
+        for idx_c, c_item in enumerate(side_items):
+            ty = max(min_ty_in, min(max_ty_in, c_item["ay"]))
+            if idx_c > 0:
+                ty = max(ty, targets_y[-1] + min_gap_in)
+            targets_y.append(ty)
+        # Push upward cleanly if the bottom-most item exceeds max_ty_in
+        if targets_y[-1] > max_ty_in:
+            targets_y[-1] = max_ty_in
+            for idx_back in range(len(targets_y) - 2, -1, -1):
+                targets_y[idx_back] = min(targets_y[idx_back], targets_y[idx_back + 1] - min_gap_in)
+
+        is_left = side == "left"
+        tb_x = 0.40 if is_left else 9.88
+        tb_w = 3.05
+        end_x = 3.55 if is_left else 9.78
+        gutter_x = 3.80 if is_left else 9.53
+
+        for idx_c, (c_item, ty) in enumerate(zip(side_items, targets_y)):
+            ax, ay = c_item["ax"], c_item["ay"]
+            if abs(ty - ay) < 0.08:
+                ty = ay
+                _add_thin_connector_line(
+                    slide,
+                    ax,
+                    ay,
+                    end_x,
+                    ty,
+                    line_rgb,
+                    width_pt=0.75,
+                    shape_name=f"CalloutLine_{side}_{idx_c + 1}",
+                )
+            else:
+                _add_thin_connector_line(slide, ax, ay, gutter_x, ay, line_rgb, width_pt=0.75)
+                _add_thin_connector_line(slide, gutter_x, ay, gutter_x, ty, line_rgb, width_pt=0.75)
+                _add_thin_connector_line(slide, gutter_x, ty, end_x, ty, line_rgb, width_pt=0.75)
+
+            dot_d = 0.11
+            dot = slide.shapes.add_shape(
+                MSO_SHAPE.OVAL,
+                Inches(ax - dot_d * 0.5),
+                Inches(ay - dot_d * 0.5),
+                Inches(dot_d),
+                Inches(dot_d),
+            )
+            dot.name = f"CalloutDot_{side}_{idx_c + 1}"
+            dot.fill.solid()
+            dot.fill.fore_color.rgb = RGBColor(*acc_rgb)
+            dot.line.color.rgb = RGBColor(255, 255, 255)
+            dot.line.width = Pt(1.5)
+
+            txt_specs: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
+            if c_item["label"]:
+                txt_specs.append((c_item["label"], 19.0, acc_rgb, True, "STZhongsong", 0.0))
+            if c_item["desc"]:
+                txt_specs.append((c_item["desc"], 15.0, desc_rgb, False, "Microsoft YaHei", 4.0))
+            if txt_specs:
+                _add_clean_cjk_textbox(
+                    slide,
+                    (tb_x, ty - 0.18, tb_w, 1.32),
+                    txt_specs,
+                    align_right=is_left,
+                )
+
+
+def stage_typographic_contrast_slide(
+    slide,
+    segments: list[dict],
+    kicker: str = "",
+    footnote: str = "",
+    bg_hex: str = "#F6F4EE",
+    accent_hex: str = "#B83B2A",
+    window_light: bool = True,
+):
+    """
+    Single-slide intra-sentence typographic hierarchy & editorial quote layout.
+    Combines an oversized low-contrast quotation mark watermark, one clean 0.75pt guide rule,
+    and inline word-level size/weight/color contrast inside a single borderless text frame.
+    """
+    from pptx.dml.color import RGBColor
+    from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+    from pptx.util import Pt
+
+    _set_slide_bg_hex(slide, bg_hex)
+    bg_rgb = _hex_to_rgb_tuple(bg_hex)
+    acc_rgb = _hex_to_rgb_tuple(accent_hex)
+    bg_lum = 0.299 * bg_rgb[0] + 0.587 * bg_rgb[1] + 0.114 * bg_rgb[2]
+    is_dark = bg_lum < 128.0
+
+    # 1. Optional subtle sunlight window-blind overlay beneath text
+    if window_light:
+        wl_bytes = render_window_light_overlay_png(
+            width_in=SLIDE_W_IN,
+            height_in=SLIDE_H_IN,
+            angle_deg=26.0,
+            opacity=0.075,
+        )
+        wl_pic = slide.shapes.add_picture(
+            io.BytesIO(wl_bytes),
+            Inches(0.0),
+            Inches(0.0),
+            Inches(SLIDE_W_IN),
+            Inches(SLIDE_H_IN),
+        )
+        wl_pic.name = "WindowLightOverlay"
+
+    # 2. Oversized 180pt quotation mark watermark (shifted top-left for >= 0.35in gap before kicker)
+    quote_rgb = _mix_rgb(bg_rgb, (255, 255, 255) if is_dark else (32, 28, 24), 0.095)
+    q_tb = slide.shapes.add_textbox(Inches(0.32), Inches(0.08), Inches(1.40), Inches(2.00))
+    q_tf = q_tb.text_frame
+    q_tf.word_wrap = False
+    q_tf.margin_left = q_tf.margin_right = q_tf.margin_top = q_tf.margin_bottom = 0
+    q_p = q_tf.paragraphs[0]
+    q_pPr = q_p._p.get_or_add_pPr()
+    if q_pPr.find(qn("a:buNone")) is None:
+        LET.SubElement(q_pPr, qn("a:buNone"))
+    q_r = q_p.add_run()
+    q_r.text = "\u201c"
+    q_r.font.size = Pt(180)
+    q_r.font.bold = True
+    q_r.font.color.rgb = RGBColor(*quote_rgb)
+    q_r.font.name = "Georgia"
+    q_ea = q_r._r.get_or_add_rPr().find(qn("a:ea"))
+    if q_ea is None:
+        q_ea = LET.SubElement(q_r._r.get_or_add_rPr(), qn("a:ea"))
+    q_ea.set("typeface", "STZhongsong")
+
+    # 3. Optional kicker and one clean 0.75pt horizontal guide rule
+    muted_meta_rgb = (165, 168, 164) if is_dark else (110, 106, 99)
+    footnote_rgb = (198, 204, 200) if is_dark else (74, 85, 80)
+    rule_rgb = _mix_rgb(bg_rgb, (255, 255, 255) if is_dark else (58, 54, 48), 0.22)
+    if kicker.strip():
+        _add_clean_cjk_textbox(
+            slide,
+            (1.48, 0.76, 10.50, 0.42),
+            [(kicker.strip(), 16.0, muted_meta_rgb, False, "Microsoft YaHei", 0.0)],
+        )
+    _add_thin_connector_line(slide, 1.48, 1.30, 11.98, 1.30, rule_rgb, width_pt=0.75, shape_name="TypographicGuideRule")
+
+    # 4. Single borderless text box with inline muted / dark / accent word-level contrast
+    muted_rgb = (160, 164, 160) if is_dark else (124, 120, 112)
+    dark_rgb = (242, 240, 234) if is_dark else (31, 36, 33)
+
+    role_style = {
+        "muted": (24.0, muted_rgb, False, "Microsoft YaHei"),
+        "dark": (34.0, dark_rgb, True, "STZhongsong"),
+        "accent": (44.0, acc_rgb, True, "STZhongsong"),
+    }
+
+    main_tb = slide.shapes.add_textbox(Inches(1.48), Inches(1.75), Inches(10.50), Inches(4.20))
+    tf = main_tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    bodyPr = tf._txBody.find(qn("a:bodyPr"))
+    if bodyPr is not None:
+        for atag in ("a:normAutofit", "a:spAutoFit", "a:noAutofit"):
+            old_a = bodyPr.find(qn(atag))
+            if old_a is not None:
+                bodyPr.remove(old_a)
+        LET.SubElement(bodyPr, qn("a:noAutofit"))
+
+    def _init_para(p, is_first: bool):
+        p.alignment = PP_ALIGN.LEFT
+        p.line_spacing = 1.42
+        if not is_first:
+            p.space_before = Pt(14)
+        pPr = p._p.get_or_add_pPr()
+        if pPr.find(qn("a:buNone")) is None:
+            LET.SubElement(pPr, qn("a:buNone"))
+
+    cur_p = tf.paragraphs[0]
+    _init_para(cur_p, is_first=True)
+
+    for seg in segments:
+        raw_txt = str(seg.get("text", ""))
+        role = str(seg.get("role", "muted")).lower().strip()
+        pt_sz, rgb, is_bold, cjk_face = role_style.get(role, role_style["muted"])
+        lines = raw_txt.split("\n")
+        for l_idx, chunk in enumerate(lines):
+            if l_idx > 0:
+                cur_p = tf.add_paragraph()
+                _init_para(cur_p, is_first=False)
+            if not chunk:
+                continue
+            r = cur_p.add_run()
+            r.text = chunk
+            r.font.size = Pt(pt_sz)
+            r.font.bold = is_bold
+            r.font.color.rgb = RGBColor(*rgb)
+            r.font.name = "Calibri"
+            rPr = r._r.get_or_add_rPr()
+            ea = rPr.find(qn("a:ea"))
+            if ea is None:
+                ea = LET.SubElement(rPr, qn("a:ea"))
+            ea.set("typeface", cjk_face)
+
+    # 5. Optional bottom footnote (18pt crisp contrast #4A5550 on light canvas)
+    if footnote.strip():
+        _add_clean_cjk_textbox(
+            slide,
+            (1.48, 6.24, 10.50, 0.55),
+            [(footnote.strip(), 18.0, footnote_rgb, False, "Microsoft YaHei", 0.0)],
+        )
+
+
+def _render_circular_lens_png(
+    src_cropped: Image.Image,
+    fx_c: float,
+    fy_c: float,
+    crop_ratio_x: float,
+    crop_ratio_y: float,
+    out_px: int = 864,
+) -> bytes:
+    """Crop a 1:1 high-DPI circular lens slice cleanly inside `src_cropped` with 2x supersampled alpha."""
+    cw, ch = src_cropped.size
+    half_px_x = 0.5 * crop_ratio_x * cw
+    half_px_y = 0.5 * crop_ratio_y * ch
+    cx_px = fx_c * cw
+    cy_px = fy_c * ch
+    left = max(0, int(round(cx_px - half_px_x)))
+    top = max(0, int(round(cy_px - half_px_y)))
+    right = min(cw, int(round(cx_px + half_px_x)))
+    bottom = min(ch, int(round(cy_px + half_px_y)))
+
+    patch = src_cropped.crop((left, top, max(left + 8, right), max(top + 8, bottom)))
+    patch = patch.resize((out_px, out_px), Image.Resampling.LANCZOS).convert("RGBA")
+
+    ss = 2
+    mask_hi = Image.new("L", (out_px * ss, out_px * ss), 0)
+    ImageDraw.Draw(mask_hi).ellipse([1, 1, out_px * ss - 2, out_px * ss - 2], fill=255)
+    mask = mask_hi.resize((out_px, out_px), Image.Resampling.LANCZOS)
+    patch.putalpha(mask)
+
+    buf = io.BytesIO()
+    patch.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def _render_lens_shadow_png(lens_d_in: float, pad_in: float = 0.28, dpi: int = 160) -> bytes:
+    """Render a soft Gaussian drop-shadow ring backing for the zoomed magnifier window on Slide B."""
+    total_in = lens_d_in + 2.0 * pad_in
+    side = max(128, int(round(total_in * dpi)))
+    pad_px = int(round(pad_in * dpi))
+    d_px = side - 2 * pad_px
+
+    mask = Image.new("L", (side, side), 0)
+    ImageDraw.Draw(mask).ellipse([pad_px, pad_px, pad_px + d_px, pad_px + d_px], fill=255)
+    blurred = mask.filter(ImageFilter.GaussianBlur(radius=max(6, int(round(dpi * 0.085)))))
+    alpha = blurred.point(lambda p: int(round(p * 0.28)))
+
+    shd = Image.new("RGBA", (side, side), (18, 20, 22, 255))
+    shd.putalpha(alpha)
+    buf = io.BytesIO()
+    shd.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def stage_magnifier_reveal_pair(
+    slide_a,
+    slide_b,
+    image_path: Path | str,
+    question_title: str,
+    question_prompt: str,
+    reveal_title: str,
+    reveal_body: str,
+    focus_xy: tuple[float, float] = (0.55, 0.45),
+    zoom: float = 2.2,
+    bg_hex: str = "#F5F2EA",
+    accent_hex: str = "#234B3C",
+    morph_prefix: str = "Mag",
+):
+    """
+    Two-slide Mayer Pause-Predict -> Smooth Circular Magnifier Reveal sequence.
+    1. Slide A shows the complete original image on the left with a predictive question on the right,
+       embedding an invisible aligned circular slice (`!!<prefix>_Lens`) at `focus_xy`.
+    2. Slide B shifts & dims the backdrop slightly while morphing `!!<prefix>_Lens` smoothly into a
+       3.6-inch 1:1 circular magnifier window with a 3pt white rim and soft shadow next to the reveal.
+    """
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Pt
+
+    _set_slide_bg_hex(slide_a, bg_hex)
+    _set_slide_bg_hex(slide_b, bg_hex)
+
+    bg_rgb = _hex_to_rgb_tuple(bg_hex)
+    acc_rgb = _hex_to_rgb_tuple(accent_hex)
+    bg_lum = 0.299 * bg_rgb[0] + 0.587 * bg_rgb[1] + 0.114 * bg_rgb[2]
+    is_dark = bg_lum < 128.0
+    body_rgb = (212, 216, 212) if is_dark else (45, 53, 50)
+
+    base_x_a, base_y_a, base_w, base_h = 0.72, 1.15, 6.45, 5.20
+    base_x_b, base_y_b = 0.48, 1.15
+    lens_d_b = 3.60
+    lens_x_b, lens_y_b = 4.15, 1.95
+    zoom_val = max(1.25, min(4.0, float(zoom)))
+    lens_d_a = lens_d_b / zoom_val
+
+    # Keep a high-res aspect-matched working image so the zoomed circular lens stays sharp
+    raw_im = Image.open(image_path).convert("RGB")
+    work_w = max(2200, min(3200, raw_im.width))
+    work_h = int(round(work_w * (base_h / base_w)))
+    src_cropped = ImageOps.fit(raw_im, (work_w, work_h), method=Image.Resampling.LANCZOS)
+
+    base_dpi = 220
+    base_im = src_cropped.resize((int(round(base_w * base_dpi)), int(round(base_h * base_dpi))), Image.Resampling.LANCZOS)
+    b_buf = io.BytesIO()
+    base_im.save(b_buf, format="JPEG", quality=92)
+    base_bytes = b_buf.getvalue()
+
+    half_nx = (lens_d_a * 0.5) / base_w
+    half_ny = (lens_d_a * 0.5) / base_h
+    fx_c = min(max(float(focus_xy[0]), half_nx), 1.0 - half_nx)
+    fy_c = min(max(float(focus_xy[1]), half_ny), 1.0 - half_ny)
+
+    lens_bytes = _render_circular_lens_png(
+        src_cropped,
+        fx_c=fx_c,
+        fy_c=fy_c,
+        crop_ratio_x=lens_d_a / base_w,
+        crop_ratio_y=lens_d_a / base_h,
+        out_px=864,
+    )
+
+    lens_x_a = base_x_a + fx_c * base_w - lens_d_a * 0.5
+    lens_y_a = base_y_a + fy_c * base_h - lens_d_a * 0.5
+
+    # Soft translucent dim veil for Slide B non-focus backdrop
+    dim_im = Image.new("RGBA", (320, 258), (18, 22, 20, 118))
+    d_buf = io.BytesIO()
+    dim_im.save(d_buf, format="PNG", optimize=True)
+    dim_bytes = d_buf.getvalue()
+
+    pad_shd_in = 0.28
+    shadow_bytes = _render_lens_shadow_png(lens_d_b, pad_in=pad_shd_in, dpi=160)
+
+    # Slide A: Original image + invisible aligned circular slice + predictive question
+    _bind_raw_media_shape(slide_a, base_bytes, base_x_a, base_y_a, base_w, base_h, f"!!{morph_prefix}_Base")
+    _bind_raw_media_shape(slide_a, lens_bytes, lens_x_a, lens_y_a, lens_d_a, lens_d_a, f"!!{morph_prefix}_Lens")
+
+    qa_specs: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = [
+        (question_title.strip(), 28.0, acc_rgb, True, "STZhongsong", 0.0)
+    ]
+    if question_prompt.strip():
+        qa_specs.append((question_prompt.strip(), 20.0, body_rgb, False, "Microsoft YaHei", 14.0))
+    _add_clean_cjk_textbox(slide_a, (7.70, 2.05, 4.90, 3.60), qa_specs)
+
+    # Slide B: Dimmed shifted backdrop + soft lens shadow + zoomed 3.6" 1:1 lens + 3pt white rim + reveal copy
+    _bind_raw_media_shape(slide_b, base_bytes, base_x_b, base_y_b, base_w, base_h, f"!!{morph_prefix}_Base")
+    dim_pic = slide_b.shapes.add_picture(
+        io.BytesIO(dim_bytes),
+        Inches(base_x_b),
+        Inches(base_y_b),
+        Inches(base_w),
+        Inches(base_h),
+    )
+    dim_pic.name = f"{morph_prefix}_DimVeil"
+
+    shd_pic = slide_b.shapes.add_picture(
+        io.BytesIO(shadow_bytes),
+        Inches(lens_x_b - pad_shd_in),
+        Inches(lens_y_b - pad_shd_in + 0.04),
+        Inches(lens_d_b + 2.0 * pad_shd_in),
+        Inches(lens_d_b + 2.0 * pad_shd_in),
+    )
+    shd_pic.name = f"{morph_prefix}_LensShadow"
+
+    _bind_raw_media_shape(slide_b, lens_bytes, lens_x_b, lens_y_b, lens_d_b, lens_d_b, f"!!{morph_prefix}_Lens")
+
+    rim = slide_b.shapes.add_shape(
+        MSO_SHAPE.OVAL,
+        Inches(lens_x_b),
+        Inches(lens_y_b),
+        Inches(lens_d_b),
+        Inches(lens_d_b),
+    )
+    rim.name = f"{morph_prefix}_LensRim"
+    rim.fill.background()
+    rim.line.color.rgb = RGBColor(255, 255, 255)
+    rim.line.width = Pt(3.0)
+
+    outer_offset_in = 2.25 / 72.0
+    outer_rim = slide_b.shapes.add_shape(
+        MSO_SHAPE.OVAL,
+        Inches(lens_x_b - outer_offset_in),
+        Inches(lens_y_b - outer_offset_in),
+        Inches(lens_d_b + 2.0 * outer_offset_in),
+        Inches(lens_d_b + 2.0 * outer_offset_in),
+    )
+    outer_rim.name = f"{morph_prefix}_LensOuterRim"
+    outer_rim.fill.background()
+    outer_rim.line.color.rgb = RGBColor(0x8A, 0x84, 0x78)
+    outer_rim.line.width = Pt(1.5)
+
+    rev_specs: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = [
+        (reveal_title.strip(), 26.0, acc_rgb, True, "STZhongsong", 0.0)
+    ]
+    if reveal_body.strip():
+        for b_idx, line in enumerate(reveal_body.strip().split("\n")):
+            clean_l = line.strip()
+            if clean_l:
+                spc = 12.0 if b_idx == 0 else 8.0
+                rev_specs.append((clean_l, 18.0, body_rgb, False, "Microsoft YaHei", spc))
+    _add_clean_cjk_textbox(slide_b, (8.08, 2.05, 4.90, 3.80), rev_specs)
+
 
 

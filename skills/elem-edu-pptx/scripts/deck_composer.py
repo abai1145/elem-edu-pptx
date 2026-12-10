@@ -51,10 +51,13 @@ from visual_and_motion_arsenal import (  # noqa: E402
     render_masked_artwork_png,
     render_window_light_overlay_png,
     stage_infinite_canvas_roam,
+    stage_magnifier_reveal_pair,
     stage_monochrome_splash_pair,
     stage_pentagon_invert_pair,
     stage_portal_dive_pair,
+    stage_spatial_callout_slide,
     stage_spotlight_lens_glide,
+    stage_typographic_contrast_slide,
     stage_venetian_5slice_convergence,
 )
 
@@ -131,6 +134,34 @@ def Counter_str(badges: dict[int, list[str]]) -> str:
     return ", ".join(f"{k}x{v}" for k, v in counts.items()) or "static"
 
 
+_META_PAGE_RE = re.compile(
+    r"(?:how\s+to\s+use\s+this\s+presentation|\bcredits\b|fonts\s*(?:&|and)\s*colors\s*used|instructions\s+for\s+use|editable\s+icons|slidesgo|slidescarnival|slidesmania)",
+    re.IGNORECASE,
+)
+
+
+def _collect_slide_plain_text(slide) -> str:
+    chunks: list[str] = []
+
+    def _walk(shapes):
+        for sh in shapes:
+            if sh.shape_type == 6 and hasattr(sh, "shapes"):
+                _walk(sh.shapes)
+            elif sh.has_text_frame:
+                t = sh.text_frame.text.strip()
+                if t:
+                    chunks.append(t)
+            elif sh.has_table:
+                for row in sh.table.rows:
+                    for cell in row.cells:
+                        t = cell.text.strip()
+                        if t:
+                            chunks.append(t)
+
+    _walk(slide.shapes)
+    return re.sub(r"\s+", " ", " ".join(chunks)).strip()
+
+
 def cmd_schema(deck_id: str, slide_filter: list[int] | None = None):
     p = resolve_source_pptx(deck_id)
     prs = pptx.Presentation(str(p))
@@ -155,12 +186,20 @@ def cmd_schema(deck_id: str, slide_filter: list[int] | None = None):
                 # Estimate comfortable Chinese character budget from box area & font size
                 est_max = max(6, min(110, int((w * h * 72 * 72) / max(16.0, pt) ** 2 * 0.55)))
                 t_parts.append(f"T[{i}]({pt:.0f}pt max~{est_max}c {raw_t[:22]!r})")
+        full_text = _collect_slide_plain_text(sl)
+        meta_tag = " [SKIP_META_PAGE]" if _META_PAGE_RE.search(full_text) else ""
         b_str = f" [{'+'.join(badges[s_idx])}]" if s_idx in badges else ""
         slots_str = " | ".join(t_parts[:6] + p_parts[:4])
-        print(f"  S{s_idx:02d}{b_str}: {slots_str}")
+        print(f"  S{s_idx:02d}{meta_tag}{b_str}: {slots_str}")
 
 
-def _preserve_style_replace_text(shape, new_text: str, default_cjk_font: str = "STZhongsong"):
+def _preserve_style_replace_text(
+    shape,
+    new_text: str,
+    default_cjk_font: str = "STZhongsong",
+    min_font_pt: float = 0.0,
+    override_size_pt: float | None = None,
+):
     """
     `PPTAgent`-style minimal text replacement: keeps the human designer's original font size,
     color, alignment, line spacing, and bolding intact while replacing text and binding CJK `a:ea`!
@@ -217,12 +256,18 @@ def _preserve_style_replace_text(shape, new_text: str, default_cjk_font: str = "
             r._r.insert(0, LET.fromstring(sample_rPr_xml))
 
         rPr = r._r.get_or_add_rPr()
+        sz_hundredths = int(rPr.get("sz", "1800"))
+        if override_size_pt is not None:
+            sz_hundredths = int(round(override_size_pt * 100))
+            rPr.set("sz", str(sz_hundredths))
+        elif min_font_pt > 0 and sz_hundredths < int(round(min_font_pt * 100)):
+            sz_hundredths = int(round(min_font_pt * 100))
+            rPr.set("sz", str(sz_hundredths))
         ea = rPr.find(qn("a:ea"))
         if ea is None:
             ea = LET.SubElement(rPr, qn("a:ea"))
         # Choose serif for larger headlines, crisp sans for smaller body copy
-        sz_hundredths = int(rPr.get("sz", "1800"))
-        cjk = default_cjk_font if sz_hundredths >= 2200 else "Microsoft YaHei"
+        cjk = default_cjk_font if sz_hundredths >= 2400 else "Microsoft YaHei"
         ea.set("typeface", cjk)
 
 
@@ -400,12 +445,268 @@ def _build_awe_pair_temp_deck(move_spec: dict, tmp_dir: Path, base_dir: Path, ca
             bg_hex=bg_m,
             morph_prefix=f"Mono_{idx_tag}",
         )
+    elif kind == "spatial_callout":
+        sl = prs.slides.add_slide(blank)
+        bg_s = move_spec.get("bg_hex", "#F7F5EF")
+        _bg(sl, bg_s)
+        img_p = _resolve_photo_input(move_spec["image"], cache_dir, base_dir)
+        stage_spatial_callout_slide(
+            sl,
+            image_path=img_p,
+            title=move_spec.get("title", ""),
+            subtitle=move_spec.get("subtitle", ""),
+            callouts=move_spec.get("callouts", []),
+            bg_hex=bg_s,
+            accent_hex=move_spec.get("accent_hex", "#234B3C"),
+            mask_style=move_spec.get("mask_style", "arch"),
+        )
+    elif kind == "typographic_contrast":
+        sl = prs.slides.add_slide(blank)
+        bg_t = move_spec.get("bg_hex", "#F6F4EE")
+        _bg(sl, bg_t)
+        stage_typographic_contrast_slide(
+            sl,
+            segments=move_spec.get("segments", []),
+            kicker=move_spec.get("kicker", ""),
+            footnote=move_spec.get("footnote", ""),
+            bg_hex=bg_t,
+            accent_hex=move_spec.get("accent_hex", "#B83B2A"),
+            window_light=bool(move_spec.get("window_light", True)),
+        )
+    elif kind == "magnifier_reveal":
+        sa, sb = prs.slides.add_slide(blank), prs.slides.add_slide(blank)
+        bg_g = move_spec.get("bg_hex", "#F5F2EA")
+        _bg(sa, bg_g)
+        _bg(sb, bg_g)
+        img_p = _resolve_photo_input(move_spec["image"], cache_dir, base_dir)
+        focus_xy = tuple(float(v) for v in move_spec.get("focus_xy", (0.55, 0.45)))
+        stage_magnifier_reveal_pair(
+            sa,
+            sb,
+            image_path=img_p,
+            question_title=move_spec.get("question_title", ""),
+            question_prompt=move_spec.get("question_prompt", ""),
+            reveal_title=move_spec.get("reveal_title", ""),
+            reveal_body=move_spec.get("reveal_body", ""),
+            focus_xy=focus_xy,
+            zoom=float(move_spec.get("zoom", 2.2)),
+            bg_hex=bg_g,
+            accent_hex=move_spec.get("accent_hex", "#234B3C"),
+            morph_prefix=f"Mag_{idx_tag}",
+        )
     else:
         raise ValueError(f"Unsupported awe_move: {kind}")
 
     out_tmp = tmp_dir / f"awe_pair_{idx_tag}.pptx"
     prs.save(str(out_tmp))
     return out_tmp
+
+
+def _hex_norm(hex_str: str) -> str:
+    return hex_str.strip().lstrip("#").upper()
+
+
+def _set_slide_solid_bg(slide, bg_hex: str):
+    hx = _hex_norm(bg_hex)
+    slide.background.fill.solid()
+    slide.background.fill.fore_color.rgb = RGBColor(int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16))
+
+
+def _set_shape_xml_solid_fill(sp_el, hex_str: str, alpha_val: str | None = None):
+    spPr = sp_el.find(qn("p:spPr"))
+    if spPr is None:
+        return
+    for ftag in ("a:noFill", "a:solidFill", "a:gradFill", "a:blipFill", "a:pattFill", "a:grpFill"):
+        for old_f in list(spPr.findall(qn(ftag))):
+            spPr.remove(old_f)
+    sf = LET.Element(qn("a:solidFill"))
+    clr = LET.SubElement(sf, qn("a:srgbClr"))
+    clr.set("val", _hex_norm(hex_str))
+    if alpha_val is not None:
+        al = LET.SubElement(clr, qn("a:alpha"))
+        al.set("val", alpha_val)
+    anchor_idx = 0
+    for idx_ch, ch in enumerate(list(spPr)):
+        if ch.tag in (qn("a:xfrm"), qn("a:custGeom"), qn("a:prstGeom")):
+            anchor_idx = idx_ch + 1
+    spPr.insert(anchor_idx, sf)
+
+
+def _set_rpr_solid_color(rpr_el, hex_str: str, force_bold: bool | None = None, strip_outline: bool = False):
+    if rpr_el is None:
+        return
+    if strip_outline:
+        for old_ln in list(rpr_el.findall(qn("a:ln"))):
+            rpr_el.remove(old_ln)
+    if force_bold is True:
+        rpr_el.set("b", "1")
+    for ftag in ("a:noFill", "a:solidFill", "a:gradFill", "a:blipFill", "a:pattFill", "a:grpFill"):
+        for old_f in list(rpr_el.findall(qn(ftag))):
+            rpr_el.remove(old_f)
+    sf = LET.Element(qn("a:solidFill"))
+    clr = LET.SubElement(sf, qn("a:srgbClr"))
+    clr.set("val", _hex_norm(hex_str))
+    ln_el = rpr_el.find(qn("a:ln"))
+    insert_idx = list(rpr_el).index(ln_el) + 1 if ln_el is not None else 0
+    rpr_el.insert(insert_idx, sf)
+
+
+def _recolor_textbox(shape, hex_str: str, force_bold: bool | None = None, strip_outline: bool = False):
+    txBody = shape._element.find(qn("p:txBody"))
+    if txBody is None:
+        return
+    lstStyle = txBody.find(qn("a:lstStyle"))
+    if lstStyle is not None:
+        for def_rpr in lstStyle.findall(".//" + qn("a:defRPr")):
+            _set_rpr_solid_color(def_rpr, hex_str, force_bold=force_bold, strip_outline=strip_outline)
+    for p_el in txBody.findall(qn("a:p")):
+        pPr = p_el.find(qn("a:pPr"))
+        if pPr is not None:
+            for def_rpr in pPr.findall(qn("a:defRPr")):
+                _set_rpr_solid_color(def_rpr, hex_str, force_bold=force_bold, strip_outline=strip_outline)
+        for r_el in p_el.findall(qn("a:r")):
+            rPr = r_el.find(qn("a:rPr"))
+            if rPr is None:
+                rPr = LET.Element(qn("a:rPr"))
+                r_el.insert(0, rPr)
+            _set_rpr_solid_color(rPr, hex_str, force_bold=force_bold, strip_outline=strip_outline)
+        end_rpr = p_el.find(qn("a:endParaRPr"))
+        if end_rpr is not None:
+            _set_rpr_solid_color(end_rpr, hex_str, force_bold=force_bold, strip_outline=strip_outline)
+
+
+_DEFAULT_SPINNER_MUSEUM_PALETTE = [
+    "#2C5545",
+    "#B88435",
+    "#A8563B",
+    "#537668",
+    "#765A42",
+    "#456675",
+]
+
+_GARISH_HEX_SET = {
+    "E58B1B", "FCDE32", "AF2C22", "EFC654", "FFFF9F", "FFFFD1",
+    "BF9000", "FF0000", "FFC000", "92D050", "00B0F0", "0070C0", "A12CA4",
+}
+
+
+def _soften_spinner_chrome_shape(sh):
+    el = sh._element
+    spPr = el.find(qn("p:spPr"))
+    if spPr is None:
+        return
+    w_in = (sh.width or 0) / 914400.0
+    h_in = (sh.height or 0) / 914400.0
+    srgbs = {c.get("val", "").upper() for c in spPr.findall(".//" + qn("a:srgbClr"))}
+    schemes = {c.get("val", "") for c in spPr.findall(".//" + qn("a:schemeClr"))}
+    prst_el = spPr.find(qn("a:prstGeom"))
+    prst = prst_el.get("prst", "") if prst_el is not None else ""
+    name_low = (sh.name or "").lower()
+
+    if prst == "ellipse" and w_in >= 3.0 and h_in >= 3.0:
+        _set_shape_xml_solid_fill(el, "#214236")
+        return
+    if prst == "ellipse" and w_in < 0.45 and h_in < 0.45 and (srgbs & {"FFFF9F", "FFFFD1"}):
+        _set_shape_xml_solid_fill(el, "#C5A87C")
+        for glow_el in list(spPr.findall(".//" + qn("a:glow"))):
+            if glow_el.getparent() is not None:
+                glow_el.getparent().remove(glow_el)
+        return
+    if "oval" in name_low and 0.45 <= w_in <= 1.25 and (srgbs & _GARISH_HEX_SET):
+        _set_shape_xml_solid_fill(el, "#214236")
+        return
+    if "oval" in name_low and 0.35 <= w_in <= 1.15 and "bg1" in schemes:
+        _set_shape_xml_solid_fill(el, "#FAF8F2")
+        return
+    if prst == "star5" or "star" in name_low:
+        _set_shape_xml_solid_fill(el, "#C5A87C")
+        return
+    if prst == "triangle" or "triangle" in name_low:
+        if "FFFFD1" in srgbs:
+            _set_shape_xml_solid_fill(el, "#FAF8F2")
+        else:
+            _set_shape_xml_solid_fill(el, "#214236")
+        return
+    if "freeform" in name_low:
+        alphas = [a.get("val") for a in spPr.findall(".//" + qn("a:alpha"))]
+        if alphas and (srgbs & {"FFFFD1", "FFFF9F"} or "bg1" in schemes):
+            _set_shape_xml_solid_fill(el, "#FAF8F2", alpha_val="12000")
+            return
+        if srgbs & _GARISH_HEX_SET:
+            _set_shape_xml_solid_fill(el, "#C5A87C")
+            return
+    if srgbs & _GARISH_HEX_SET:
+        _set_shape_xml_solid_fill(el, "#C5A87C")
+
+
+def _collect_wheel_parts(group_sh, sectors_out: list, labels_out: list):
+    for child in group_sh.shapes:
+        if child.shape_type == 6 and hasattr(child, "shapes"):
+            _collect_wheel_parts(child, sectors_out, labels_out)
+        else:
+            prst_el = child._element.find(".//" + qn("a:prstGeom"))
+            prst = prst_el.get("prst", "") if prst_el is not None else ""
+            if prst == "pie" or "partial circle" in (child.name or "").lower():
+                sectors_out.append(child)
+            elif child.has_text_frame and child.text_frame.text.strip():
+                labels_out.append(child)
+
+
+def _walk_non_wheel_shapes(shapes, wheel_els: set[int]):
+    for sh in shapes:
+        if id(sh._element) in wheel_els:
+            continue
+        if sh.shape_type == 6 and hasattr(sh, "shapes"):
+            _walk_non_wheel_shapes(sh.shapes, wheel_els)
+            continue
+        if sh.has_text_frame and sh.text_frame.text.strip():
+            sizes = [r.font.size.pt for pg in sh.text_frame.paragraphs for r in pg.runs if r.font.size]
+            max_pt = max(sizes) if sizes else 18.0
+            is_title = ("title" in (sh.name or "").lower()) or max_pt >= 24.0
+            if not is_title and getattr(sh, "is_placeholder", False):
+                try:
+                    is_title = "TITLE" in str(sh.placeholder_format.type)
+                except Exception:
+                    pass
+            _recolor_textbox(sh, "#1E2B26" if is_title else "#3D4C46")
+        else:
+            _soften_spinner_chrome_shape(sh)
+
+
+def _walk_layout_chrome(shapes):
+    for sh in shapes:
+        if getattr(sh, "is_placeholder", False):
+            continue
+        if sh.shape_type == 6 and hasattr(sh, "shapes"):
+            _walk_layout_chrome(sh.shapes)
+        else:
+            _soften_spinner_chrome_shape(sh)
+
+
+def _recolor_spinner_slide(slide, palette_spec):
+    if isinstance(palette_spec, (list, tuple)) and len(palette_spec) > 0:
+        palette = [str(c) for c in palette_spec]
+    else:
+        palette = list(_DEFAULT_SPINNER_MUSEUM_PALETTE)
+
+    wheel_els: set[int] = set()
+    for sh in slide.shapes:
+        if sh.shape_type == 6 and hasattr(sh, "shapes"):
+            sectors: list = []
+            labels: list = []
+            _collect_wheel_parts(sh, sectors, labels)
+            if len(sectors) >= 2:
+                wheel_els.add(id(sh._element))
+                for idx_sec, sec_sh in enumerate(sectors):
+                    _set_shape_xml_solid_fill(sec_sh._element, palette[idx_sec % len(palette)])
+                for lbl_sh in labels:
+                    _recolor_textbox(lbl_sh, "#FAF8F2", force_bold=True, strip_outline=True)
+
+    _walk_non_wheel_shapes(slide.shapes, wheel_els)
+    try:
+        _walk_layout_chrome(slide.slide_layout.shapes)
+    except Exception:
+        pass
 
 
 def build_from_blueprint(blueprint_path: Path):
@@ -427,12 +728,24 @@ def build_from_blueprint(blueprint_path: Path):
         for idx_entry, entry in enumerate(spec["slides"]):
             if "awe_move" in entry:
                 awe_p = _build_awe_pair_temp_deck(entry, tmp_dir, bp_dir, cache_dir, idx_entry)
+                temp_prs = pptx.Presentation(str(awe_p))
+                n_awe_slides = len(temp_prs.slides)
                 alias = f"awe_{idx_entry}"
                 sources_map[alias] = str(awe_p)
-                merge_slides.append({"alias": alias, "slide_num": 1})
-                expanded_ops.append({"transition": "fade", "notes": entry.get("notes_a", "")})
-                merge_slides.append({"alias": alias, "slide_num": 2})
-                expanded_ops.append({"morph": int(entry.get("morph_ms", 1200)), "notes": entry.get("notes_b", "")})
+                default_morph_ms = 1150 if entry["awe_move"] == "magnifier_reveal" else 1200
+                for s_idx in range(1, n_awe_slides + 1):
+                    merge_slides.append({"alias": alias, "slide_num": s_idx})
+                    if s_idx == 1:
+                        op_awe = {
+                            "transition": entry.get("transition", "fade"),
+                            "notes": entry.get("notes_a", entry.get("notes", "")),
+                        }
+                    else:
+                        op_awe = {
+                            "morph": int(entry.get("morph_ms", default_morph_ms)),
+                            "notes": entry.get("notes_b", "") if s_idx == 2 else entry.get(f"notes_{s_idx}", ""),
+                        }
+                    expanded_ops.append(op_awe)
             else:
                 from_tok = entry["from"]  # e.g. "vintage_newspaper:1" or "wheel_interactive_spinner:4"
                 deck_id, s_str = from_tok.split(":", 1)
@@ -485,6 +798,13 @@ def build_from_blueprint(blueprint_path: Path):
         for final_s_num, op in enumerate(expanded_ops, 1):
             sl = surgeon.slide(final_s_num)
 
+            # Optional background color override (auto-applied for recolor_spinner as well)
+            recolor_sp = op.get("recolor_spinner")
+            if recolor_sp:
+                _set_slide_solid_bg(sl, op.get("bg_hex", "#F5F2EA"))
+            elif op.get("bg_hex"):
+                _set_slide_solid_bg(sl, op["bg_hex"])
+
             # Replace photos first (before any shape removals shift indices!)
             for p_key, p_val in (op.get("photos") or {}).items():
                 target = int(p_key) if str(p_key).isdigit() else p_key
@@ -502,11 +822,16 @@ def build_from_blueprint(blueprint_path: Path):
                 )
 
             # Replace texts (plain string -> style-preserving 0-boilerplate replace; list -> full paragraph spec)
+            eff_min_pt = float(op.get("min_font_pt", spec.get("min_font_pt", 0.0)))
             for t_key, t_val in (op.get("texts") or {}).items():
                 target = int(t_key) if str(t_key).isdigit() else t_key
                 if isinstance(t_val, str):
                     sh = surgeon.get_shape(final_s_num, target)
-                    _preserve_style_replace_text(sh, t_val, default_cjk_font=op.get("cjk_heading_font", "STZhongsong"))
+                    _preserve_style_replace_text(
+                        sh, t_val,
+                        default_cjk_font=op.get("cjk_heading_font", "STZhongsong"),
+                        min_font_pt=eff_min_pt,
+                    )
                 elif isinstance(t_val, dict) and "text" in t_val and "paragraphs" not in t_val:
                     sh = surgeon.get_shape(final_s_num, target)
                     if "box" in t_val:
@@ -514,7 +839,12 @@ def build_from_blueprint(blueprint_path: Path):
                         sh.left, sh.top, sh.width, sh.height = Inches(bx[0]), Inches(bx[1]), Inches(bx[2]), Inches(bx[3])
                     if "morph_name" in t_val:
                         sh.name = t_val["morph_name"]
-                    _preserve_style_replace_text(sh, t_val["text"], default_cjk_font=t_val.get("font", "STZhongsong"))
+                    _preserve_style_replace_text(
+                        sh, t_val["text"],
+                        default_cjk_font=t_val.get("font", "STZhongsong"),
+                        min_font_pt=float(t_val.get("min_font_pt", eff_min_pt)),
+                        override_size_pt=float(t_val["size"]) if "size" in t_val else None,
+                    )
                 elif isinstance(t_val, list):
                     surgeon.set_text(final_s_num, target, t_val)
 
@@ -526,6 +856,10 @@ def build_from_blueprint(blueprint_path: Path):
             # Remove unwanted shapes last (sorted reverse inside remove_shapes)
             if op.get("remove"):
                 surgeon.remove_shapes(final_s_num, [int(x) for x in op["remove"]])
+
+            # Apply low-saturation museum recolor skin for interactive spinner wheels after text replacement
+            if recolor_sp:
+                _recolor_spinner_slide(sl, recolor_sp)
 
             # Optional soft diagonal window light shadow overlay for plain light-background slides
             if op.get("window_light"):

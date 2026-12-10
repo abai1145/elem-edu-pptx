@@ -308,9 +308,26 @@ class HumanDeckSurgeon:
         sl = self.slide(slide_num_1based)
         if isinstance(idx_or_name, int):
             return sl.shapes[idx_or_name]
-        for sh in sl.shapes:
-            if sh.name == idx_or_name:
-                return sh
+        s_key = str(idx_or_name)
+        if re.match(r"^\d+(\.\d+)+$", s_key):
+            cur = sl
+            for part in s_key.split("."):
+                cur = cur.shapes[int(part)]
+            return cur
+
+        def _find_by_name(container):
+            for sh in container.shapes:
+                if sh.name == s_key:
+                    return sh
+                if sh.shape_type == 6 and hasattr(sh, "shapes"):
+                    found = _find_by_name(sh)
+                    if found is not None:
+                        return found
+            return None
+
+        hit = _find_by_name(sl)
+        if hit is not None:
+            return hit
         raise KeyError(f"Shape {idx_or_name!r} not found on Slide {slide_num_1based}")
 
     def remove_shapes(self, slide_num_1based: int, indices: list[int]):

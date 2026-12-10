@@ -1,17 +1,18 @@
-"""Verification & Anti-Clutter Audit Engine v3.0 for elem-edu-pptx:
-1. Renders any .pptx to 1:1 authentic 1920x1080 PNGs via local Microsoft PowerPoint COM.
-2. Stacks all slides onto ONE ultra-crisp 4K Contact Sheet (`contact_sheet.jpg`, 3840px wide)
-   so a subagent can inspect every detail in a single image read!
-3. Hard Anti-Micro-Text & AI-Habit Guillotines (catches unconscious AI clutter automatically!):
-   - MICRO_TEXT_CLUTTER: catches tiny decorative text (< 20pt in classroom, < 13.5pt in defense).
-   - DECORATIVE_ENGLISH_TAG: catches pointless all-caps UI tags ("PRECISION", "TEXTBOOK", "RESEARCH 2026")
-     in non-English decks.
-   - UI_PROMPT_NOISE: catches on-screen click prompts ("点我揭晓", "点击卡片", "请点击") that belong in Notes.
-   - AI_META_SELF_BRAG: catches fourth-wall breaking AI meta-phrases ("轻松写意", "极简汇报范式", "配套真机",
-     "课件实景", "某小学") that real teachers/students would NEVER put on their slides.
-4. Optional `--check-motion`: drives PowerPoint COM `CreateVideo()` at 24fps to render real animations &
-   slide transitions (Morph, Push, Wipe, Float, Blinds, Page Curl) and packs a single composite
-   `motion_filmstrip.jpg` so a subagent can visually verify animation smoothness in ONE image!
+"""Verification & Anti-Clutter Audit Engine v3.1 for elem-edu-pptx:
+1. Renders any .pptx to 1:1 authentic 1920x1080 PNGs via local Microsoft PowerPoint COM,
+   or cross-platform LibreOffice + pdftoppm fallback (`--renderer auto|com|soffice`).
+2. Stacks rendered slides onto ONE 4K Contact Sheet (`contact_sheet.jpg`, 3840px wide)
+   so a subagent can inspect every detail in a single image read.
+3. Supports `--audit-only` (fast OOXML check without rendering) and `--slides 1,3,5`
+   (partial slide export and contact sheet composition).
+4. Anti-clutter and typography checks:
+   1) MICRO_TEXT_CLUTTER: catches tiny decorative text (< 20pt in classroom, < 13.5pt in defense).
+   2) DECORATIVE_ENGLISH_TAG: catches pointless all-caps UI tags in non-English decks.
+   3) UI_PROMPT_NOISE: catches on-screen click prompts that belong in speaker notes.
+   4) AI_META_OR_JARGON: catches meta-phrases and template jargon unsuitable for slides.
+   5) BULLET_OR_EMOJI_NOISE: catches leading bullet symbols, residual `<a:buChar>`, and emoji characters.
+5. Optional `--check-motion`: drives PowerPoint COM `CreateVideo()` at 24fps to render animations and
+   slide transitions and packs a single composite `motion_filmstrip.jpg`.
 """
 import argparse
 import hashlib
@@ -55,22 +56,36 @@ param(
     [string]$OutDir,
     [int]$Width = 1920,
     [int]$Height = 1080,
-    [string]$VideoPath = ""
+    [string]$VideoPath = "",
+    [string]$SlideIndices = ""
 )
 $ErrorActionPreference = "Stop"
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$targetSet = @{}
+if ($SlideIndices -ne "") {
+    foreach ($tok in $SlideIndices.Split(",")) {
+        $trimmed = $tok.Trim()
+        if ($trimmed -match '^\d+$') {
+            $targetSet[[int]$trimmed] = $true
+        }
+    }
+}
 $ppt = $null
 $pres = $null
 try {
     $ppt = New-Object -ComObject PowerPoint.Application
     $pres = $ppt.Presentations.Open($PptxPath, -1, 0, 0)
     $idx = 1
+    $exported = 0
     foreach ($slide in $pres.Slides) {
-        $outFile = Join-Path $OutDir ("slide_{0:D2}.png" -f $idx)
-        $slide.Export($outFile, "PNG", $Width, $Height)
+        if ($targetSet.Count -eq 0 -or $targetSet.ContainsKey($idx)) {
+            $outFile = Join-Path $OutDir ("slide_{0:D2}.png" -f $idx)
+            $slide.Export($outFile, "PNG", $Width, $Height)
+            $exported++
+        }
         $idx++
     }
-    Write-Output ("EXPORTED_SLIDES=" + ($idx - 1))
+    Write-Output ("EXPORTED_SLIDES=" + $exported)
 
     if ($VideoPath -ne "") {
         if (Test-Path $VideoPath) { Remove-Item $VideoPath -Force }
@@ -97,10 +112,16 @@ try {
 }
 """
 
+A_NS = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 RE_ALLCAPS_TAG = re.compile(r"^[A-Z][A-Z0-9\s·/\-&\.]{3,42}$")
 RE_UI_PROMPT = re.compile(r"(点我|点击揭晓|点击查看|点击上方|点击下方|点击卡片|点击色卡|点击按钮|请点击|翻牌揭晓|点按揭晓)")
 RE_AI_META_BRAG = re.compile(r"(极简汇报范式|汇报范式|轻松写意|配套真机|课件实景|真机实景|视觉减负双实证|原生触发|某小学\s*\d|XX小学|高密度稳态页|低密度钩子)")
 RE_AI_JARGON_SMELL = re.compile(r"(破冰诊断|多维赋能|闭环赋能|核心抓手|底层抓手|时间切片展|文本编码对照|生态赋能|场域赋能|心智赋能)")
+# 仅匹配行首项目符号；普通汉字或译名中间单个间隔号不会命中
+RE_LEADING_BULLET = re.compile(
+    r"^[\u2022\u25CF\u25CB\u25AA\u25AB\u25A0\u25A1\u25C6\u25C7\u25C8\u2023\u2043\u2219\u25E6\u27A4\u27A2\u27A3\u25B8\u25B9\u25BA\u00B7\u30FB]"
+)
+RE_EMOJI_CHAR = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2B55\u23F0\u23F3\u231A\u231B]")
 
 
 def _photo_color_hist(data: bytes) -> tuple[str, list[float] | None]:
@@ -216,22 +237,100 @@ def _load_cjk_font(size: int = 20):
     return ImageFont.load_default()
 
 
-def _export_via_libreoffice(pptx_path: Path, out_dir: Path) -> list[Path]:
-    """Cross-platform headless fallback (macOS / Linux / Windows without MS Office)."""
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+def _find_libreoffice() -> str | None:
+    found = shutil.which("soffice") or shutil.which("libreoffice")
+    if found:
+        return found
+    candidates = [
+        Path(os.environ.get("PROGRAMFILES", r"C:\Program Files")) / "LibreOffice" / "program" / "soffice.exe",
+        Path(os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")) / "LibreOffice" / "program" / "soffice.exe",
+        Path("/Applications/LibreOffice.app/Contents/MacOS/soffice"),
+    ]
+    for cand in candidates:
+        if cand.exists():
+            return str(cand)
+    return None
+
+
+def _slide_num_from_png(p: Path) -> int | None:
+    m = re.search(r"slide[_-](\d+)\.png$", p.name)
+    return int(m.group(1)) if m else None
+
+
+def _sort_slide_pngs(paths: list[Path]) -> list[Path]:
+    return sorted(paths, key=lambda p: (_slide_num_from_png(p) or 0, p.name))
+
+
+def _export_via_libreoffice(
+    pptx_path: Path,
+    out_dir: Path,
+    target_slides: list[int] | None = None,
+) -> list[Path]:
+    """Cross-platform headless fallback via LibreOffice + pdftoppm."""
+    soffice = _find_libreoffice()
     pdftoppm = shutil.which("pdftoppm")
     if not soffice:
+        print("[WARN] LibreOffice (soffice/libreoffice) not found.")
         return []
+    if not pdftoppm:
+        print("[WARN] pdftoppm not found; install poppler-utils / poppler to render PDF pages to PNG.")
+        return []
+
     out_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run([soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(pptx_path)], check=False, capture_output=True)
+    for old in list(out_dir.glob("slide_*.png")) + list(out_dir.glob("slide-*.png")):
+        old.unlink(missing_ok=True)
     pdf_file = out_dir / f"{pptx_path.stem}.pdf"
-    if pdf_file.exists() and pdftoppm:
-        subprocess.run([pdftoppm, "-png", "-r", "144", str(pdf_file), str(out_dir / "slide")], check=False, capture_output=True)
+    pdf_file.unlink(missing_ok=True)
+
+    conv_proc = subprocess.run(
+        [soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(pptx_path.resolve())],
+        check=False,
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    if not pdf_file.exists():
+        err_msg = (conv_proc.stderr or conv_proc.stdout or "").strip()
+        print(f"[WARN] LibreOffice PDF conversion failed: {err_msg[:200]}")
+        return []
+
+    try:
+        if target_slides:
+            for s_num in target_slides:
+                subprocess.run(
+                    [pdftoppm, "-png", "-r", "150", "-f", str(s_num), "-l", str(s_num), str(pdf_file), str(out_dir / "slide")],
+                    check=False,
+                    capture_output=True,
+                    text=True,
+                    timeout=120,
+                )
+        else:
+            subprocess.run(
+                [pdftoppm, "-png", "-r", "150", str(pdf_file), str(out_dir / "slide")],
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=180,
+            )
+    finally:
         pdf_file.unlink(missing_ok=True)
-        # Normalize slide-1.png -> slide_01.png
-        for idx, p in enumerate(sorted(out_dir.glob("slide-*.png")), 1):
-            p.rename(out_dir / f"slide_{idx:02d}.png")
-    return sorted(out_dir.glob("slide_*.png"))
+
+    target_set = set(target_slides) if target_slides else None
+    exported: list[Path] = []
+    for p in _sort_slide_pngs(list(out_dir.glob("slide-*.png"))):
+        s_num = _slide_num_from_png(p)
+        if s_num is None:
+            p.unlink(missing_ok=True)
+            continue
+        if target_set is not None and s_num not in target_set:
+            p.unlink(missing_ok=True)
+            continue
+        dest = out_dir / f"slide_{s_num:02d}.png"
+        if dest.exists():
+            dest.unlink()
+        p.rename(dest)
+        exported.append(dest)
+    return _sort_slide_pngs(exported)
 
 
 def _acquire_ppt_lock(timeout_s: float = 240.0) -> Path:
@@ -255,9 +354,24 @@ def _acquire_ppt_lock(timeout_s: float = 240.0) -> Path:
             time.sleep(1.0)
 
 
-def export_via_powerpoint(pptx_path: Path, out_dir: Path, video_path: Path | None = None) -> list[Path]:
+def export_via_powerpoint(
+    pptx_path: Path,
+    out_dir: Path,
+    video_path: Path | None = None,
+    target_slides: list[int] | None = None,
+    renderer: str = "auto",
+) -> list[Path]:
+    if renderer == "soffice":
+        if video_path is not None:
+            print("[WARN] --check-motion requires PowerPoint COM and is skipped under --renderer soffice.")
+        return _export_via_libreoffice(pptx_path, out_dir, target_slides=target_slides)
+
     if sys.platform != "win32":
-        return _export_via_libreoffice(pptx_path, out_dir)
+        if renderer == "com":
+            print("[WARN] PowerPoint COM is only supported on Windows; skipping render under --renderer com.")
+            return []
+        return _export_via_libreoffice(pptx_path, out_dir, target_slides=target_slides)
+
     lock_file = _acquire_ppt_lock()
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -274,15 +388,22 @@ def export_via_powerpoint(pptx_path: Path, out_dir: Path, video_path: Path | Non
         ]
         if video_path is not None:
             cmd.extend(["-VideoPath", str(video_path.resolve())])
+        if target_slides:
+            cmd.extend(["-SlideIndices", ",".join(str(i) for i in target_slides)])
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
         ps1.unlink(missing_ok=True)
-        if proc.returncode != 0:
-            fallback = _export_via_libreoffice(pptx_path, out_dir)
+        pngs = _sort_slide_pngs(list(out_dir.glob("slide_*.png")))
+        if proc.returncode != 0 or not pngs:
+            if renderer == "com":
+                err_msg = (proc.stderr or proc.stdout or "").strip()
+                print(f"[WARN] PowerPoint COM export failed under --renderer com: {err_msg[:200]}")
+                return []
+            fallback = _export_via_libreoffice(pptx_path, out_dir, target_slides=target_slides)
             if fallback:
                 return fallback
-            print("[WARN] Neither MS PowerPoint COM nor LibreOffice found; running pure OOXML text & anti-clutter audit only.")
+            print("[WARN] Neither MS PowerPoint COM nor LibreOffice+pdftoppm succeeded; running pure OOXML audit only.")
             return []
-        return sorted(out_dir.glob("slide_*.png"))
+        return pngs
     finally:
         try:
             lock_file.unlink(missing_ok=True)
@@ -419,15 +540,53 @@ def analyze_slide_image(img_path: Path) -> dict:
     }
 
 
+def _check_paragraph_bullet_and_emoji(p, bullet_emoji_offenders: list[str]):
+    """检测段落中的段首项目圆点、残留 a:buChar 属性与装饰 Emoji。"""
+    p_raw = p.text or ""
+    p_txt = p_raw.strip()
+    if p_txt:
+        p_pr = getattr(p._p, "pPr", None)
+        if p_pr is not None:
+            bu_el = p_pr.find(f"{A_NS}buChar")
+            if bu_el is not None:
+                bu_ch = bu_el.attrib.get("char", "")
+                bullet_emoji_offenders.append(f"buChar({bu_ch}):'{p_txt[:14]}'")
+        for line in p_raw.splitlines():
+            s_line = line.lstrip()
+            if s_line and RE_LEADING_BULLET.match(s_line):
+                bullet_emoji_offenders.append(f"bullet:'{s_line[:16]}'")
+        m_emoji = RE_EMOJI_CHAR.search(p_raw)
+        if m_emoji:
+            bullet_emoji_offenders.append(f"emoji:'{m_emoji.group(0)}'")
+
+
 def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = "general") -> list[dict]:
     prs = Presentation(str(pptx_path))
     min_allowed_pt = 20.0 if mode == "classroom" else 13.5
     rows = []
 
-    def inspect_shapes(shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds):
+    def inspect_shapes(
+        shapes,
+        texts,
+        micro_offenders,
+        eng_tag_offenders,
+        prompt_offenders,
+        meta_offenders,
+        bullet_emoji_offenders,
+        pt_bounds,
+    ):
         for sh in shapes:
             if sh.shape_type == 6 and hasattr(sh, "shapes"):  # GroupShape
-                inspect_shapes(sh.shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds)
+                inspect_shapes(
+                    sh.shapes,
+                    texts,
+                    micro_offenders,
+                    eng_tag_offenders,
+                    prompt_offenders,
+                    meta_offenders,
+                    bullet_emoji_offenders,
+                    pt_bounds,
+                )
                 continue
             if sh.has_text_frame:
                 full_t = sh.text_frame.text.strip()
@@ -446,6 +605,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
                         meta_offenders.append("AI腔:" + full_t[:22])
 
                 for p in sh.text_frame.paragraphs:
+                    _check_paragraph_bullet_and_emoji(p, bullet_emoji_offenders)
                     p_txt = p.text.strip()
                     for r in p.runs:
                         r_txt = r.text.strip()
@@ -465,6 +625,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
                             if RE_AI_META_BRAG.search(t):
                                 meta_offenders.append(t[:28])
                         for p in cell.text_frame.paragraphs:
+                            _check_paragraph_bullet_and_emoji(p, bullet_emoji_offenders)
                             for r in p.runs:
                                 if r.font.size and r.text.strip():
                                     pt = round(r.font.size.pt, 1)
@@ -475,9 +636,18 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
 
     for i, slide in enumerate(prs.slides, 1):
         texts = []
-        micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders = [], [], [], []
+        micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, bullet_emoji_offenders = [], [], [], [], []
         pt_bounds = [999.0, 0.0]
-        inspect_shapes(slide.shapes, texts, micro_offenders, eng_tag_offenders, prompt_offenders, meta_offenders, pt_bounds)
+        inspect_shapes(
+            slide.shapes,
+            texts,
+            micro_offenders,
+            eng_tag_offenders,
+            prompt_offenders,
+            meta_offenders,
+            bullet_emoji_offenders,
+            pt_bounds,
+        )
 
         joined = " ".join(texts)
         # Count full-width CJK characters as 1.0 and half-width ASCII digits/letters/symbols as 0.45 visual char width
@@ -498,6 +668,7 @@ def extract_text_and_clutter_metrics(pptx_path: Path, mode: str, subject: str = 
             "eng_tag_offenders": list(dict.fromkeys(eng_tag_offenders)),
             "prompt_offenders": list(dict.fromkeys(prompt_offenders)),
             "meta_offenders": list(dict.fromkeys(meta_offenders)),
+            "bullet_emoji_offenders": list(dict.fromkeys(bullet_emoji_offenders)),
             "preview_text": joined[:95],
         })
     return rows
@@ -528,39 +699,87 @@ def build_4k_contact_sheet(pngs: list[Path], report: list[dict], out_path: Path,
         draw.rectangle([x, y, x + tw - 1, y + th + bar_h - 1], outline=border_col, width=3 if not ok else 1)
         draw.rectangle([x + 1, y + th, x + tw - 2, y + th + bar_h - 2], fill=(30, 35, 44) if ok else (68, 24, 28))
         status_txt = "PASS" if ok else ("FAIL: " + " | ".join(flags)[:62])
-        label = f"Slide {idx + 1:02d}  |  字数:{info.get('visible_chars', 0)}  留白:{info.get('whitespace_pct', 0)}%  字号:{info.get('min_font_pt')}~{info.get('max_font_pt')}pt  |  {status_txt}"
+        slide_no = info.get("slide") or _slide_num_from_png(p) or (idx + 1)
+        label = f"Slide {slide_no:02d}  |  字数:{info.get('visible_chars', 0)}  留白:{info.get('whitespace_pct', 0)}%  字号:{info.get('min_font_pt')}~{info.get('max_font_pt')}pt  |  {status_txt}"
         draw.text((x + 12, y + th + 11), label, fill=(230, 240, 245) if ok else (255, 195, 195), font=font)
 
     canvas.save(out_path, quality=92)
 
 
+def _parse_slides_arg(slides_arg: str | None, total_slides: int) -> list[int] | None:
+    if not slides_arg or not slides_arg.strip():
+        return None
+    parsed: list[int] = []
+    seen: set[int] = set()
+    for raw_tok in slides_arg.split(","):
+        tok = raw_tok.strip()
+        if not tok:
+            continue
+        if not tok.isdigit():
+            raise SystemExit(f"[ERROR] Invalid --slides value '{tok}'. Expected comma-separated 1-based integers like '1,3,5'.")
+        num = int(tok)
+        if num < 1 or num > total_slides:
+            print(f"[WARN] Slide {num} out of range (1..{total_slides}), skipped.")
+            continue
+        if num not in seen:
+            seen.add(num)
+            parsed.append(num)
+    if not parsed:
+        raise SystemExit(f"[ERROR] No valid slide indices in --slides '{slides_arg}' (total slides: {total_slides}).")
+    return sorted(parsed)
+
+
 def main():
+    t_start = time.perf_counter()
     ap = argparse.ArgumentParser()
     ap.add_argument("pptx", type=Path)
     ap.add_argument("--mode", choices=["classroom", "defense", "dense_report"], default="classroom",
                     help="classroom (<=55 chars, >=20pt), defense (<=95 chars, >=14pt), dense_report (<=180 chars, >=14pt)")
     ap.add_argument("--subject", default="general", help="Set 'english' to allow all-caps English words")
     ap.add_argument("--check-motion", action="store_true", help="Render 24fps video via PowerPoint COM and build motion_filmstrip.jpg")
+    ap.add_argument("--audit-only", action="store_true", help="Skip rendering and run fast OOXML text, typography and clutter audit only")
+    ap.add_argument("--slides", type=str, default=None, help="Comma-separated 1-based slide indices to render (e.g. '1,3,5')")
+    ap.add_argument("--renderer", choices=["auto", "com", "soffice"], default="auto",
+                    help="Rendering backend: auto (COM then LibreOffice fallback), com (PowerPoint COM only), soffice (LibreOffice + pdftoppm)")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
     out_dir = args.out or (args.pptx.parent / f"{args.pptx.stem}_audit")
-    tmp_video = (out_dir / "_motion_preview.mp4") if args.check_motion else None
+    out_dir.mkdir(parents=True, exist_ok=True)
+    tmp_video = (out_dir / "_motion_preview.mp4") if (args.check_motion and not args.audit_only) else None
 
     audit_mode = "classroom" if args.mode == "classroom" else "defense"
-    pngs = export_via_powerpoint(args.pptx, out_dir, video_path=tmp_video)
     text_rows = extract_text_and_clutter_metrics(args.pptx, mode=audit_mode, subject=args.subject)
     lazy_reuse_map = detect_lazy_image_reuse(args.pptx)
+    target_slides = _parse_slides_arg(args.slides, len(text_rows))
+
+    pngs: list[Path] = []
+    if not args.audit_only:
+        export_indices = target_slides if (target_slides and not args.check_motion) else None
+        pngs = export_via_powerpoint(
+            args.pptx,
+            out_dir,
+            video_path=tmp_video,
+            target_slides=export_indices,
+            renderer=args.renderer,
+        )
+
+    png_by_slide: dict[int, Path] = {}
+    for p in pngs:
+        s_num = _slide_num_from_png(p)
+        if s_num is not None:
+            png_by_slide[s_num] = p
 
     char_limits = {"classroom": 58, "defense": 115, "dense_report": 290}
     char_limit = char_limits[args.mode]
 
     report = []
     total_clutter_fails = 0
-    for idx, t_row in enumerate(text_rows):
-        png = pngs[idx] if idx < len(pngs) else None
+    for t_row in text_rows:
+        s_num = t_row["slide"]
+        png = png_by_slide.get(s_num)
         v_row = analyze_slide_image(png) if png else {"whitespace_pct": 0.0, "margin_intrusion_pct": 0.0, "garish_color_pct": 0.0, "bg_rgb": [255, 255, 255]}
-        merged = {**t_row, **v_row, "png": png.name if png else None}
+        merged = {**t_row, **v_row, "png": png.name if png else None, "rendered": bool(png)}
         flags = []
         if merged["visible_chars"] > char_limit:
             flags.append(f"TEXT_OVERLOAD({merged['visible_chars']}>{char_limit})")
@@ -576,9 +795,12 @@ def main():
         if merged["meta_offenders"]:
             flags.append(f"AI_META_OR_JARGON({','.join(merged['meta_offenders'][:2])})")
             total_clutter_fails += 1
+        if merged["bullet_emoji_offenders"]:
+            flags.append(f"BULLET_OR_EMOJI_NOISE({','.join(merged['bullet_emoji_offenders'][:2])})")
+            total_clutter_fails += 1
         if merged["slide"] in lazy_reuse_map:
             flags.append(f"IMAGE_LAZY_REUSE({','.join(lazy_reuse_map[merged['slide']][:1])})")
-        if merged["garish_color_pct"] > 14.0:
+        if png and merged["garish_color_pct"] > 14.0:
             flags.append(f"GARISH_SAT({merged['garish_color_pct']}%)")
         if merged["notes_chars"] == 0 and merged["slide"] > 1:
             flags.append("NO_SPEAKER_NOTES")
@@ -586,7 +808,18 @@ def main():
         report.append(merged)
 
     grid_path = out_dir / "contact_sheet.jpg"
-    build_4k_contact_sheet(pngs, report, grid_path)
+    target_set = set(target_slides) if target_slides else None
+    if not args.audit_only and png_by_slide:
+        selected_pngs = []
+        selected_report = []
+        for r in report:
+            s_num = r["slide"]
+            if target_set is not None and s_num not in target_set:
+                continue
+            if s_num in png_by_slide:
+                selected_pngs.append(png_by_slide[s_num])
+                selected_report.append(r)
+        build_4k_contact_sheet(selected_pngs, selected_report, grid_path)
 
     filmstrip_path = None
     if tmp_video is not None and tmp_video.exists():
@@ -598,14 +831,23 @@ def main():
     rep_path = out_dir / "audit_report.json"
     rep_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"=== AUDIT v3.0 COMPLETE ({args.mode}): {args.pptx.name} ===")
-    print(f"Slides: {len(pngs)} | 4K Static Atlas: {grid_path}")
+    elapsed = time.perf_counter() - t_start
+    mode_tag = "AUDIT-ONLY" if args.audit_only else "FULL"
+    print(f"=== AUDIT v3.1 COMPLETE ({args.mode}, {mode_tag}, {elapsed:.2f}s): {args.pptx.name} ===")
+    if args.audit_only:
+        print(f"Slides audited: {len(report)} | Clutter fails: {total_clutter_fails} | Report: {rep_path}")
+    else:
+        rendered_cnt = len(selected_pngs) if png_by_slide else 0
+        atlas_info = str(grid_path) if (png_by_slide and grid_path.exists()) else "N/A"
+        print(f"Slides rendered: {rendered_cnt}/{len(report)} | Clutter fails: {total_clutter_fails} | 4K Static Atlas: {atlas_info}")
     if filmstrip_path:
         print(f"Motion Filmstrip (24fps): {filmstrip_path}")
     for r in report:
         f_str = " | ".join(r["flags"]) if r["flags"] else "CLEAN"
+        ws_str = f"{r['whitespace_pct']:4.1f}%" if r["rendered"] else "  -- "
+        sat_str = f"{r['garish_color_pct']:4.1f}%" if r["rendered"] else "  -- "
         print(f"  S{r['slide']:02d} | chars={r['visible_chars']:3d} | notes={r['notes_chars']:3d} | "
-              f"ws={r['whitespace_pct']:4.1f}% | sat={r['garish_color_pct']:4.1f}% | "
+              f"ws={ws_str} | sat={sat_str} | "
               f"pt={r['min_font_pt']}~{r['max_font_pt']} | {f_str}")
 
 
