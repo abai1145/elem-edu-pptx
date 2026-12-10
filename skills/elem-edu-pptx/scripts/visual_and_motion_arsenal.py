@@ -446,3 +446,298 @@ def stage_spotlight_lens_glide(
         scale = max(0.35, sr_in / r_base_in)
         w_v, h_v = VW_in * scale, VH_in * scale
         _bind_raw_media_shape(sl, veil_bytes, sx - w_v / 2.0, sy - h_v / 2.0, w_v, h_v, f"!!{morph_prefix}_Veil")
+
+
+def _hex_to_rgb_tuple(hx_str: str) -> tuple[int, int, int]:
+    hx = hx_str.lstrip("#")
+    return (int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16))
+
+
+def _pentagon_world_vertices(
+    box_in: tuple[float, float, float, float],
+    norm_pts: list[tuple[float, float]],
+    rot_deg: float = 0.0,
+) -> list[tuple[float, float]]:
+    bx, by, bw, bh = box_in
+    cx, cy = bx + bw * 0.5, by + bh * 0.5
+    rad = math.radians(rot_deg)
+    cos_a, sin_a = math.cos(rad), math.sin(rad)
+    world_pts: list[tuple[float, float]] = []
+    for nx, ny in norm_pts:
+        px = bx + nx * bw
+        py = by + ny * bh
+        dx, dy = px - cx, py - cy
+        rx = cx + dx * cos_a - dy * sin_a
+        ry = cy + dx * sin_a + dy * cos_a
+        world_pts.append((rx, ry))
+    return world_pts
+
+
+def _add_vector_pentagon(
+    slide,
+    box_in: tuple[float, float, float, float],
+    norm_pts: list[tuple[float, float]],
+    shape_name: str,
+    fill_rgb: tuple[int, int, int] | None,
+    line_rgb: tuple[int, int, int] | None = None,
+    line_pt: float = 1.25,
+    rot_deg: float = 0.0,
+):
+    from pptx.dml.color import RGBColor
+    from pptx.util import Pt
+
+    bx, by, bw, bh = box_in
+    pts_emu = [(int(round((bx + nx * bw) * 914400)), int(round((by + ny * bh) * 914400))) for nx, ny in norm_pts]
+    fb = slide.shapes.build_freeform(pts_emu[0][0], pts_emu[0][1])
+    fb.add_line_segments(pts_emu[1:], close=True)
+    sp = fb.convert_to_shape()
+    sp.name = shape_name
+    if rot_deg > 0.01:
+        sp.rotation = rot_deg
+
+    if fill_rgb is not None:
+        sp.fill.solid()
+        sp.fill.fore_color.rgb = RGBColor(*fill_rgb)
+    else:
+        sp.fill.solid()
+        spPr = sp._element.find(qn("p:spPr"))
+        if spPr is not None:
+            for ftag in ("a:solidFill", "a:gradFill", "a:blipFill", "a:pattFill", "a:grpFill", "a:noFill"):
+                old_f = spPr.find(qn(ftag))
+                if old_f is not None:
+                    spPr.remove(old_f)
+            xfrm = spPr.find(qn("a:xfrm"))
+            prst = spPr.find(qn("a:custGeom"))
+            anchor = prst if prst is not None else xfrm
+            nf = LET.Element(qn("a:noFill"))
+            if anchor is not None:
+                spPr.insert(list(spPr).index(anchor) + 1, nf)
+            else:
+                spPr.insert(0, nf)
+
+    if line_rgb is not None:
+        sp.line.color.rgb = RGBColor(*line_rgb)
+        sp.line.width = Pt(line_pt)
+    else:
+        sp.line.fill.background()
+    return sp
+
+
+def _render_boolean_invert_title_png(
+    text: str,
+    title_box_in: tuple[float, float, float, float],
+    pent_world_pts_in: list[tuple[float, float]],
+    inside_rgb: tuple[int, int, int],
+    outside_rgb: tuple[int, int, int],
+    font_pt: float = 54.0,
+    align: str = "left",
+    dpi: int = 240,
+) -> bytes:
+    tx, ty, tw, th = title_box_in
+    ss = 2
+    pw, ph = max(120, int(round(tw * dpi))), max(60, int(round(th * dpi)))
+    sw, sh = pw * ss, ph * ss
+
+    text_mask_hi = Image.new("L", (sw, sh), 0)
+    td = ImageDraw.Draw(text_mask_hi)
+    px_sz = int(round(font_pt * dpi * ss / 72.0))
+    font = _pick_bold_cjk_font(px_sz)
+    bbox = td.textbbox((0, 0), text, font=font)
+    text_w = max(1, bbox[2] - bbox[0])
+    max_w = int(sw * 0.96)
+    if text_w > max_w:
+        px_sz = max(24, int(px_sz * (max_w / float(text_w))))
+        font = _pick_bold_cjk_font(px_sz)
+        bbox = td.textbbox((0, 0), text, font=font)
+        text_w = max(1, bbox[2] - bbox[0])
+    text_h = max(1, bbox[3] - bbox[1])
+
+    if align == "right":
+        draw_x = sw - int(sw * 0.02) - text_w - bbox[0]
+    elif align == "center":
+        draw_x = (sw - text_w) // 2 - bbox[0]
+    else:
+        draw_x = int(sw * 0.01) - bbox[0]
+    draw_y = (sh - text_h) // 2 - bbox[1]
+    td.text((draw_x, draw_y), text, fill=255, font=font)
+    text_alpha = text_mask_hi.resize((pw, ph), Image.Resampling.LANCZOS)
+
+    poly_mask_hi = Image.new("L", (sw, sh), 0)
+    pd = ImageDraw.Draw(poly_mask_hi)
+    local_poly = [((wx - tx) * dpi * ss, (wy - ty) * dpi * ss) for wx, wy in pent_world_pts_in]
+    pd.polygon(local_poly, fill=255)
+    poly_cov = poly_mask_hi.resize((pw, ph), Image.Resampling.LANCZOS)
+
+    cov_arr = np.asarray(poly_cov, dtype=np.float32)[..., None] / 255.0
+    in_arr = np.array(inside_rgb, dtype=np.float32)[None, None, :]
+    out_arr = np.array(outside_rgb, dtype=np.float32)[None, None, :]
+    rgb_arr = np.clip(np.round(cov_arr * in_arr + (1.0 - cov_arr) * out_arr), 0, 255).astype(np.uint8)
+    alpha_arr = np.asarray(text_alpha, dtype=np.uint8)[..., None]
+    rgba_arr = np.concatenate([rgb_arr, alpha_arr], axis=2)
+
+    out_buf = io.BytesIO()
+    Image.fromarray(rgba_arr, mode="RGBA").save(out_buf, format="PNG", optimize=True)
+    return out_buf.getvalue()
+
+
+def _add_clean_cjk_textbox(
+    slide,
+    box_in: tuple[float, float, float, float],
+    paragraphs_spec: list[tuple[str, float, tuple[int, int, int], bool, str, float]],
+    align_right: bool = False,
+):
+    from pptx.dml.color import RGBColor
+    from pptx.enum.text import PP_ALIGN
+    from pptx.util import Pt
+
+    tb = slide.shapes.add_textbox(Inches(box_in[0]), Inches(box_in[1]), Inches(box_in[2]), Inches(box_in[3]))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    bodyPr = tf._txBody.find(qn("a:bodyPr"))
+    if bodyPr is not None:
+        for atag in ("a:normAutofit", "a:spAutoFit", "a:noAutofit"):
+            old_a = bodyPr.find(qn(atag))
+            if old_a is not None:
+                bodyPr.remove(old_a)
+        LET.SubElement(bodyPr, qn("a:noAutofit"))
+
+    for idx, (txt, pt_sz, rgb, is_bold, cjk_face, spc_before_pt) in enumerate(paragraphs_spec):
+        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
+        p.alignment = PP_ALIGN.RIGHT if align_right else PP_ALIGN.LEFT
+        if spc_before_pt > 0:
+            p.space_before = Pt(spc_before_pt)
+        p.line_spacing = 1.32
+        pPr = p._p.get_or_add_pPr()
+        if pPr.find(qn("a:buNone")) is None:
+            LET.SubElement(pPr, qn("a:buNone"))
+
+        r = p.add_run()
+        r.text = txt
+        r.font.size = Pt(pt_sz)
+        r.font.bold = is_bold
+        r.font.color.rgb = RGBColor(*rgb)
+        r.font.name = "Calibri"
+        rPr = r._r.get_or_add_rPr()
+        ea = rPr.find(qn("a:ea"))
+        if ea is None:
+            ea = LET.SubElement(rPr, qn("a:ea"))
+        ea.set("typeface", cjk_face)
+    return tb
+
+
+def stage_pentagon_invert_pair(
+    slide_a,
+    slide_b,
+    title: str,
+    subtitle: str = "",
+    body_a: str = "",
+    reveal_title: str = "",
+    reveal_body: str = "",
+    kicker_a: str = "01",
+    badge_b: str = "02",
+    bg_hex: str = "#F6F3EC",
+    accent_hex: str = "#1E3A34",
+    body_hex: str = "#3E4C47",
+    morph_prefix: str = "PentInvert",
+):
+    """
+    Minimalist Pentagon Boolean-Invert Two-Slide Morph Sequence.
+    1. Slide A places an asymmetric vector pentagon block on the left half with a companion outline pentagon,
+       renders the main headline across the pentagon oblique edge with exact inside/outside boolean color
+       inversion, and aligns subtitle plus concise body copy cleanly along the right whitespace axis.
+    2. Slide B reuses the exact same vector pentagon shapes (`!!<prefix>_Pentagon`, `!!<prefix>_PentagonOutline`,
+       and `!!<prefix>_Rule`) gliding and rotating smoothly to the right anchor position to open up left-side
+       reading space for `reveal_title` and `reveal_body`, accompanied by a matching boolean-inverted badge.
+    """
+    from pptx.dml.color import RGBColor
+    from pptx.enum.shapes import MSO_SHAPE
+
+    bg_rgb = _hex_to_rgb_tuple(bg_hex)
+    acc_rgb = _hex_to_rgb_tuple(accent_hex)
+    body_rgb = _hex_to_rgb_tuple(body_hex)
+    outline_rgb = tuple(int(round(acc_rgb[i] * 0.42 + bg_rgb[i] * 0.58)) for i in range(3))
+
+    norm_pent = [(0.00, 0.06), (0.68, 0.00), (1.00, 0.45), (0.72, 1.00), (0.00, 0.94)]
+
+    # 1. Slide A geometry: left pentagon anchor + offset wireframe + cross-boundary inverted headline
+    box_a = (0.48, 0.52, 5.75, 6.46)
+    outline_box_a = (0.66, 0.68, 5.75, 6.46)
+    _add_vector_pentagon(slide_a, outline_box_a, norm_pent, f"!!{morph_prefix}_Outline", None, outline_rgb, 1.25, 3.0)
+    _add_vector_pentagon(slide_a, box_a, norm_pent, f"!!{morph_prefix}_Pentagon", acc_rgb, None, 0.0, 0.0)
+
+    if kicker_a:
+        _add_clean_cjk_textbox(
+            slide_a,
+            (0.95, 1.02, 2.20, 0.55),
+            [(kicker_a, 20.0, bg_rgb, True, "Microsoft YaHei", 0.0)],
+        )
+
+    pent_pts_a = _pentagon_world_vertices(box_a, norm_pent, rot_deg=0.0)
+    title_box_a = (2.45, 1.92, 9.95, 1.50)
+    title_png_a = _render_boolean_invert_title_png(
+        title,
+        title_box_in=title_box_a,
+        pent_world_pts_in=pent_pts_a,
+        inside_rgb=bg_rgb,
+        outside_rgb=acc_rgb,
+        font_pt=54.0,
+        align="left",
+    )
+    _bind_raw_media_shape(slide_a, title_png_a, *title_box_a, f"{morph_prefix}_InvertTitleA")
+
+    rule_a = slide_a.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(6.38), Inches(3.72), Inches(0.88), Inches(0.07))
+    rule_a.name = f"!!{morph_prefix}_Rule"
+    rule_a.fill.solid()
+    rule_a.fill.fore_color.rgb = RGBColor(*acc_rgb)
+    rule_a.line.fill.background()
+
+    text_specs_a: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = []
+    if subtitle:
+        text_specs_a.append((subtitle, 22.0, acc_rgb, True, "STZhongsong", 0.0))
+    if body_a:
+        for b_idx, line in enumerate(body_a.split("\n")):
+            if line.strip():
+                spc = 10.0 if (b_idx == 0 and subtitle) else (6.0 if b_idx > 0 else 0.0)
+                text_specs_a.append((line.strip(), 16.5, body_rgb, False, "Microsoft YaHei", spc))
+    if text_specs_a:
+        _add_clean_cjk_textbox(slide_a, (6.38, 4.00, 6.05, 2.55), text_specs_a)
+
+    # 2. Slide B geometry: same pentagon glides right and rotates 10 degrees to open left content canvas
+    box_b = (7.52, 0.66, 5.15, 6.18)
+    outline_box_b = (7.24, 0.84, 5.15, 6.18)
+    _add_vector_pentagon(slide_b, outline_box_b, norm_pent, f"!!{morph_prefix}_Outline", None, outline_rgb, 1.25, 18.0)
+    _add_vector_pentagon(slide_b, box_b, norm_pent, f"!!{morph_prefix}_Pentagon", acc_rgb, None, 0.0, 10.0)
+
+    pent_pts_b = _pentagon_world_vertices(box_b, norm_pent, rot_deg=10.0)
+    tag_text_b = badge_b or "02"
+    badge_box_b = (6.35, 1.85, 3.30, 1.65)
+    badge_png_b = _render_boolean_invert_title_png(
+        tag_text_b,
+        title_box_in=badge_box_b,
+        pent_world_pts_in=pent_pts_b,
+        inside_rgb=bg_rgb,
+        outside_rgb=acc_rgb,
+        font_pt=72.0,
+        align="center",
+    )
+    _bind_raw_media_shape(slide_b, badge_png_b, *badge_box_b, f"{morph_prefix}_InvertBadgeB")
+
+    rule_b = slide_b.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(1.62), Inches(1.15), Inches(0.08))
+    rule_b.name = f"!!{morph_prefix}_Rule"
+    rule_b.fill.solid()
+    rule_b.fill.fore_color.rgb = RGBColor(*acc_rgb)
+    rule_b.line.fill.background()
+
+    r_title = reveal_title or subtitle or title
+    text_specs_b: list[tuple[str, float, tuple[int, int, int], bool, str, float]] = [
+        (r_title, 30.0, acc_rgb, True, "STZhongsong", 0.0)
+    ]
+    r_body = reveal_body or body_a
+    if r_body:
+        for b_idx, line in enumerate(r_body.split("\n")):
+            if line.strip():
+                spc = 14.0 if b_idx == 0 else 8.0
+                text_specs_b.append((line.strip(), 17.5, body_rgb, False, "Microsoft YaHei", spc))
+    _add_clean_cjk_textbox(slide_b, (0.95, 1.96, 5.65, 4.50), text_specs_b)
+

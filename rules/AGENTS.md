@@ -1,8 +1,9 @@
-# 高审美与小学教育 PPT 灵动创作准则 (`elem-edu-pptx` Plugin Rule v8.5 · Zero-Wheel-Reinvention)
+# 高审美与小学教育 PPT 创作准则 (`elem-edu-pptx` Plugin Rule v8.5)
 
-当用户的任务涉及创建、改稿、审核或探讨 PPT（`.pptx` / `.potx` / 课件 / 课堂展示 / 说课 / 答辩）时，激活 `elem-edu-pptx` 技能并遵循以下核心直觉：
+当用户的任务涉及创建、修改、审核或探讨 PPT（`.pptx` / `.potx` / 课件 / 课堂展示 / 说课 / 答辩）时，激活 `elem-edu-pptx` 技能并遵循以下基本准则：
 
-1. **找现成轮子总装优先，省 90% 上下文，彻底告别空白页手搓矩形**：严禁在空白页徒手写上千行 Python 硬拼“暖米底+砖红+墨绿+中式红印章+三张撕纸墓碑卡+左图右 01/02/03”死模子！默认优先走 **`scripts/deck_composer.py` 零代码省流总装线**：① `deck_composer.py schema <id>` 查 15 行超薄槽位；② 写 `~40` 行 JSON Blueprint（串联内置 19 套静态人类胶囊 `capsules/`、5 套原装动态/转盘交互轮子 `motion_wheels/`、内联 `awe_move` 震撼穿行镜头及 `openverse:` / `cleveland:` / `iconify:` / `artic:` 免 Key 图源 URI）；③ `deck_composer.py build` 底层调 `pptx-automizer` `1.4s` 无 COM 合体出片（仅在深度定制几何时才写 Python 调 `human_deck_surgeon.py`）。西方/现代题材严禁混入中式篆印与“壹贰叁肆”。
-2. **海报画册级少字好中文，封杀营销号冒号标题与假洋鬼子小字**：严禁写 `“XX经济学”：把……变成……`、`文坛掀桌：……` 油腻双段冒号标题，严禁写 `旧传统 | ……` 竖线标签体，严禁在内页堆砌 `10–13pt` 全大写英文装饰条！单页严控字数（小学课堂 `≤55字/≥20pt`，高校展示 `≤115字/≥14.5pt`），详细讲词入 `Notes`。
-3. **单一电影级镜头语言（严禁杂耍切换乱炖与散件打地鼠）**：全套 PPT 锁定**同源 `shared_key` 连续 `Morph` 运镜（1000–1200ms）+ 干净 `Fade`**，严禁混用拉幕、百叶窗、卷纸等杂耍切换；严禁把单张卡片拆成十几个散件挨个飞入蹦跳。
-4. **主脑零散图污染**：多页渲染质检与成品审图一律派 `ppt-taste-critic`（或轻快子代理）仅读取合成好的单张 4K 拼图（`contact_sheet.jpg` / `motion_filmstrip.jpg`）。
+1. **优先复用现成模板与动态组件，节省 90% 上下文**：禁止在空白页手写上千行 Python 代码拼凑暖米底、砖红墨绿配色、中式红印章与三张并排圆角卡片等固定套路。默认优先使用 `scripts/deck_composer.py` 配置化组装流程：(1) 运行 `deck_composer.py schema <id>` 查看约 15 行精简槽位说明；(2) 编写约 40 行 JSON 配置文件（组合内置 19 套静态模板 `capsules/`、5 套原装动态与交互模板 `motion_wheels/`、内联 `awe_move` 过渡镜头以及 `openverse:` / `cleveland:` / `iconify:` / `artic:` 免密钥图源 URI）；(3) 运行 `deck_composer.py build` 调用底层 `pptx-automizer` 在约 1.4s 内无 COM 合成成品（仅在需要深度定制几何图形时才编写 Python 调用 `human_deck_surgeon.py`）。西方或现代题材严禁混入中式篆印与“壹贰叁肆”编号。
+2. **保持简练平实的中文表达，禁用冗余装饰小字**：禁止编写 `“XX经济学”：把……变成……` 等夸张的双段冒号标题，禁止使用 `旧传统 | ……` 竖线标签体，禁止在中文内页堆砌 10 至 13pt 无实际意义的全大写英文装饰小字。严格控制单页字数（小学课堂不超过 55 字且字号不少于 20pt，高校展示不超过 115 字且字号不少于 14.5pt），详细讲稿写入演讲者备注 `Notes`。
+3. **页面符号与排版清洁规范**：PPT 页面正文与卡片排版中同样禁止在每段文字前面习惯性添加小圆点符号，禁止放置 emoji 表情与奇怪装饰符号；多条并列内容优先使用清晰留白分段、数字序号或简洁表格。
+4. **保持统一克制的镜头语言**：整套 PPT 统一采用同源 `shared_key` 连续 `Morph` 平滑过渡（1000 至 1200ms）与简洁 `Fade` 淡入淡出，禁止混用拉幕、百叶窗、卷纸等繁杂切换效果，禁止将单张卡片拆成十几个零碎元素逐个飞入或弹跳。
+5. **主对话零散图隔离质检与轻快子代理调度**：多页渲染检查、视频拆解与成品审图统一指派 `ppt-taste-critic`（或独立轻量单点子代理）仅读取合成后的单张 4K 拼图（`contact_sheet.jpg` / `motion_filmstrip.jpg` / `atlas_4k.jpg`），避免多张散图占用主对话上下文；调用任何子代理（`invoke_subagent`）时必须显式传入 `Model="flash"`（简单批量整理任务可用 `Model="flash_lite"`），禁止留空回退至默认的 `inherit` 重型主模型。

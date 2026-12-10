@@ -2,12 +2,12 @@
   "name": "elem-edu-pptx",
   "displayName": "Elem-Edu & Studio PPTX Craft",
   "version": "8.5.0",
-  "description": "高审美与小学教育原生 PPT 创作插件 v8.5：内置 19 套净版人类母版胶囊（capsules）+ 5 套人类原装动态/转盘翻牌交互轮子（motion_wheels）+ 7 大免 Key 亿级高清图与免抠贴纸轮子（image_wheel_fetcher.py）+ pptx-automizer 驱动的 40 行 JSON 零代码省上下文总装台（deck_composer.py）+ 意图触发渐进浮现钩子及 4K 单图毒舌质检。",
+  "description": "小学教育与高审美原生 PPT 创作插件 v8.5：内置 19 套净版设计母版（capsules）、5 套原装动态与转盘翻牌交互模板（motion_wheels）、7 类免密钥高清图与免抠贴纸拉取工具（image_wheel_fetcher.py）、基于 pptx-automizer 的 40 行 JSON 配置化组装脚本（deck_composer.py），以及按需提示词注入钩子与 4K 单图版面质检流程。",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "从内置的 19 套人类净版母版胶囊按课题世界观选型，做一份视觉与连续 Morph 运镜俱佳的大学专业课展示 PPT",
-    "用巨字画窗 14x 穿行开场 + 五切片合拢或聚光灯游走镜头，做一份小学古诗/美育或绘本公开课课件",
-    "用瑞士极简学术母版与原生矢量逻辑图库，做一份小教大三竞赛说课或开题答辩 PPT"
+    "从内置的 19 套净版母版中按课题风格选型，制作一份排版舒展且带连续 Morph 平滑过渡的大学专业课展示 PPT",
+    "结合大字镂空画窗穿行开场与五切片合拢或聚光灯平移过渡，制作一份小学古诗美育或绘本公开课课件",
+    "使用瑞士简约学术母版与原生矢量逻辑图库，制作一份小学教育专业竞赛说课或开题答辩 PPT"
   ],
   "author": {
     "name": "abai1145",

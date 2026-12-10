@@ -50,6 +50,7 @@ from ppt_motion_kit import apply_motion_spec  # noqa: E402
 from visual_and_motion_arsenal import (  # noqa: E402
     render_masked_artwork_png,
     stage_infinite_canvas_roam,
+    stage_pentagon_invert_pair,
     stage_portal_dive_pair,
     stage_spotlight_lens_glide,
     stage_venetian_5slice_convergence,
@@ -358,6 +359,26 @@ def _build_awe_pair_temp_deck(move_spec: dict, tmp_dir: Path, base_dir: Path, ca
             ],
             morph_name=f"!!Roam_{idx_tag}",
         )
+    elif kind == "pentagon_invert":
+        sa, sb = prs.slides.add_slide(blank), prs.slides.add_slide(blank)
+        bg_p = move_spec.get("bg_hex", "#F6F3EC")
+        _bg(sa, bg_p)
+        _bg(sb, bg_p)
+        stage_pentagon_invert_pair(
+            sa,
+            sb,
+            title=move_spec.get("title", "五边形破界反选排版"),
+            subtitle=move_spec.get("subtitle", ""),
+            body_a=move_spec.get("body_a", move_spec.get("body", "")),
+            reveal_title=move_spec.get("reveal_title", ""),
+            reveal_body=move_spec.get("reveal_body", ""),
+            kicker_a=move_spec.get("kicker_a", move_spec.get("kicker", "01")),
+            badge_b=move_spec.get("badge_b", "02"),
+            bg_hex=bg_p,
+            accent_hex=move_spec.get("accent_hex", "#1E3A34"),
+            body_hex=move_spec.get("body_hex", "#3E4C47"),
+            morph_prefix=f"Pent_{idx_tag}",
+        )
     else:
         raise ValueError(f"Unsupported awe_move: {kind}")
 
@@ -368,7 +389,7 @@ def _build_awe_pair_temp_deck(move_spec: dict, tmp_dir: Path, base_dir: Path, ca
 
 def build_from_blueprint(blueprint_path: Path):
     bp_dir = blueprint_path.resolve().parent
-    spec = json.loads(blueprint_path.read_text(encoding="utf-8"))
+    spec = json.loads(blueprint_path.read_text(encoding="utf-8-sig"))
     out_pptx = Path(spec.get("output", "Composed_Deck.pptx"))
     if not out_pptx.is_absolute():
         out_pptx = (bp_dir / out_pptx).resolve()

@@ -1,27 +1,27 @@
 ---
 name: elem-edu-pptx
-description: >-
-  Use when creating, redesigning, auditing, or converting PowerPoint (.pptx / .potx / .mp4) decks for Elementary Education (小学各科课堂课件、古诗美育、绘本闯关、竞赛说课、教研与毕业答辩) or any high-aesthetic, creative Chinese presentation with native animations, rich visual assets, and authentic PowerPoint verification.
+description: "Use when creating, redesigning, auditing, or converting PowerPoint (.pptx / .potx / .mp4) decks for Elementary Education (小学各科课堂课件、古诗美育、绘本闯关、竞赛说课、教研与毕业答辩) or any clean, high-aesthetic Chinese presentation with native animations, rich visual assets, and authentic PowerPoint verification."
 ---
 
-# `elem-edu-pptx` v8.5 · 高密度渐进式路由树（零造轮子总装 × 省 90% 上下文）
+# `elem-edu-pptx` v8.5 渐进式路由指南（复用现成模板组件，节省 90% 上下文）
 
-> **三大灵魂优先级**：**① 图片内容与非方框空间表现形式** ＞ **② 震撼级 60fps 空间连续 `Morph` 动画与原装动态轮子** ＞ **③ 凝练好中文与画面留白共生**。
-> **省上下文与渐进铁律**：**切勿一次性通读所有参考卡，也切勿手写上千行 Python 硬画坐标！** 默认优先用 **`scripts/deck_composer.py`（查 15 行 `schema` → 写 40 行 JSON Blueprint → 1.4s 零 COM 出片）**，仅按当前步骤打开下方 **1–2 张 `<4 KB` 高密度微卡**。
+> **三项核心设计重点（按优先级排序）**：第一是图片内容与非方框空间构图，第二是 60fps 空间连续 `Morph` 平滑过渡与原装动态交互组件，第三是简练平实的中文文案与画面留白配合。
+> **按需渐进读取原则**：切勿一次性通读所有参考文档，也切勿从空白页手写上千行 Python 坐标代码。默认优先使用 `scripts/deck_composer.py`（先查约 15 行 `schema`，再写约 40 行 JSON 配置文件，约 1.4s 无 COM 生成成品），仅按当前步骤打开下方 1 至 2 份精简参考文档。
 
-## 一、四步省流总装路由表（哪里需要，哪里才浮现）
+## 一、五步按需组装路由表
 
-| 创作阶段 | 按需读取的高密度微胶囊 | 现成轮子与一行调用武器 (`scripts/`) |
+| 创作阶段 | 按需读取的参考文档 | 现成组件与脚本调用入口 (`scripts/`) |
 | :--- | :--- | :--- |
-| **1. 选轮子与 40 行 JSON 零代码总装**<br>*(省 90% 上下文，拒绝空白页手搓)* | 查插件 `CATALOG.md`（19 套静态胶囊 + 5 套原装动态/交互轮子）+ `references/HUMAN_CAPSULE_SURGERY_GUIDE.md` | **`deck_composer.py list` / `schema <id> --slides 1,2` / `build <bp.json>`**（底层 `pptx-automizer` `1.4s` 无 COM 跨模板合体并 100% 保留原装动画）<br>`human_deck_surgeon.py`（深度几何定制时使用）· `blueprint_extractor.py`（`0.2s` 逆向测算参考图） |
-| **2. 第一支柱：免 Key 亿级拉图与高阶表现**<br>*(拒绝死板直角框硬塞糊图)* | **`references/PILLAR1_IMAGE_STAGING.md`**<br>*(7 大免 Key 图源 + 8 大非方框构图遮罩与影调统一)* | JSON / Python 直接填 URI：**`cleveland:<q>`**（3400px CC0 名画）、**`openverse:<q>`**（亿级摄影）、**`iconify:<q>`**（20万+ 32-bit 透明彩色绘本贴纸，`mode="sticker_png"`）、**`artic:<q>`**（芝加哥艺术馆）<br>`visual_and_motion_arsenal.py` (`render_masked_artwork_png` 拱门/团扇/卵石窗) |
-| **3. 第二支柱：震撼级镜头与原装交互轮子**<br>*(拒绝杂耍切换乱炖与散件打地鼠)* | **`references/PILLAR2_AWE_MOTION.md`**<br>*(6 大 60fps 硬件级连续 `Morph` 镜头公式 + 同源 3 铁律)* | JSON 内联 `awe_move`（`portal_dive` 巨字穿行 / `venetian_5slice` 五切片消缝归拢 / `spotlight_glide` 聚光灯游走 / `infinite_roam` 4000px 漫游）<br>`motion_wheels/*.pptx`（原装 `Morph` 轮播议程、路径视差、点击旋转抽题大转盘、双向翻牌） |
-| **4. 第三支柱：凝练文案与原装字号继承**<br>*(拒绝营销号冒号标题与假洋鬼子小字)* | **`references/PILLAR3_COPY_TYPOGRAPHY.md`**<br>*(正反文案处刑表、双轨字数红线、视线落字与避头点零孤字)* | `deck_composer.py` 填纯字符串自动保留人类原设计师字号/字色/对齐并绑定中文 `a:ea`；小学课堂 `≥20pt / ≤55字`，高校展示/说课 `≥14.5pt / ≤115字`（讲词入 `Notes`），数字锁 `Calibri Bold` |
+| **1. 选定母版与 40 行 JSON 配置组装**<br>（节省 90% 上下文，避免空白页手写绘制） | 查阅 `CATALOG.md`（19 套静态模板与 5 套原装动态交互模板）及 `references/HUMAN_CAPSULE_SURGERY_GUIDE.md` | 运行 `deck_composer.py list`、`schema <id> --slides 1,2`、`build <bp.json>`（底层 `pptx-automizer` 约 1.4s 无 COM 跨模板合成并保留原装动画）；深度几何定制调 `human_deck_surgeon.py`；参考图版式测算调 `blueprint_extractor.py` |
+| **2. 第一重点：免密钥高清拉图与空间构图**<br>（避免生硬直角框堆砌低清图片） | `references/PILLAR1_IMAGE_STAGING.md`<br>（7 类免密钥图源、8 种非方框构图遮罩与色调统一规范） | JSON 或 Python 直接填写 URI：`cleveland:<q>`（3400px 馆藏名画）、`openverse:<q>`（高清摄影）、`iconify:<q>`（32-bit 透明彩色绘本贴纸，`mode="sticker_png"`）、`artic:<q>`（芝加哥艺术馆）；遮罩处理调 `visual_and_motion_arsenal.py` |
+| **3. 第二重点：连续过渡镜头与原装交互组件**<br>（避免混用繁杂切换与零碎入场动画） | `references/PILLAR2_AWE_MOTION.md`<br>（6 种 60fps 空间连续 `Morph` 过渡公式与同源三项规范） | JSON 内联 `awe_move`（`portal_dive` 大字镂空穿行、`venetian_5slice` 五切片归拢、`spotlight_glide` 聚光灯平移、`infinite_roam` 4000px 画布漫游）；或复用 `motion_wheels/*.pptx`（轮播议程、路径视差、点击旋转抽题转盘、双向翻牌） |
+| **4. 第三重点：简练中文文案与原装样式继承**<br>（禁用圆点前缀、表情符号与外文装饰小字） | `references/PILLAR3_COPY_TYPOGRAPHY.md`<br>（正反文案写法对照、双赛道字数标准、视线落字与避头点规范） | `deck_composer.py` 填入纯字符串自动继承原母版字号、字色、对齐方式并绑定中文 `a:ea`；小学课堂字号不少于 20pt 且单页不超过 55 字，高校展示与说课字号不少于 14.5pt 且单页不超过 115 字（讲稿入 `Notes`），数字统一用 `Calibri Bold` |
+| **5. 极简几何写意技法与教学视频参考**<br>（低元素高留白构图与实操视频借鉴） | `references/EFFORTLESS_ONE_STROKE_MOVES.md`（极简几何反选写意技法）及工作区 `03_asset_vault/EFFORTLESS_BLOGGER_VIDEOS.md`（博主教学视频参考） | 以少量几何布尔反选、单笔线条分割或大色块留白构建干净封面与过渡页，避免复杂图形堆砌 |
 
-*(注：需查阅 6 大高校教育科研逻辑图精确坐标读 `references/RAPID_REPRODUCTION_AND_UNI_GUIDE.md`；转 `1080p` 视频调 `scripts/ppt_to_video.py`；深层溯源查工作区 `01_knowledge_base/INDEX.md` 九大百科卷与 `MASTER_ROADMAP.md`。)*
+（补充说明：查阅 6 类高校教育科研逻辑图精确坐标可读 `references/RAPID_REPRODUCTION_AND_UNI_GUIDE.md`；导出 1080p 视频可调 `scripts/ppt_to_video.py`；深度工程规范查阅工作区 `01_knowledge_base/INDEX.md` 与 `MASTER_ROADMAP.md`。）
 
-## 二、出厂双审铁律（主对话 0 散图污染）
+## 二、成品双重质检流程（主对话零散图隔离）
 
-1. 运行 `validate.py` 确保 OOXML XSD 校验 `PASSED`。
-2. 运行 `scripts/render_and_audit.py <deck.pptx> --mode classroom|defense --check-motion` 输出单张 4K `contact_sheet.jpg` 与 24fps 高动态抽帧 `motion_filmstrip.jpg`。
-3. 派 `ppt-taste-critic` 子代理**仅读取上述两张合成拼图**，严查四边零水印、插画零镜像反字、零行首标点/末行孤字，并确认跨页 `Morph` 中间过渡帧真实丝滑生效。
+1. 运行 `validate.py` 确保 OOXML XSD 结构校验通过（`PASSED`）。
+2. 运行 `scripts/render_and_audit.py <deck.pptx> --mode classroom|defense --check-motion` 输出单张 4K `contact_sheet.jpg` 与 24fps 动态抽帧拼图 `motion_filmstrip.jpg`。
+3. 指派 `ppt-taste-critic` 子代理仅读取上述两张合成拼图，核查四边无水印、插画无镜像反字、正文无圆点前缀或 emoji 符号、无行首孤立标点与末行孤字，并确认跨页 `Morph` 中间过渡帧正常生效。
