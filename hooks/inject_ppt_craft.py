@@ -38,7 +38,7 @@ PROGRESSIVE_SLICES: list[tuple[str, re.Pattern | None, str]] = [
         re.compile(r"(小学|[一二三四五六]年级|公开课|绘本|班会|闯关|识字|古诗|数学|科学|英语|童话|儿童诗)", re.IGNORECASE),
         "[按需提示 小学各科课堂与美育课件规范]\n"
         "1. 优先选用小学适用模板：`elem_watercolor_storybook`（水彩绘本）、`elem_botanical_science`（植物科学留白）、`elem_pastel_scrapbook`（活页手账）、`elem_boardgame_quest`（闯关棋盘）、`elem_math_manipulatives`（几何尺规教具）、`elem_chalk_classroom`（粉笔黑板）、`pro_oriental_aesthetic`（素雅水墨古诗）。\n"
-        "2. 遵守课堂可读性指标：正文字号不少于 20pt，单页文字不超过 55 字，保持一页一景；可配合 `ppt_motion_kit.py` 的 `flip_cards`（180 度翻转闪卡）、`scratch_cards`（刮刮卡）与 `quiz`（答题反馈）。"
+        "2. 遵守课堂可读性与认知规律：正文字号不少于 20pt，单页文字不超过 55 字，保持一页一景；优先用图内就近细引线标注替代左图右文分栏，新知转练习可设完整示范到半留白渐隐三阶页，取消常驻陪读卡通头像（详见 `references/BOOK_THEORY_INNOVATIONS.md`）。"
     ),
     (
         "UNI_LIT_ART",
@@ -52,7 +52,7 @@ PROGRESSIVE_SLICES: list[tuple[str, re.Pattern | None, str]] = [
         re.compile(r"(说课|答辩|开题|调研|见习|论文|数据|图表|实证|路演|比赛|大创|挑战杯|心理学)", re.IGNORECASE),
         "[按需提示 高校简约学术汇报、说课与路演规范]\n"
         "1. 优先选用学术与路演模板：`uni_swiss_academic`（瑞士简约学术网格）、`uni_data_infographic`（原生矢量逻辑图库）、`uni_organic_psychology`（柔和曲线教育心理风格）、`pro_bento_keynote`（深色模块化路演风格），或调用 `blueprint_extractor.py` 快速测算复现优秀参考页版式。\n"
-        "2. 版面与数据规范：用结论型标题配合原生矢量逻辑图或无竖线三线表替代大段文字堆砌（单页不超过 115 字，字号不少于 14.5pt）；所有统计数字与表格编号统一使用等高齐线字体 `Calibri Bold`。"
+        "2. 版面、数据与理论规范：用结论型标题配合原生矢量逻辑图或无竖线三线表替代大段文字（单页不超过 115 字，字号不少于 14.5pt，数字统一用 `Calibri Bold`）；图表采用全灰打底加唯一强调色并删图例贴线标注，说课答辩可结合 `references/BOOK_THEORY_INNOVATIONS.md` 中的梅耶多媒体学习原则与现状愿景交替叙事提升专业深度。"
     ),
 ]
 
